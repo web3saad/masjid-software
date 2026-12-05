@@ -103,3 +103,43 @@ html:lang(ml) {
         display: none !important;
     }
 }
+
+/* Printable documents (components/layouts/print). */
+.print-page {
+    max-width: 210mm;
+}
+
+.print-doc table.doc-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.print-doc table.doc-table th,
+.print-doc table.doc-table td {
+    border: 1px solid var(--color-line-strong);
+    padding: 4px 8px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.print-doc table.doc-table th {
+    background: var(--color-surface-warm);
+    font-weight: 600;
+}
+
+@media print {
+    .print-doc {
+        background: #fff;
+    }
+
+    .print-page {
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        max-width: none;
+    }
+
+    .print-doc .page-break {
+        break-after: page;
+    }
+}

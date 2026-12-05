@@ -10,9 +10,10 @@
     'icon' => null,
     'buttonVariant' => 'secondary',
     'tone' => 'danger',
+    'params' => [],
 ])
 
-<div x-data="{ open: false, run() { this.open = false; this.$wire.call('{{ $action }}') } }" class="inline-flex">
+<div x-data="{ open: false, run() { this.open = false; this.$wire.call(@js($action), ...@js($params)) } }" class="inline-flex">
     <x-ui.button :variant="$buttonVariant" :icon="$icon" :loading="$action" @click="open = true" {{ $attributes }}>{{ $slot }}</x-ui.button>
 
     <div x-show="open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center" role="alertdialog" aria-modal="true" @keydown.escape.window="open = false">

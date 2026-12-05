@@ -1,5 +1,6 @@
 <?php
 
+use App\Core\Files\FileController;
 use App\Core\Http\HomeController;
 use App\Core\Localization\LocaleController;
 use Illuminate\Support\Facades\Route;
@@ -15,3 +16,8 @@ Route::get('/', HomeController::class)->name('home');
 Route::post('/locale', [LocaleController::class, 'update'])
     ->middleware('throttle:30,1')
     ->name('locale.update');
+
+Route::middleware(['auth', 'active', 'password.changed', 'throttle:120,1'])->group(function () {
+    Route::get('/files/{file:ulid}', [FileController::class, 'show'])->name('files.show');
+    Route::get('/files/{file:ulid}/download', [FileController::class, 'download'])->name('files.download');
+});

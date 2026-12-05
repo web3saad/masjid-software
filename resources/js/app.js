@@ -104,6 +104,50 @@ Alpine.data('copyable', (text) => ({
     },
 }))
 
+// --- Record picker (households, residents…) ---------------------------------------
+// The component exposes a #[Json] method that returns [{id, label, sub}] for a search term.
+Alpine.data('lookup', ({ method, model, label = '', extra = null }) => ({
+    term: '',
+    label,
+    results: [],
+    open: false,
+    loading: false,
+    active: -1,
+    async search() {
+        if (this.term.trim().length < 2) {
+            this.results = []
+            this.open = false
+            return
+        }
+        this.loading = true
+        try {
+            this.results = (await this.$wire[method](this.term, extra)) ?? []
+        } finally {
+            this.loading = false
+        }
+        this.active = this.results.length ? 0 : -1
+        this.open = true
+    },
+    pick(result) {
+        this.$wire.set(model, result.id)
+        this.label = result.label
+        this.term = ''
+        this.results = []
+        this.open = false
+    },
+    clear() {
+        this.$wire.set(model, null)
+        this.label = ''
+    },
+    move(step) {
+        if (!this.results.length) return
+        this.active = (this.active + step + this.results.length) % this.results.length
+    },
+    choose() {
+        if (this.active >= 0 && this.results[this.active]) this.pick(this.results[this.active])
+    },
+}))
+
 registerChart(Alpine)
 
 Livewire.start()

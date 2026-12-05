@@ -18,6 +18,14 @@ return [
         'published' => 'published',
         'exported' => 'exported',
         'viewed_confidential' => 'viewed confidential',
+        'archived' => 'archived',
+        'duplicate_overridden' => 'confirmed as not a duplicate:',
+        'submitted' => 'submitted',
+        'verified' => 'verified',
+        'completed' => 'completed',
+        'paid' => 'recorded a payment for',
+        'unlocked' => 'unlocked',
+        'settings_changed' => 'changed settings',
     ],
 
     'subjects' => [

@@ -19,6 +19,14 @@ return [
         'published' => 'ಪ್ರಕಟಿಸಿದರು',
         'exported' => 'ರಫ್ತು ಮಾಡಿದರು',
         'viewed_confidential' => 'ಗೌಪ್ಯ ದಾಖಲೆ ನೋಡಿದರು',
+        'archived' => 'ಆರ್ಕೈವ್ ಮಾಡಿದರು',
+        'duplicate_overridden' => 'ಪುನರಾವರ್ತನೆಯಲ್ಲ ಎಂದು ದೃಢೀಕರಿಸಿದರು:',
+        'submitted' => 'ಸಲ್ಲಿಸಿದರು',
+        'verified' => 'ಪರಿಶೀಲಿಸಿದರು',
+        'completed' => 'ಪೂರ್ಣಗೊಳಿಸಿದರು',
+        'paid' => 'ಪಾವತಿ ದಾಖಲಿಸಿದರು:',
+        'unlocked' => 'ಅನ್‌ಲಾಕ್ ಮಾಡಿದರು',
+        'settings_changed' => 'ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬದಲಿಸಿದರು',
     ],
 
     'subjects' => [

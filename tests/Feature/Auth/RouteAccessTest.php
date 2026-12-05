@@ -19,9 +19,14 @@ function appGetRoutes(callable $filter): array
         ->all();
 }
 
-function routeUrl(RouteObject $route, int $id): string
+/**
+ * @param  int|array<string, int|string>  $ids  one id for every parameter, or fixture ids keyed by parameter name
+ */
+function routeUrl(RouteObject $route, int|array $ids): string
 {
-    return '/'.ltrim(preg_replace('/\{[^}]+\}/', (string) $id, $route->uri()), '/');
+    $uri = preg_replace_callback('/\{([^}?:]+)[^}]*\}/', fn ($m) => (string) (is_array($ids) ? ($ids[$m[1]] ?? 1) : $ids), $route->uri());
+
+    return '/'.ltrim($uri, '/');
 }
 
 it('redirects guests to login from every authenticated page', function () {
@@ -56,9 +61,11 @@ it('blocks teachers from the Madrasa admin overview', function () {
 
 it('lets admins open every Jamaat and administration page', function () {
     $admin = User::factory()->admin()->create();
+    $ids = routeFixtures($admin);
 
     foreach (appGetRoutes(fn (RouteObject $r) => preg_match('#^(jamaat|admin)(/|$)#', $r->uri()) === 1) as $route) {
-        $this->actingAs($admin)->get(routeUrl($route, $admin->id))->assertOk();
+        $response = $this->actingAs($admin)->get(routeUrl($route, $ids));
+        expect($response->status())->toBe(200, 'GET /'.$route->uri().' returned '.$response->status());
     }
 });
 

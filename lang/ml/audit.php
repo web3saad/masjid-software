@@ -19,6 +19,14 @@ return [
         'published' => 'പ്രസിദ്ധീകരിച്ചു',
         'exported' => 'എക്സ്പോർട്ട് ചെയ്തു',
         'viewed_confidential' => 'രഹസ്യ രേഖ കണ്ടു',
+        'archived' => 'ആർക്കൈവ് ചെയ്തു',
+        'duplicate_overridden' => 'ആവർത്തനമല്ലെന്ന് സ്ഥിരീകരിച്ചു:',
+        'submitted' => 'സമർപ്പിച്ചു',
+        'verified' => 'പരിശോധിച്ചു',
+        'completed' => 'പൂർത്തിയാക്കി',
+        'paid' => 'പണമടവ് രേഖപ്പെടുത്തി:',
+        'unlocked' => 'അൺലോക്ക് ചെയ്തു',
+        'settings_changed' => 'ക്രമീകരണങ്ങൾ മാറ്റി',
     ],
 
     'subjects' => [

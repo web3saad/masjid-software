@@ -30,7 +30,15 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => RoleMiddleware::class,
             'permission' => PermissionMiddleware::class,
             'role_or_permission' => RoleOrPermissionMiddleware::class,
+            'doc.locale' => \App\Core\Localization\DocumentLocale::class,
         ]);
+
+        // Check the role BEFORE route-model binding, so a teacher gets 403 on every Jamaat URL
+        // and cannot probe which record ids exist (a missing id would otherwise answer 404).
+        $middleware->prependToPriorityList(
+            before: \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            prepend: RoleMiddleware::class,
+        );
 
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('home'));
