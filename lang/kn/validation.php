@@ -1,0 +1,80 @@
+<?php
+
+// DRAFT translation (Kannada) — requires native-speaker review before go-live.
+// Rules not listed here fall back to English (fallback_locale).
+return [
+    'accepted' => ':attribute ಅನ್ನು ಸ್ವೀಕರಿಸಬೇಕು.',
+    'after_or_equal' => ':attribute :date ಅಥವಾ ನಂತರದ ದಿನಾಂಕವಾಗಿರಬೇಕು.',
+    'alpha_dash' => ':attribute ನಲ್ಲಿ ಅಕ್ಷರಗಳು, ಅಂಕಿಗಳು, ಡ್ಯಾಶ್ ಮತ್ತು ಅಂಡರ್‌ಸ್ಕೋರ್ ಮಾತ್ರ ಇರಬೇಕು.',
+    'array' => ':attribute ಒಂದು ಪಟ್ಟಿಯಾಗಿರಬೇಕು.',
+    'before_or_equal' => ':attribute :date ಅಥವಾ ಹಿಂದಿನ ದಿನಾಂಕವಾಗಿರಬೇಕು.',
+    'boolean' => ':attribute ಹೌದು ಅಥವಾ ಇಲ್ಲ ಆಗಿರಬೇಕು.',
+    'confirmed' => ':attribute ದೃಢೀಕರಣ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.',
+    'current_password' => 'ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪಾಗಿದೆ.',
+    'date' => ':attribute ಮಾನ್ಯ ದಿನಾಂಕವಾಗಿರಬೇಕು.',
+    'date_format' => ':attribute :format ಸ್ವರೂಪದಲ್ಲಿರಬೇಕು.',
+    'decimal' => ':attribute ನಲ್ಲಿ :decimal ದಶಮಾಂಶ ಸ್ಥಾನಗಳಿರಬೇಕು.',
+    'different' => ':attribute ಮತ್ತು :other ಬೇರೆಯಾಗಿರಬೇಕು.',
+    'digits' => ':attribute :digits ಅಂಕಿಗಳಾಗಿರಬೇಕು.',
+    'email' => ':attribute ಮಾನ್ಯ ಇಮೇಲ್ ವಿಳಾಸವಾಗಿರಬೇಕು.',
+    'enum' => 'ಆಯ್ಕೆ ಮಾಡಿದ :attribute ಅಮಾನ್ಯವಾಗಿದೆ.',
+    'exists' => 'ಆಯ್ಕೆ ಮಾಡಿದ :attribute ಅಮಾನ್ಯವಾಗಿದೆ.',
+    'file' => ':attribute ಒಂದು ಕಡತವಾಗಿರಬೇಕು.',
+    'image' => ':attribute ಒಂದು ಚಿತ್ರವಾಗಿರಬೇಕು.',
+    'in' => 'ಆಯ್ಕೆ ಮಾಡಿದ :attribute ಅಮಾನ್ಯವಾಗಿದೆ.',
+    'integer' => ':attribute ಪೂರ್ಣಾಂಕವಾಗಿರಬೇಕು.',
+    'lowercase' => ':attribute ಸಣ್ಣ ಅಕ್ಷರಗಳಲ್ಲಿರಬೇಕು.',
+    'max' => [
+        'array' => ':attribute ನಲ್ಲಿ :max ಕ್ಕಿಂತ ಹೆಚ್ಚು ಅಂಶಗಳಿರಬಾರದು.',
+        'file' => ':attribute :max ಕಿಲೋಬೈಟ್‌ಗಿಂತ ದೊಡ್ಡದಾಗಿರಬಾರದು.',
+        'numeric' => ':attribute :max ಕ್ಕಿಂತ ಹೆಚ್ಚಿರಬಾರದು.',
+        'string' => ':attribute :max ಅಕ್ಷರಗಳಿಗಿಂತ ಹೆಚ್ಚಿರಬಾರದು.',
+    ],
+    'mimes' => ':attribute :values ಪ್ರಕಾರದ ಕಡತವಾಗಿರಬೇಕು.',
+    'min' => [
+        'array' => ':attribute ನಲ್ಲಿ ಕನಿಷ್ಠ :min ಅಂಶಗಳಿರಬೇಕು.',
+        'file' => ':attribute ಕನಿಷ್ಠ :min ಕಿಲೋಬೈಟ್ ಆಗಿರಬೇಕು.',
+        'numeric' => ':attribute ಕನಿಷ್ಠ :min ಆಗಿರಬೇಕು.',
+        'string' => ':attribute ಕನಿಷ್ಠ :min ಅಕ್ಷರಗಳಿರಬೇಕು.',
+    ],
+    'numeric' => ':attribute ಸಂಖ್ಯೆಯಾಗಿರಬೇಕು.',
+    'password' => [
+        'letters' => ':attribute ನಲ್ಲಿ ಕನಿಷ್ಠ ಒಂದು ಅಕ್ಷರ ಇರಬೇಕು.',
+        'mixed' => ':attribute ನಲ್ಲಿ ಕನಿಷ್ಠ ಒಂದು ದೊಡ್ಡ ಮತ್ತು ಒಂದು ಸಣ್ಣ ಅಕ್ಷರ ಇರಬೇಕು.',
+        'numbers' => ':attribute ನಲ್ಲಿ ಕನಿಷ್ಠ ಒಂದು ಅಂಕಿ ಇರಬೇಕು.',
+        'symbols' => ':attribute ನಲ್ಲಿ ಕನಿಷ್ಠ ಒಂದು ಚಿಹ್ನೆ ಇರಬೇಕು.',
+        'uncompromised' => 'ನೀಡಿದ :attribute ಡೇಟಾ ಸೋರಿಕೆಯಲ್ಲಿ ಕಾಣಿಸಿಕೊಂಡಿದೆ. ಬೇರೆ :attribute ಆಯ್ಕೆ ಮಾಡಿ.',
+    ],
+    'regex' => ':attribute ಸ್ವರೂಪ ಅಮಾನ್ಯವಾಗಿದೆ.',
+    'required' => ':attribute ಅಗತ್ಯವಿದೆ.',
+    'required_if' => ':other :value ಆಗಿರುವಾಗ :attribute ಅಗತ್ಯವಿದೆ.',
+    'same' => ':attribute ಮತ್ತು :other ಹೊಂದಿಕೆಯಾಗಬೇಕು.',
+    'string' => ':attribute ಪಠ್ಯವಾಗಿರಬೇಕು.',
+    'unique' => 'ಈ :attribute ಈಗಾಗಲೇ ಬಳಕೆಯಲ್ಲಿದೆ.',
+    'uploaded' => ':attribute ಅಪ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ.',
+
+    'custom' => [
+        'password' => [
+            'not_username' => 'ಪಾಸ್‌ವರ್ಡ್ ಬಳಕೆದಾರ ಹೆಸರಿನಂತೆಯೇ ಇರಬಾರದು.',
+            'same_as_current' => 'ಪ್ರಸ್ತುತ ಪಾಸ್‌ವರ್ಡ್‌ಗಿಂತ ಬೇರೆ ಪಾಸ್‌ವರ್ಡ್ ಆಯ್ಕೆ ಮಾಡಿ.',
+        ],
+        'username' => [
+            'regex' => 'ಬಳಕೆದಾರ ಹೆಸರಿನಲ್ಲಿ ಸಣ್ಣ ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರಗಳು, ಅಂಕಿಗಳು, ಚುಕ್ಕೆ, ಡ್ಯಾಶ್ ಮತ್ತು ಅಂಡರ್‌ಸ್ಕೋರ್ ಮಾತ್ರ ಇರಬಹುದು.',
+        ],
+    ],
+
+    'attributes' => [
+        'login' => 'ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಇಮೇಲ್',
+        'password' => 'ಪಾಸ್‌ವರ್ಡ್',
+        'password_confirmation' => 'ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಣ',
+        'current_password' => 'ಪ್ರಸ್ತುತ ಪಾಸ್‌ವರ್ಡ್',
+        'sessions_password' => 'ಪಾಸ್‌ವರ್ಡ್',
+        'name' => 'ಹೆಸರು',
+        'username' => 'ಬಳಕೆದಾರ ಹೆಸರು',
+        'email' => 'ಇಮೇಲ್',
+        'locale' => 'ಭಾಷೆ',
+        'role' => 'ಪಾತ್ರ',
+        'from' => 'ಆರಂಭ ದಿನಾಂಕ',
+        'to' => 'ಅಂತಿಮ ದಿನಾಂಕ',
+    ],
+];

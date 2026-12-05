@@ -1,0 +1,19 @@
+<?php
+
+use App\Core\CoreServiceProvider;
+use App\Modules\Account\AccountServiceProvider;
+use App\Modules\Admin\AdminServiceProvider;
+use App\Modules\Jamaat\JamaatServiceProvider;
+use App\Modules\Madrasa\MadrasaServiceProvider;
+use App\Providers\AppServiceProvider;
+use App\Providers\FortifyServiceProvider;
+
+return [
+    AppServiceProvider::class,
+    FortifyServiceProvider::class,
+    CoreServiceProvider::class,
+    AccountServiceProvider::class,
+    AdminServiceProvider::class,
+    JamaatServiceProvider::class,
+    MadrasaServiceProvider::class,
+];

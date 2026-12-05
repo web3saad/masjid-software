@@ -1,0 +1,93 @@
+<?php
+
+use App\Models\User;
+use Illuminate\Routing\Route as RouteObject;
+use Illuminate\Support\Facades\Route;
+
+/**
+ * The route sweep (docs/architecture/01 §7): walks every registered route, so
+ * routes added in later phases are covered automatically.
+ *
+ * @return list<RouteObject>
+ */
+function appGetRoutes(callable $filter): array
+{
+    return collect(Route::getRoutes()->getRoutes())
+        ->filter(fn (RouteObject $r) => in_array('GET', $r->methods(), true))
+        ->filter($filter)
+        ->values()
+        ->all();
+}
+
+function routeUrl(RouteObject $route, int $id): string
+{
+    return '/'.ltrim(preg_replace('/\{[^}]+\}/', (string) $id, $route->uri()), '/');
+}
+
+it('redirects guests to login from every authenticated page', function () {
+    $routes = appGetRoutes(fn (RouteObject $r) => in_array('auth', $r->gatherMiddleware(), true)
+        && ! str_starts_with($r->uri(), 'user/'));
+
+    expect($routes)->not->toBeEmpty();
+
+    foreach ($routes as $route) {
+        $this->get(routeUrl($route, 1))->assertRedirect(route('login'));
+    }
+});
+
+it('blocks teachers from every Jamaat and administration route', function () {
+    $admin = User::factory()->admin()->create();
+    $teacher = User::factory()->teacher()->create();
+
+    $routes = appGetRoutes(fn (RouteObject $r) => preg_match('#^(jamaat|admin)(/|$)#', $r->uri()) === 1);
+
+    expect(count($routes))->toBeGreaterThanOrEqual(5);
+
+    foreach ($routes as $route) {
+        $this->actingAs($teacher)->get(routeUrl($route, $admin->id))->assertForbidden();
+    }
+});
+
+it('blocks teachers from the Madrasa admin overview', function () {
+    $teacher = User::factory()->teacher()->create();
+
+    $this->actingAs($teacher)->get(route('madrasa.dashboard'))->assertForbidden();
+});
+
+it('lets admins open every Jamaat and administration page', function () {
+    $admin = User::factory()->admin()->create();
+
+    foreach (appGetRoutes(fn (RouteObject $r) => preg_match('#^(jamaat|admin)(/|$)#', $r->uri()) === 1) as $route) {
+        $this->actingAs($admin)->get(routeUrl($route, $admin->id))->assertOk();
+    }
+});
+
+it('keeps admins out of the teacher workspace', function () {
+    $admin = User::factory()->admin()->create();
+
+    $this->actingAs($admin)->get(route('madrasa.my.dashboard'))->assertForbidden();
+});
+
+it('lets teachers open their dashboard and profile', function () {
+    $teacher = User::factory()->teacher()->create();
+
+    $this->actingAs($teacher)->get(route('madrasa.my.dashboard'))->assertOk();
+    $this->actingAs($teacher)->get(route('profile'))->assertOk();
+});
+
+it('builds the sidebar from permissions: teachers see no Jamaat or admin items', function () {
+    $teacher = User::factory()->teacher()->create();
+
+    $this->actingAs($teacher)->get(route('madrasa.my.dashboard'))
+        ->assertSee(__('nav.madrasa.my_dashboard'))
+        ->assertDontSee('href="'.route('jamaat.dashboard').'"', false)
+        ->assertDontSee('href="'.route('admin.users.index').'"', false)
+        ->assertDontSee('href="'.route('madrasa.dashboard').'"', false)
+        ->assertDontSee(__('nav.admin.users'));
+});
+
+it('sends security headers', function () {
+    $this->get('/login')
+        ->assertHeader('X-Frame-Options', 'DENY')
+        ->assertHeader('X-Content-Type-Options', 'nosniff');
+});

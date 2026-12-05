@@ -1,0 +1,36 @@
+@props(['title' => null])
+@inject('settings', 'App\Core\Settings\Settings')
+<!DOCTYPE html>
+<html lang="{{ app()->getLocale() }}" class="h-full">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{{ $title ? $title.' · ' : '' }}{{ $settings->localized('org.jamaat_name') }}</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @livewireStyles
+</head>
+<body class="h-full text-sm">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:shadow-pop">{{ __('nav.skip_to_content') }}</a>
+
+    <div x-data="appShell" class="min-h-full">
+        <x-nav.sidebar />
+
+        <div class="flex min-h-screen flex-col transition-[padding] duration-200" :class="collapsed ? 'lg:pl-[72px]' : 'lg:pl-64'">
+            <x-nav.topbar :title="$title" />
+
+            <main id="main" class="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
+                {{ $slot }}
+            </main>
+
+            <footer class="no-print mx-auto w-full max-w-[1440px] px-4 pb-6 text-xs text-ink-subtle sm:px-6 lg:px-8">
+                {{ $settings->localized('org.jamaat_name') }} · {{ __('nav.footer_internal') }}
+            </footer>
+        </div>
+    </div>
+
+    <x-ui.toast-stack />
+    @livewireScriptConfig
+</body>
+</html>

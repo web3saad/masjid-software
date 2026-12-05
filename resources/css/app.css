@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+
+@source '../views/**/*.blade.php';
+@source '../../app/**/*.php';
+@source '../../storage/framework/views/*.php';
+
+/* ---------------------------------------------------------------------------
+ | Design tokens — docs/architecture/05 §1
+ | Emerald + warm off-white base, muted gold accent, charcoal text.
+ * ------------------------------------------------------------------------- */
+@theme {
+    --font-sans: 'Inter', 'Noto Sans Kannada', 'Noto Sans Malayalam', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+
+    --color-brand-950: #032b21;
+    --color-brand-900: #053d2e;
+    --color-brand-800: #0a4d3a;
+    --color-brand-700: #0e5e47;
+    --color-brand-600: #137556;
+    --color-brand-500: #2b8a6c;
+    --color-brand-200: #bfe0d1;
+    --color-brand-100: #dcefe6;
+    --color-brand-50: #eef7f2;
+
+    --color-gold-700: #7d6225;
+    --color-gold-600: #9c7a2e;
+    --color-gold-500: #b8954a;
+    --color-gold-200: #e8d7ad;
+    --color-gold-100: #f4ecd8;
+    --color-gold-50: #fbf6ea;
+
+    --color-canvas: #f5f4ef;
+    --color-surface: #ffffff;
+    --color-surface-warm: #fbf9f4;
+    --color-ink: #1e2326;
+    --color-ink-muted: #5b6368;
+    --color-ink-subtle: #8a9095;
+    --color-line: #e3e1da;
+    --color-line-strong: #cfccc2;
+
+    --color-danger-700: #b42318;
+    --color-danger-600: #d92d20;
+    --color-danger-100: #fbd5d0;
+    --color-danger-50: #fdecea;
+    --color-warning-700: #b4690e;
+    --color-warning-100: #f8e3c2;
+    --color-warning-50: #fcf3e3;
+    --color-info-700: #2c5282;
+    --color-info-100: #d4e3f6;
+    --color-info-50: #eaf1fb;
+
+    --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.05);
+    --shadow-pop: 0 8px 24px -6px rgb(16 24 20 / 0.18), 0 2px 6px rgb(16 24 20 / 0.06);
+}
+
+/* Kannada and Malayalam glyphs stack taller — give them more room (doc 05 §1). */
+html:lang(kn),
+html:lang(ml) {
+    --text-xs--line-height: 1.65;
+    --text-sm--line-height: 1.7;
+    --text-base--line-height: 1.7;
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        background-color: var(--color-canvas);
+        color: var(--color-ink);
+        font-variant-numeric: normal;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-gold-500);
+        outline-offset: 2px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .tabular {
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Shared input look so every form control matches. */
+    .control {
+        @apply block w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-ink shadow-xs placeholder:text-ink-subtle;
+        @apply focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none;
+        @apply disabled:cursor-not-allowed disabled:bg-surface-warm disabled:text-ink-muted;
+    }
+
+    .control-invalid {
+        @apply border-danger-600 focus:border-danger-600 focus:ring-danger-50;
+    }
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}

@@ -1,0 +1,80 @@
+<?php
+
+// DRAFT translation (Malayalam) — requires native-speaker review before go-live.
+// Rules not listed here fall back to English (fallback_locale).
+return [
+    'accepted' => ':attribute അംഗീകരിക്കണം.',
+    'after_or_equal' => ':attribute :date അല്ലെങ്കിൽ അതിനുശേഷമുള്ള തീയതി ആയിരിക്കണം.',
+    'alpha_dash' => ':attribute-ൽ അക്ഷരങ്ങൾ, അക്കങ്ങൾ, ഡാഷ്, അണ്ടർസ്കോർ എന്നിവ മാത്രമേ പാടുള്ളൂ.',
+    'array' => ':attribute ഒരു പട്ടിക ആയിരിക്കണം.',
+    'before_or_equal' => ':attribute :date അല്ലെങ്കിൽ അതിനുമുമ്പുള്ള തീയതി ആയിരിക്കണം.',
+    'boolean' => ':attribute അതെ അല്ലെങ്കിൽ ഇല്ല ആയിരിക്കണം.',
+    'confirmed' => ':attribute സ്ഥിരീകരണം പൊരുത്തപ്പെടുന്നില്ല.',
+    'current_password' => 'പാസ്‌വേഡ് തെറ്റാണ്.',
+    'date' => ':attribute സാധുവായ തീയതി ആയിരിക്കണം.',
+    'date_format' => ':attribute :format രൂപത്തിൽ ആയിരിക്കണം.',
+    'decimal' => ':attribute-ന് :decimal ദശാംശ സ്ഥാനങ്ങൾ വേണം.',
+    'different' => ':attribute-ഉം :other-ഉം വ്യത്യസ്തമായിരിക്കണം.',
+    'digits' => ':attribute :digits അക്കങ്ങൾ ആയിരിക്കണം.',
+    'email' => ':attribute സാധുവായ ഇമെയിൽ വിലാസം ആയിരിക്കണം.',
+    'enum' => 'തിരഞ്ഞെടുത്ത :attribute അസാധുവാണ്.',
+    'exists' => 'തിരഞ്ഞെടുത്ത :attribute അസാധുവാണ്.',
+    'file' => ':attribute ഒരു ഫയൽ ആയിരിക്കണം.',
+    'image' => ':attribute ഒരു ചിത്രം ആയിരിക്കണം.',
+    'in' => 'തിരഞ്ഞെടുത്ത :attribute അസാധുവാണ്.',
+    'integer' => ':attribute ഒരു പൂർണ്ണസംഖ്യ ആയിരിക്കണം.',
+    'lowercase' => ':attribute ചെറിയ അക്ഷരങ്ങളിൽ ആയിരിക്കണം.',
+    'max' => [
+        'array' => ':attribute-ൽ :max-ൽ കൂടുതൽ ഇനങ്ങൾ പാടില്ല.',
+        'file' => ':attribute :max കിലോബൈറ്റിൽ കൂടരുത്.',
+        'numeric' => ':attribute :max-ൽ കൂടരുത്.',
+        'string' => ':attribute :max അക്ഷരങ്ങളിൽ കൂടരുത്.',
+    ],
+    'mimes' => ':attribute :values തരത്തിലുള്ള ഫയൽ ആയിരിക്കണം.',
+    'min' => [
+        'array' => ':attribute-ൽ കുറഞ്ഞത് :min ഇനങ്ങൾ വേണം.',
+        'file' => ':attribute കുറഞ്ഞത് :min കിലോബൈറ്റ് ആയിരിക്കണം.',
+        'numeric' => ':attribute കുറഞ്ഞത് :min ആയിരിക്കണം.',
+        'string' => ':attribute-ൽ കുറഞ്ഞത് :min അക്ഷരങ്ങൾ വേണം.',
+    ],
+    'numeric' => ':attribute ഒരു സംഖ്യ ആയിരിക്കണം.',
+    'password' => [
+        'letters' => ':attribute-ൽ കുറഞ്ഞത് ഒരു അക്ഷരം വേണം.',
+        'mixed' => ':attribute-ൽ കുറഞ്ഞത് ഒരു വലിയക്ഷരവും ഒരു ചെറിയക്ഷരവും വേണം.',
+        'numbers' => ':attribute-ൽ കുറഞ്ഞത് ഒരു അക്കം വേണം.',
+        'symbols' => ':attribute-ൽ കുറഞ്ഞത് ഒരു ചിഹ്നം വേണം.',
+        'uncompromised' => 'നൽകിയ :attribute ഒരു ഡാറ്റ ചോർച്ചയിൽ കണ്ടെത്തി. മറ്റൊരു :attribute തിരഞ്ഞെടുക്കുക.',
+    ],
+    'regex' => ':attribute-ന്റെ രൂപം അസാധുവാണ്.',
+    'required' => ':attribute ആവശ്യമാണ്.',
+    'required_if' => ':other :value ആകുമ്പോൾ :attribute ആവശ്യമാണ്.',
+    'same' => ':attribute-ഉം :other-ഉം പൊരുത്തപ്പെടണം.',
+    'string' => ':attribute വാചകം ആയിരിക്കണം.',
+    'unique' => 'ഈ :attribute ഇതിനകം ഉപയോഗത്തിലുണ്ട്.',
+    'uploaded' => ':attribute അപ്‌ലോഡ് പരാജയപ്പെട്ടു.',
+
+    'custom' => [
+        'password' => [
+            'not_username' => 'പാസ്‌വേഡ് യൂസർനെയിമിന് തുല്യമാകരുത്.',
+            'same_as_current' => 'നിലവിലെ പാസ്‌വേഡിൽ നിന്ന് വ്യത്യസ്തമായ ഒന്ന് തിരഞ്ഞെടുക്കുക.',
+        ],
+        'username' => [
+            'regex' => 'യൂസർനെയിമിൽ ചെറിയ ഇംഗ്ലീഷ് അക്ഷരങ്ങൾ, അക്കങ്ങൾ, ഡോട്ട്, ഡാഷ്, അണ്ടർസ്കോർ എന്നിവ മാത്രമേ പാടുള്ളൂ.',
+        ],
+    ],
+
+    'attributes' => [
+        'login' => 'യൂസർനെയിം അല്ലെങ്കിൽ ഇമെയിൽ',
+        'password' => 'പാസ്‌വേഡ്',
+        'password_confirmation' => 'പാസ്‌വേഡ് സ്ഥിരീകരണം',
+        'current_password' => 'നിലവിലെ പാസ്‌വേഡ്',
+        'sessions_password' => 'പാസ്‌വേഡ്',
+        'name' => 'പേര്',
+        'username' => 'യൂസർനെയിം',
+        'email' => 'ഇമെയിൽ',
+        'locale' => 'ഭാഷ',
+        'role' => 'റോൾ',
+        'from' => 'ആരംഭ തീയതി',
+        'to' => 'അവസാന തീയതി',
+    ],
+];
