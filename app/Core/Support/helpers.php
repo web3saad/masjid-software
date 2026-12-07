@@ -1,6 +1,7 @@
 <?php
 
 use App\Core\Support\Money;
+use App\Core\Tenancy\Tenancy;
 
 if (! function_exists('money')) {
     /**
@@ -19,5 +20,13 @@ if (! function_exists('num')) {
     function num(int|float|string|null $value): string
     {
         return Money::number($value);
+    }
+}
+
+if (! function_exists('tenant_id')) {
+    /** Id of the masjid the current request or task works for, or null (platform / guest). */
+    function tenant_id(): ?int
+    {
+        return app(Tenancy::class)->id();
     }
 }

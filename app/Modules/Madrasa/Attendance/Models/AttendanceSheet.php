@@ -3,6 +3,7 @@
 namespace App\Modules\Madrasa\Attendance\Models;
 
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Models\User;
 use App\Modules\Madrasa\Academics\Models\Division;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -16,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable(['division_id', 'attendance_date', 'session', 'marked_by', 'submitted_at'])]
 class AttendanceSheet extends Model
 {
-    use TracksUsers;
+    use BelongsToMasjid, TracksUsers;
 
     protected function casts(): array
     {

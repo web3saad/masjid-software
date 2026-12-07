@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\Route;
  */
 class NavigationRegistry
 {
+    /** Pseudo-permission: shown only to platform administrators (who hold no roles). */
+    public const PLATFORM = 'platform';
+
     /** @var array<string, array{label: string, items: list<NavItem>}> */
     private array $groups = [];
 
@@ -43,7 +46,9 @@ class NavigationRegistry
         foreach ($this->groups as $key => $group) {
             $items = array_values(array_filter(
                 $group['items'],
-                fn (NavItem $item) => Route::has($item->route) && $user->canAny($item->permissions),
+                fn (NavItem $item) => Route::has($item->route) && ($item->permissions === [self::PLATFORM]
+                    ? $user->isPlatformAdmin()
+                    : ! $user->isPlatformAdmin() && $user->canAny($item->permissions)),
             ));
 
             if ($items !== []) {
@@ -86,7 +91,13 @@ class NavigationRegistry
         $nav->group('admin', 'nav.groups.admin')
             ->add('admin', new NavItem('nav.admin.users', 'admin.users.index', 'user-cog', ['users.manage'], 'admin.users.*'))
             ->add('admin', new NavItem('nav.admin.settings', 'admin.settings', 'settings', ['settings.manage'], 'admin.settings*'))
-            ->add('admin', new NavItem('nav.admin.audit', 'admin.audit-logs', 'scroll-text', ['audit.view'], 'admin.audit-logs*|admin.login-history*'));
+            ->add('admin', new NavItem('nav.admin.audit', 'admin.audit-logs', 'scroll-text', ['audit.view'], 'admin.audit-logs*|admin.login-history*'))
+            ->add('admin', new NavItem('nav.admin.subscription', 'subscription', 'wallet', ['settings.manage'], 'subscription'));
+
+        $nav->group('platform', 'nav.groups.platform')
+            ->add('platform', new NavItem('nav.platform.dashboard', 'platform.dashboard', 'layout-dashboard', [self::PLATFORM]))
+            ->add('platform', new NavItem('nav.platform.masjids', 'platform.masjids.index', 'landmark', [self::PLATFORM], 'platform.masjids.*'))
+            ->add('platform', new NavItem('nav.platform.plans', 'platform.plans', 'wallet', [self::PLATFORM], 'platform.plans'));
 
         return $nav;
     }

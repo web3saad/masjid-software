@@ -29,7 +29,7 @@ class LedgerQuery
      */
     public function matrix(?string $asOf = null): Collection
     {
-        return DB::table('ledger_entries')
+        return DB::table('ledger_entries')->where('masjid_id', tenant_id())
             ->when($asOf, fn ($q) => $q->where('entry_date', '<=', $asOf))
             ->groupBy('financial_account_id', 'fund_id')
             ->get(['financial_account_id', 'fund_id', DB::raw('SUM(amount) AS balance')]);

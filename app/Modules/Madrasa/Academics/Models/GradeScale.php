@@ -3,6 +3,7 @@
 namespace App\Modules\Madrasa\Academics\Models;
 
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Madrasa\Examinations\Models\Examination;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable(['name', 'is_default', 'is_locked'])]
 class GradeScale extends Model
 {
-    use TracksUsers;
+    use BelongsToMasjid, TracksUsers;
 
     protected function casts(): array
     {

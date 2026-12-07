@@ -12,7 +12,7 @@ return [
         'trust' => 'Safety',
         'faq' => 'Questions',
         'sign_in' => 'Sign in',
-        'demo' => 'Request a demo',
+        'demo' => 'Start free trial',
         'menu' => 'Menu',
         'close' => 'Close menu',
     ],
@@ -21,7 +21,7 @@ return [
         'eyebrow' => 'Made for mosques and madrasas',
         'title' => 'Everything your masjid needs, in one simple place.',
         'text' => 'Keep your families, donations, madrasa and records neatly organised — so your committee spends less time on paperwork and more time serving the community.',
-        'primary' => 'Request a demo',
+        'primary' => 'Start your free trial',
         'secondary' => 'See how it helps',
         'note' => 'Works in Kannada, Malayalam and English',
         'receipt' => 'Receipt ready',
@@ -110,28 +110,29 @@ return [
 
     'steps' => [
         'eyebrow' => 'Getting started',
-        'title' => 'We take care of the setup.',
+        'title' => 'Ready in a few minutes.',
         'items' => [
-            ['title' => 'We prepare it', 'text' => 'We set up your own private system with your masjid’s name and funds.'],
+            ['title' => 'Register your masjid', 'text' => 'Fill in a short form. Your private account is ready at once, with your funds already set up.'],
             ['title' => 'You add your records', 'text' => 'Add your families, members and students. We guide you at every step.'],
-            ['title' => 'You start using it', 'text' => 'Your committee and teachers sign in and begin. We are here whenever you need help.'],
+            ['title' => 'You start using it', 'text' => 'Your committee and teachers sign in and begin. After the free trial, it is one simple monthly subscription.'],
         ],
     ],
 
     'faq' => [
         'title' => 'Questions you may have.',
         'items' => [
-            ['q' => 'Who owns our information?', 'a' => 'You do. Each masjid gets its own private system, kept separate from every other masjid.'],
+            ['q' => 'Who owns our information?', 'a' => 'You do. Your masjid’s records are private to your account — no other masjid can ever see them.'],
             ['q' => 'Can we use it in our language?', 'a' => 'Yes. It works in Kannada, Malayalam and English, and each person can choose the language they like.'],
             ['q' => 'Can teachers see everything?', 'a' => 'No. Teachers only see the classes given to them. Accounts and community records are for administrators only.'],
             ['q' => 'Do we need a computer expert?', 'a' => 'No. If you can use a phone or a web browser, you can use this. We take care of setup, updates and backups.'],
-            ['q' => 'How much does it cost?', 'a' => 'The price is simple and depends on your masjid. Contact us and we will explain it after a short demo.'],
+            ['q' => 'How much does it cost?', 'a' => 'Start with a free trial — no payment needed. After that it is one simple monthly subscription per masjid. Contact us for the current price.'],
         ],
     ],
 
     'cta' => [
-        'title' => 'See how it can help your masjid.',
-        'text' => 'A short, friendly demo that answers your own questions. No pressure.',
+        'title' => 'Try it with your own masjid.',
+        'text' => 'Start a free trial in a few minutes. No payment needed. Questions? We are happy to talk.',
+        'trial' => 'Start free trial',
         'email' => 'Email us',
         'whatsapp' => 'Chat on WhatsApp',
         'sign_in' => 'Already a customer? Sign in',

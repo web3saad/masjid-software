@@ -5,6 +5,8 @@ use App\Core\Auth\Middleware\EnsureUserIsActive;
 use App\Core\Http\Middleware\SecurityHeaders;
 use App\Core\Localization\DocumentLocale;
 use App\Core\Localization\SetLocale;
+use App\Core\Tenancy\IdentifyMasjid;
+use App\Modules\Platform\Http\EnsurePlatformAdmin;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -22,9 +24,17 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
+            IdentifyMasjid::class,
             SetLocale::class,
             SecurityHeaders::class,
         ]);
+
+        // The current masjid must be known before route-model binding, so a URL can
+        // never load another masjid's record.
+        $middleware->prependToPriorityList(
+            before: SubstituteBindings::class,
+            prepend: IdentifyMasjid::class,
+        );
 
         $middleware->alias([
             'active' => EnsureUserIsActive::class,
@@ -33,6 +43,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'permission' => PermissionMiddleware::class,
             'role_or_permission' => RoleOrPermissionMiddleware::class,
             'doc.locale' => DocumentLocale::class,
+            'platform' => EnsurePlatformAdmin::class,
         ]);
 
         // Check the role BEFORE route-model binding, so a teacher gets 403 on every Jamaat URL

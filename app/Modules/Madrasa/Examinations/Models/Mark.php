@@ -4,6 +4,7 @@ namespace App\Modules\Madrasa\Examinations\Models;
 
 use App\Core\Audit\Auditable;
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Models\User;
 use App\Modules\Madrasa\Examinations\Enums\MarkStatus;
 use App\Modules\Madrasa\Students\Models\StudentEnrollment;
@@ -16,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['examination_subject_id', 'student_enrollment_id', 'marks_obtained', 'is_absent', 'grade', 'remarks', 'status', 'entered_by'])]
 class Mark extends Model
 {
-    use Auditable, TracksUsers;
+    use Auditable, BelongsToMasjid, TracksUsers;
 
     protected function casts(): array
     {

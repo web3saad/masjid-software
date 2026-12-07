@@ -4,6 +4,7 @@ namespace App\Modules\Madrasa\Examinations\Models;
 
 use App\Core\Audit\Auditable;
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Models\User;
 use App\Modules\Madrasa\Academics\Models\AcademicYear;
 use App\Modules\Madrasa\Academics\Models\GradeScale;
@@ -19,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable(['academic_year_id', 'name', 'type', 'grade_scale_id', 'starts_on', 'ends_on', 'status', 'published_by', 'published_at'])]
 class Examination extends Model
 {
-    use Auditable, TracksUsers;
+    use Auditable, BelongsToMasjid, TracksUsers;
 
     protected function casts(): array
     {

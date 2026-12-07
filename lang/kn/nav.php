@@ -6,6 +6,7 @@ return [
         'jamaat' => 'ಜಮಾಅತ್',
         'madrasa' => 'ಮದ್ರಸ',
         'admin' => 'ಆಡಳಿತ',
+        'platform' => 'ಪ್ಲಾಟ್‌ಫಾರ್ಮ್',
     ],
 
     'jamaat' => [
@@ -38,9 +39,17 @@ return [
         'users' => 'ಬಳಕೆದಾರರ ನಿರ್ವಹಣೆ',
         'settings' => 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
         'audit' => 'ಚಟುವಟಿಕೆ ದಾಖಲೆ',
+        'subscription' => 'ಚಂದಾದಾರಿಕೆ',
     ],
 
     'main_navigation' => 'ಮುಖ್ಯ ಮೆನು',
+    'platform_console' => 'ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಕನ್ಸೋಲ್',
+
+    'platform' => [
+        'dashboard' => 'ಅವಲೋಕನ',
+        'masjids' => 'ಮಸೀದಿಗಳು',
+        'plans' => 'ಯೋಜನೆಗಳು',
+    ],
     'skip_to_content' => 'ವಿಷಯಕ್ಕೆ ನೇರವಾಗಿ ಹೋಗಿ',
     'collapse_sidebar' => 'ಸೈಡ್‌ಬಾರ್ ಕುಗ್ಗಿಸಿ',
     'expand_sidebar' => 'ಸೈಡ್‌ಬಾರ್ ವಿಸ್ತರಿಸಿ',

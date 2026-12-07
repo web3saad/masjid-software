@@ -3,6 +3,7 @@
 namespace App\Modules\Madrasa\Academics\Models;
 
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
@@ -15,7 +16,7 @@ use Spatie\Translatable\HasTranslations;
 #[Fillable(['name', 'level', 'is_active'])]
 class MadrasaClass extends Model
 {
-    use HasTranslations, SoftDeletes, TracksUsers;
+    use BelongsToMasjid, HasTranslations, SoftDeletes, TracksUsers;
 
     public array $translatable = ['name'];
 

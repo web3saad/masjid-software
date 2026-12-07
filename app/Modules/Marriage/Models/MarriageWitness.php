@@ -3,6 +3,7 @@
 namespace App\Modules\Marriage\Models;
 
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Community\Models\Resident;
 use App\Modules\Marriage\Enums\MarriageSide;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -14,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['marriage_application_id', 'side', 'full_name', 'father_name', 'address', 'mobile', 'resident_id', 'sort_order'])]
 class MarriageWitness extends Model
 {
-    use TracksUsers;
+    use BelongsToMasjid, TracksUsers;
 
     protected function casts(): array
     {

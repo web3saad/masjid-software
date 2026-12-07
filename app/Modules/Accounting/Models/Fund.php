@@ -3,6 +3,7 @@
 namespace App\Modules\Accounting\Models;
 
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Accounting\Enums\FundType;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -17,7 +18,7 @@ use Spatie\Translatable\HasTranslations;
 #[Fillable(['code', 'name', 'type', 'description', 'is_active'])]
 class Fund extends Model
 {
-    use HasTranslations, TracksUsers;
+    use BelongsToMasjid, HasTranslations, TracksUsers;
 
     public array $translatable = ['name'];
 

@@ -3,6 +3,7 @@
 namespace App\Modules\Accounting\Models;
 
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Accounting\Enums\DueStatus;
 use App\Modules\Community\Models\Household;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable(['household_id', 'period', 'amount_due', 'amount_paid', 'status', 'waived_by', 'waived_reason'])]
 class ContributionDue extends Model
 {
-    use TracksUsers;
+    use BelongsToMasjid, TracksUsers;
 
     protected function casts(): array
     {

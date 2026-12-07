@@ -3,6 +3,7 @@
 namespace App\Modules\Madrasa\Examinations\Models;
 
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Madrasa\Academics\Models\MadrasaClass;
 use App\Modules\Madrasa\Academics\Models\Subject;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable(['examination_id', 'class_id', 'subject_id', 'exam_date', 'max_marks', 'pass_marks'])]
 class ExaminationSubject extends Model
 {
-    use TracksUsers;
+    use BelongsToMasjid, TracksUsers;
 
     protected function casts(): array
     {

@@ -5,6 +5,7 @@ namespace App\Modules\Welfare\Models;
 use App\Core\Audit\Auditable;
 use App\Core\Files\File;
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Core\Workflow\ApprovalRecord;
 use App\Modules\Community\Models\Household;
 use App\Modules\Community\Models\Resident;
@@ -26,7 +27,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 ])]
 class WelfareRequest extends Model
 {
-    use Auditable, TracksUsers;
+    use Auditable, BelongsToMasjid, TracksUsers;
 
     public const OPEN_STATUSES = [WelfareStatus::Submitted, WelfareStatus::UnderVerification];
 

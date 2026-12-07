@@ -53,6 +53,14 @@ return [
         'promoted' => 'സ്ഥാനക്കയറ്റം നൽകി',
         'locked' => 'ലോക്ക് ചെയ്തു',
         'unpublished' => 'പ്രസിദ്ധീകരണം പിൻവലിച്ചു',
+        'masjid_registered' => 'പള്ളി രജിസ്റ്റർ ചെയ്തു',
+        'subscription_paid' => 'സബ്സ്ക്രിപ്ഷൻ പേയ്മെന്റ് രേഖപ്പെടുത്തി:',
+        'trial_extended' => 'സൗജന്യ ട്രയൽ നീട്ടി:',
+        'masjid_suspended' => 'സസ്പെൻഡ് ചെയ്തു',
+        'masjid_reactivated' => 'വീണ്ടും സജീവമാക്കി',
+        'plan_changed' => 'പ്ലാൻ മാറ്റി:',
+        'plan_created' => 'പ്ലാൻ സൃഷ്ടിച്ചു',
+        'plan_updated' => 'പ്ലാൻ പുതുക്കി',
     ],
 
     'subjects' => [
@@ -61,6 +69,8 @@ return [
         'permission' => 'അനുമതി',
         'audit_log' => 'പ്രവർത്തന എൻട്രി',
         'login_history' => 'സൈൻ ഇൻ രേഖ',
+        'masjid' => 'പള്ളി',
+        'plan' => 'പ്ലാൻ',
         'approval_record' => 'അംഗീകാരം',
         'setting' => 'ക്രമീകരണം',
         'file' => 'ഫയൽ',

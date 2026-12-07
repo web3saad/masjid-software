@@ -2,6 +2,7 @@
 
 namespace App\Modules\Accounting\Models;
 
+use App\Core\Tenancy\BelongsToMasjid;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
@@ -15,6 +16,8 @@ use LogicException;
 #[Fillable(['transaction_id', 'financial_account_id', 'fund_id', 'entry_date', 'amount'])]
 class LedgerEntry extends Model
 {
+    use BelongsToMasjid;
+
     public const UPDATED_AT = null;
 
     protected static function booted(): void

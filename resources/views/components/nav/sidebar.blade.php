@@ -1,6 +1,9 @@
 @inject('navigation', 'App\Core\Navigation\NavigationRegistry')
 @inject('settings', 'App\Core\Settings\Settings')
 @php($groups = $navigation->forUser(auth()->user()))
+@php($platform = (bool) auth()->user()?->isPlatformAdmin())
+@php($orgName = $platform ? config('landing.name') : $settings->localized('org.jamaat_name'))
+@php($orgSub = $platform ? __('nav.platform_console') : $settings->localized('org.madrasa_name'))
 
 {{-- Desktop sidebar (≥1024px): fixed, collapsible to an icon rail. --}}
 <aside class="no-print fixed inset-y-0 left-0 z-30 hidden flex-col bg-brand-900 text-surface-warm transition-[width] duration-200 lg:flex"
@@ -10,8 +13,8 @@
             <x-ui.icon name="landmark" class="size-5" />
         </span>
         <div class="min-w-0" x-show="!collapsed">
-            <p class="truncate text-sm font-semibold text-white">{{ $settings->localized('org.jamaat_name') }}</p>
-            <p class="truncate text-xs text-white/60">{{ $settings->localized('org.madrasa_name') }}</p>
+            <p class="truncate text-sm font-semibold text-white">{{ $orgName }}</p>
+            <p class="truncate text-xs text-white/60">{{ $orgSub }}</p>
         </div>
     </div>
 
@@ -40,7 +43,7 @@
                 <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-950 text-gold-500">
                     <x-ui.icon name="landmark" class="size-5" />
                 </span>
-                <p class="truncate text-sm font-semibold text-white">{{ $settings->localized('org.jamaat_name') }}</p>
+                <p class="truncate text-sm font-semibold text-white">{{ $orgName }}</p>
             </div>
             <button type="button" @click="closeDrawer()" class="rounded-md p-2 text-white/70 hover:bg-white/5 hover:text-white" aria-label="{{ __('nav.close_menu') }}">
                 <x-ui.icon name="x" class="size-5" />

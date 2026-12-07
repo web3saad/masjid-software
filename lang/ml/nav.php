@@ -6,6 +6,7 @@ return [
         'jamaat' => 'ജമാഅത്ത്',
         'madrasa' => 'മദ്റസ',
         'admin' => 'ഭരണം',
+        'platform' => 'പ്ലാറ്റ്ഫോം',
     ],
 
     'jamaat' => [
@@ -38,9 +39,17 @@ return [
         'users' => 'ഉപയോക്തൃ നിയന്ത്രണം',
         'settings' => 'ക്രമീകരണങ്ങൾ',
         'audit' => 'പ്രവർത്തന രേഖ',
+        'subscription' => 'സബ്സ്ക്രിപ്ഷൻ',
     ],
 
     'main_navigation' => 'പ്രധാന മെനു',
+    'platform_console' => 'പ്ലാറ്റ്ഫോം കൺസോൾ',
+
+    'platform' => [
+        'dashboard' => 'അവലോകനം',
+        'masjids' => 'പള്ളികൾ',
+        'plans' => 'പ്ലാനുകൾ',
+    ],
     'skip_to_content' => 'ഉള്ളടക്കത്തിലേക്ക് പോകുക',
     'collapse_sidebar' => 'സൈഡ്ബാർ ചുരുക്കുക',
     'expand_sidebar' => 'സൈഡ്ബാർ വികസിപ്പിക്കുക',

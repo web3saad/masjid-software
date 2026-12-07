@@ -3,6 +3,7 @@
 namespace App\Modules\Accounting\Models;
 
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
@@ -14,7 +15,7 @@ use Spatie\Translatable\HasTranslations;
 #[Fillable(['code', 'name', 'default_fund_id', 'is_contribution', 'is_system', 'is_active', 'sort_order'])]
 class IncomeCategory extends Model
 {
-    use HasTranslations, TracksUsers;
+    use BelongsToMasjid, HasTranslations, TracksUsers;
 
     public array $translatable = ['name'];
 

@@ -4,6 +4,7 @@ namespace App\Modules\Marriage\Models;
 
 use App\Core\Files\File;
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Models\User;
 use App\Modules\Marriage\Enums\MarriageSide;
 use App\Modules\Marriage\Enums\VerificationStatus;
@@ -16,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['marriage_application_id', 'side', 'document_type', 'file_id', 'verification_status', 'verified_by', 'verified_at', 'remarks'])]
 class MarriageDocument extends Model
 {
-    use TracksUsers;
+    use BelongsToMasjid, TracksUsers;
 
     protected function casts(): array
     {

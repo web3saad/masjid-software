@@ -3,6 +3,7 @@
 namespace App\Modules\Madrasa\Academics\Models;
 
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Madrasa\Academics\Enums\AcademicYearStatus;
 use App\Modules\Madrasa\Examinations\Models\Examination;
 use App\Modules\Madrasa\Students\Models\StudentEnrollment;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable(['name', 'starts_on', 'ends_on', 'is_current', 'status'])]
 class AcademicYear extends Model
 {
-    use TracksUsers;
+    use BelongsToMasjid, TracksUsers;
 
     protected function casts(): array
     {

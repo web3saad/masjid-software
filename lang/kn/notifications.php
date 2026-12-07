@@ -13,5 +13,6 @@ return [
         'welfare_submitted' => 'ಹೊಸ ಕಲ್ಯಾಣ ಅರ್ಜಿ :no ಗೆ ತೀರ್ಮಾನ ಬೇಕು.',
         'results_published' => ':exam ಫಲಿತಾಂಶ ಪ್ರಕಟಿಸಲಾಗಿದೆ.',
         'dues_generated' => ':month ತಿಂಗಳ ವಂತಿಗೆ :count ಕುಟುಂಬಗಳಿಗೆ ರಚಿಸಲಾಗಿದೆ.',
+        'masjid_registered' => 'ಹೊಸ ಮಸೀದಿ ನೋಂದಣಿ: :name, :city.',
     ],
 ];

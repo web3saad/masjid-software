@@ -2,6 +2,7 @@
 
 namespace App\Core\Audit;
 
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -17,6 +18,8 @@ use LogicException;
 #[Fillable(['user_id', 'event', 'auditable_type', 'auditable_id', 'old_values', 'new_values', 'reason', 'ip_address', 'user_agent', 'url'])]
 class AuditLog extends Model
 {
+    use BelongsToMasjid;
+
     public const UPDATED_AT = null;
 
     protected static function booted(): void

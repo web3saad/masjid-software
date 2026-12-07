@@ -2,6 +2,7 @@
 
 namespace App\Core\Workflow;
 
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -19,6 +20,8 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 #[Fillable(['approvable_type', 'approvable_id', 'action', 'from_status', 'to_status', 'comment', 'acted_by', 'acted_at'])]
 class ApprovalRecord extends Model
 {
+    use BelongsToMasjid;
+
     protected function casts(): array
     {
         return ['acted_at' => 'datetime'];

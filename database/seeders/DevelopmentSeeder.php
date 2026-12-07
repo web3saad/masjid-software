@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Core\Auth\Role;
+use App\Core\Tenancy\Tenancy;
 use App\Models\User;
 use App\Modules\Accounting\Enums\PaymentMethod;
 use App\Modules\Accounting\Enums\TransactionStatus;
@@ -38,6 +39,9 @@ use App\Modules\Madrasa\Teachers\Models\Teacher;
 use App\Modules\Madrasa\Teachers\Models\TeacherClassAssignment;
 use App\Modules\Madrasa\Teachers\Models\TeacherSubjectAssignment;
 use App\Modules\Marriage\Models\MarriageApplication;
+use App\Modules\Platform\Enums\MasjidStatus;
+use App\Modules\Platform\Models\Masjid;
+use App\Modules\Platform\Models\Plan;
 use App\Modules\Welfare\Models\WelfareRequest;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
@@ -63,6 +67,14 @@ class DevelopmentSeeder extends Seeder
         fake()->seed(1447);
 
         $this->call(DatabaseSeeder::class);
+
+        // Everything below belongs to one demo masjid.
+        $masjid = Masjid::query()->firstOrCreate(['name' => 'Demo Jamaat'], [
+            'city' => 'Mangaluru', 'state' => 'Karnataka', 'contact_name' => 'Demo Admin', 'contact_phone' => '9000000000',
+            'plan_id' => Plan::query()->value('id'), 'status' => MasjidStatus::Active, 'paid_until' => null,
+        ]);
+        app(Tenancy::class)->set($masjid);
+        $this->call(ReferenceDataSeeder::class);
 
         DB::transaction(function (): void {
             $admin = $this->user('Jamaat Administrator', 'admin', 'Admin@12345', Role::JamaatAdmin);

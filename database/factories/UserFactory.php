@@ -39,6 +39,12 @@ class UserFactory extends Factory
         return $this->afterCreating(fn (User $user) => $user->assignRole(Role::Teacher->value));
     }
 
+    /** The software vendor's operator: belongs to no masjid. */
+    public function platformAdmin(): static
+    {
+        return $this->state(fn () => ['masjid_id' => null, 'is_platform_admin' => true]);
+    }
+
     public function inactive(): static
     {
         return $this->state(fn () => ['is_active' => false]);

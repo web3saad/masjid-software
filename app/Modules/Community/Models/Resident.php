@@ -6,6 +6,7 @@ use App\Core\Audit\Auditable;
 use App\Core\Files\File;
 use App\Core\Support\Concerns\TracksUsers;
 use App\Core\Support\Text\TextNormalizer;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Community\Enums\Gender;
 use App\Modules\Community\Enums\MaritalStatus;
 use App\Modules\Community\Enums\RelationToHead;
@@ -40,7 +41,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 ])]
 class Resident extends Model
 {
-    use Auditable, HasFactory, SoftDeletes, TracksUsers;
+    use Auditable, BelongsToMasjid, HasFactory, SoftDeletes, TracksUsers;
 
     protected static function booted(): void
     {

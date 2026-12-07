@@ -3,6 +3,7 @@
 namespace App\Modules\Events\Models;
 
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Events\Enums\AnnouncementAudience;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -14,7 +15,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 #[Fillable(['title', 'body', 'audience', 'is_pinned', 'published_at', 'expires_at'])]
 class Announcement extends Model
 {
-    use SoftDeletes, TracksUsers;
+    use BelongsToMasjid, SoftDeletes, TracksUsers;
 
     protected function casts(): array
     {

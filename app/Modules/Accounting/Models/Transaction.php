@@ -5,6 +5,7 @@ namespace App\Modules\Accounting\Models;
 use App\Core\Audit\Auditable;
 use App\Core\Files\File;
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Core\Workflow\ApprovalRecord;
 use App\Models\User;
 use App\Modules\Accounting\Enums\PaymentMethod;
@@ -36,7 +37,7 @@ use LogicException;
 ])]
 class Transaction extends Model
 {
-    use Auditable, TracksUsers;
+    use Auditable, BelongsToMasjid, TracksUsers;
 
     protected static function booted(): void
     {

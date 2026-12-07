@@ -52,6 +52,14 @@ return [
         'promoted' => 'promoted',
         'locked' => 'locked',
         'unpublished' => 'unpublished',
+        'masjid_registered' => 'registered the masjid',
+        'subscription_paid' => 'recorded a subscription payment for',
+        'trial_extended' => 'extended the free trial of',
+        'masjid_suspended' => 'suspended',
+        'masjid_reactivated' => 'reactivated',
+        'plan_changed' => 'changed the plan of',
+        'plan_created' => 'created the plan',
+        'plan_updated' => 'updated the plan',
     ],
 
     'subjects' => [
@@ -60,6 +68,8 @@ return [
         'permission' => 'permission',
         'audit_log' => 'audit entry',
         'login_history' => 'sign-in record',
+        'masjid' => 'masjid',
+        'plan' => 'plan',
         'approval_record' => 'approval',
         'setting' => 'setting',
         'file' => 'file',

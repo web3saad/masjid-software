@@ -4,9 +4,9 @@ use App\Core\Auth\LoginEvent;
 use App\Core\Auth\LoginHistory;
 use App\Models\User;
 
-it('shows the login page and has no registration route', function () {
+it('shows the login page and the masjid registration page', function () {
     $this->get('/login')->assertOk()->assertSee('name="login"', false);
-    $this->get('/register')->assertNotFound();
+    $this->get('/register')->assertOk();
 });
 
 it('logs an admin in by username and lands on the Jamaat dashboard', function () {

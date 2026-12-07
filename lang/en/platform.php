@@ -1,0 +1,92 @@
+<?php
+
+return [
+    'month' => 'month',
+
+    'status' => [
+        'trial' => 'Free trial',
+        'active' => 'Active',
+        'suspended' => 'Suspended',
+        'cancelled' => 'Cancelled',
+        'expired' => 'Expired',
+        'grace' => 'Payment due',
+    ],
+
+    'register' => [
+        'title' => 'Register your masjid',
+        'eyebrow' => ':days-day free trial',
+        'subtitle' => 'Create your account in two minutes and start using it right away. Free for :days days — no payment needed to start.',
+        'points' => [
+            'Your own private space — only your team sees your data',
+            'Families, accounts, madrasa, records and reports',
+            'Kannada, Malayalam and English',
+            'Pay monthly after the trial. Stop any time.',
+        ],
+        'after_trial' => 'After the free trial',
+        'masjid_section' => 'About your masjid',
+        'admin_section' => 'Your administrator account',
+        'admin_hint' => 'You will sign in with this. You can add teachers and other administrators later.',
+        'username_hint' => 'Small letters, numbers, dots, dashes. Example: noor.admin',
+        'password_hint' => 'At least 10 characters, with letters and numbers.',
+        'terms' => 'I agree to use this service responsibly and keep my password safe.',
+        'submit' => 'Start my :days-day free trial',
+        'creating' => 'Setting up your masjid…',
+        'have_account' => 'Already registered?',
+        'throttled' => 'Too many registrations from this connection. Please try again in an hour.',
+        'placeholders' => [
+            'masjid_name' => 'e.g. Masjid-e-Noor Juma Masjid',
+        ],
+        'attributes' => [
+            'masjid_name' => 'Masjid name',
+            'city' => 'Town / city',
+            'district' => 'District',
+            'state' => 'State',
+            'address' => 'Address',
+            'contact_name' => 'Your name',
+            'phone' => 'Mobile number',
+            'email' => 'Email (optional)',
+            'username' => 'Username',
+            'password' => 'Password',
+            'password_confirmation' => 'Confirm password',
+            'locale' => 'Language',
+            'plan_id' => 'Plan',
+            'terms' => 'agreement',
+        ],
+    ],
+
+    'subscription' => [
+        'title' => 'Subscription',
+        'headline' => [
+            'ok' => 'Your subscription is active',
+            'grace' => 'Your payment is due',
+            'expired' => 'Your subscription has ended',
+            'blocked' => 'Your account is paused',
+        ],
+        'text' => [
+            'ok' => 'You can use everything until :date.',
+            'grace' => 'Your paid period ended on :date. Please renew soon to keep using the system.',
+            'expired' => 'Your access ended on :date. Your data is safe — renew to continue where you left off.',
+            'blocked' => 'Your account has been paused. Your data is safe. Please contact us to continue.',
+            'no_end' => 'Your subscription has no end date.',
+        ],
+        'plan' => 'Plan',
+        'price' => 'Price',
+        'trial_ends' => 'Trial ends',
+        'paid_until' => 'Paid until',
+        'how_to_pay' => 'How to renew',
+        'how_to_pay_text' => 'Contact us to pay by UPI or bank transfer. We will renew your account the same day.',
+        'ask_admin' => 'Please ask your masjid’s administrator to renew the subscription.',
+        'whatsapp_text' => 'Assalamu alaikum, I would like to renew the subscription for :name.',
+        'email_subject' => 'Subscription renewal — :name',
+        'payments' => 'Payments',
+        'back' => 'Back to the dashboard',
+        'sign_out' => 'Sign out',
+    ],
+
+    'banner' => [
+        'trial' => '{0} Your free trial ends today.|{1} Your free trial ends tomorrow.|[2,*] Your free trial ends in :count days.',
+        'renew' => '{0} Your subscription ends today.|{1} Your subscription ends tomorrow.|[2,*] Your subscription ends in :count days.',
+        'grace' => 'Your payment is due. Renew before :date to avoid interruption.',
+        'action' => 'Renew now',
+    ],
+];

@@ -126,7 +126,7 @@ final class DashboardQuery
      */
     public function yearlySeries(): array
     {
-        $rows = DB::table('transactions')
+        $rows = DB::table('transactions')->where('transactions.masjid_id', tenant_id())
             ->join('financial_years', 'financial_years.id', '=', 'transactions.financial_year_id')
             ->where('transactions.status', TransactionStatus::Posted->value)
             ->whereIn('transactions.type', [TransactionType::Income->value, TransactionType::Expense->value])

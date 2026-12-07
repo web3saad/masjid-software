@@ -5,6 +5,9 @@ namespace App\Console\Commands;
 use App\Core\Auth\PasswordRules;
 use App\Core\Auth\Role;
 use App\Core\Auth\UserAccountService;
+use App\Core\Tenancy\Tenancy;
+use App\Models\User;
+use App\Modules\Platform\Models\Masjid;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -21,12 +24,28 @@ class CreateAdmin extends Command
         {--name= : Full name}
         {--username= : Username used to sign in}
         {--email= : Optional email}
-        {--password= : Password (prompted securely when omitted)}';
+        {--password= : Password (prompted securely when omitted)}
+        {--masjid= : Id of the masjid this administrator belongs to (needed when there is more than one)}
+        {--platform : Create a platform administrator instead: runs the service, belongs to no masjid}';
 
-    protected $description = 'Create a Jamaat administrator account';
+    protected $description = 'Create a Jamaat administrator account, or a platform administrator with --platform';
 
-    public function handle(UserAccountService $accounts): int
+    public function handle(UserAccountService $accounts, Tenancy $tenancy): int
     {
+        $masjid = null;
+
+        if (! $this->option('platform')) {
+            $masjid = $this->option('masjid')
+                ? Masjid::query()->find($this->option('masjid'))
+                : (Masjid::query()->count() === 1 ? Masjid::query()->first() : null);
+
+            if (! $masjid) {
+                $this->components->error('Pass --masjid=<id> (see the platform console), or --platform for a platform administrator.');
+
+                return self::FAILURE;
+            }
+        }
+
         // Prompt only for what was not passed as an option, and only in an interactive terminal.
         $interactive = $this->input->isInteractive();
         $ask = fn (string $option, callable $prompt) => $this->option($option) ?? ($interactive ? $prompt() : null);
@@ -56,10 +75,24 @@ class CreateAdmin extends Command
             return self::FAILURE;
         }
 
-        [$user] = $accounts->create($data, Role::JamaatAdmin);
-        $user->forceFill(['password' => $password, 'must_change_password' => false, 'password_changed_at' => now()])->save();
+        if ($masjid === null) {
+            $user = User::query()->forceCreate([
+                'name' => $data['name'], 'username' => $data['username'], 'email' => $data['email'], 'locale' => $data['locale'],
+                'password' => $password, 'is_active' => true, 'is_platform_admin' => true, 'must_change_password' => false, 'password_changed_at' => now(),
+            ]);
+            $this->components->info("Platform administrator \"{$user->username}\" created. Sign in at ".url('/login'));
 
-        $this->components->info("Administrator \"{$user->username}\" created. Sign in at ".url('/login'));
+            return self::SUCCESS;
+        }
+
+        $user = $tenancy->run($masjid, function () use ($accounts, $data, $password) {
+            [$user] = $accounts->create($data, Role::JamaatAdmin);
+            $user->forceFill(['password' => $password, 'must_change_password' => false, 'password_changed_at' => now()])->save();
+
+            return $user;
+        });
+
+        $this->components->info("Administrator \"{$user->username}\" created for {$masjid->name}. Sign in at ".url('/login'));
 
         return self::SUCCESS;
     }

@@ -5,6 +5,7 @@ namespace App\Modules\Registry\Models;
 use App\Core\Audit\Auditable;
 use App\Core\Files\File;
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Community\Models\Resident;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -19,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 ])]
 class DeathRecord extends Model
 {
-    use Auditable, TracksUsers;
+    use Auditable, BelongsToMasjid, TracksUsers;
 
     protected function casts(): array
     {

@@ -5,6 +5,7 @@ namespace App\Modules\Community\Models;
 use App\Core\Audit\Auditable;
 use App\Core\Files\File;
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Accounting\Models\ContributionDue;
 use App\Modules\Accounting\Models\Transaction;
 use App\Modules\Community\Enums\HouseholdStatus;
@@ -26,7 +27,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 #[Fillable(['code', 'house_name', 'house_number', 'address_line', 'area_id', 'post_office', 'pin_code', 'head_resident_id', 'mobile', 'registration_date', 'status', 'monthly_contribution', 'archived_at', 'notes'])]
 class Household extends Model
 {
-    use Auditable, HasFactory, TracksUsers;
+    use Auditable, BelongsToMasjid, HasFactory, TracksUsers;
 
     protected function casts(): array
     {

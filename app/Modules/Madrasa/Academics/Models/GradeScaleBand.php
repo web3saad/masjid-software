@@ -2,6 +2,7 @@
 
 namespace App\Modules\Madrasa\Academics\Models;
 
+use App\Core\Tenancy\BelongsToMasjid;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Attributes\WithoutTimestamps;
@@ -14,7 +15,7 @@ use Spatie\Translatable\HasTranslations;
 #[Fillable(['grade_scale_id', 'grade', 'min_percentage', 'max_percentage', 'label', 'is_passing', 'sort_order'])]
 class GradeScaleBand extends Model
 {
-    use HasTranslations;
+    use BelongsToMasjid, HasTranslations;
 
     public array $translatable = ['label'];
 

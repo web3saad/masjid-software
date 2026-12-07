@@ -11,5 +11,6 @@ return [
         'welfare_submitted' => 'New welfare request :no needs a decision.',
         'results_published' => 'Results of :exam have been published.',
         'dues_generated' => 'Monthly contributions for :month were generated for :count households.',
+        'masjid_registered' => 'New masjid registered: :name, :city.',
     ],
 ];

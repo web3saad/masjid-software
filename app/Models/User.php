@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Core\Audit\Auditable;
 use App\Core\Auth\LoginHistory;
 use App\Core\Auth\Role;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Madrasa\Teachers\Models\Teacher;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -25,13 +26,19 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use Auditable, HasFactory, HasRoles, Notifiable;
+    use Auditable, BelongsToMasjid, HasFactory, HasRoles, Notifiable;
+
+    /** Defaults matching the columns, so a freshly created user has them loaded. */
+    protected $attributes = [
+        'is_platform_admin' => false,
+    ];
 
     protected function casts(): array
     {
         return [
             'password' => 'hashed',
             'is_active' => 'boolean',
+            'is_platform_admin' => 'boolean',
             'must_change_password' => 'boolean',
             'password_changed_at' => 'datetime',
             'last_login_at' => 'datetime',
@@ -95,6 +102,12 @@ class User extends Authenticatable
         return $this->hasRole(Role::JamaatAdmin->value);
     }
 
+    /** Runs the SaaS itself (all masjids, plans, payments); belongs to no masjid. */
+    public function isPlatformAdmin(): bool
+    {
+        return (bool) $this->is_platform_admin && $this->masjid_id === null;
+    }
+
     public function isTeacher(): bool
     {
         return $this->hasRole(Role::Teacher->value);
@@ -105,6 +118,10 @@ class User extends Authenticatable
      */
     public function homeRouteName(): ?string
     {
+        if ($this->isPlatformAdmin()) {
+            return 'platform.dashboard';
+        }
+
         return match ($this->primaryRole()) {
             Role::JamaatAdmin => 'jamaat.dashboard',
             Role::Teacher => 'madrasa.my.dashboard',

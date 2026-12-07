@@ -46,6 +46,8 @@ use App\Modules\Marriage\Models\MarriageApplication;
 use App\Modules\Marriage\Models\MarriageDocument;
 use App\Modules\Marriage\Models\MarriageParty;
 use App\Modules\Marriage\Models\MarriageWitness;
+use App\Modules\Platform\Models\Masjid;
+use App\Modules\Platform\Models\Plan;
 use App\Modules\Registry\Models\BirthRecord;
 use App\Modules\Registry\Models\DeathRecord;
 use App\Modules\Welfare\Models\WelfarePayment;
@@ -61,6 +63,8 @@ final class MorphMap
 {
     public const MAP = [
         'user' => User::class,
+        'masjid' => Masjid::class,
+        'plan' => Plan::class,
         'role' => Role::class,
         'permission' => Permission::class,
         'audit_log' => AuditLog::class,

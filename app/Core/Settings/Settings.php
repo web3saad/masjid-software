@@ -55,7 +55,7 @@ class Settings
     public function set(string $key, mixed $value): void
     {
         Setting::updateOrCreate(['key' => $key], ['value' => $value]);
-        Cache::forget(self::CACHE_KEY);
+        Cache::forget($this->cacheKey());
     }
 
     /**
@@ -63,6 +63,12 @@ class Settings
      */
     public function all(): array
     {
-        return Cache::rememberForever(self::CACHE_KEY, fn () => Setting::query()->pluck('value', 'key')->all());
+        return Cache::rememberForever($this->cacheKey(), fn () => Setting::query()->pluck('value', 'key')->all());
+    }
+
+    /** Each masjid has its own settings, cached separately. */
+    private function cacheKey(): string
+    {
+        return self::CACHE_KEY.'.'.(tenant_id() ?? 0);
     }
 }

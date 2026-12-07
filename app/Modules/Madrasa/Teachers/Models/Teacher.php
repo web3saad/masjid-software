@@ -4,6 +4,7 @@ namespace App\Modules\Madrasa\Teachers\Models;
 
 use App\Core\Audit\Auditable;
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Models\User;
 use App\Modules\Community\Models\Resident;
 use App\Modules\Madrasa\Academics\Models\AcademicYear;
@@ -22,7 +23,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 #[Fillable(['code', 'resident_id', 'user_id', 'qualification', 'joining_date', 'leaving_date', 'status', 'notes'])]
 class Teacher extends Model
 {
-    use Auditable, SoftDeletes, TracksUsers;
+    use Auditable, BelongsToMasjid, SoftDeletes, TracksUsers;
 
     protected function casts(): array
     {

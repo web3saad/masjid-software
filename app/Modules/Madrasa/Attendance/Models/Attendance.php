@@ -4,6 +4,7 @@ namespace App\Modules\Madrasa\Attendance\Models;
 
 use App\Core\Audit\Auditable;
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Madrasa\Attendance\Enums\AttendanceStatus;
 use App\Modules\Madrasa\Students\Models\StudentEnrollment;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['attendance_sheet_id', 'student_enrollment_id', 'attendance_date', 'session', 'status', 'remarks'])]
 class Attendance extends Model
 {
-    use Auditable, TracksUsers;
+    use Auditable, BelongsToMasjid, TracksUsers;
 
     protected function casts(): array
     {

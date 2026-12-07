@@ -45,7 +45,7 @@ class CategoryWiseReport extends Report
 
     public function rows(array $filters, User $user): array
     {
-        $base = fn (string $type, string $col) => DB::table('transactions')
+        $base = fn (string $type, string $col) => DB::table('transactions')->where('masjid_id', tenant_id())
             ->where('status', TransactionStatus::Posted->value)->where('type', $type)
             ->whereBetween('transaction_date', [$filters['from'], $filters['to']])
             ->selectRaw("$col AS category_id, COUNT(*) AS n, SUM(amount) AS total")->groupBy($col)->get();

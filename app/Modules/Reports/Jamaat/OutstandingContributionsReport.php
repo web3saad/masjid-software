@@ -40,7 +40,7 @@ class OutstandingContributionsReport extends Report
 
     public function rows(array $filters, User $user): array
     {
-        $dues = DB::table('contribution_dues')
+        $dues = DB::table('contribution_dues')->where('masjid_id', tenant_id())
             ->whereIn('status', [DueStatus::Due->value, DueStatus::Partial->value])
             ->selectRaw('household_id, COUNT(*) AS n, MIN(period) AS oldest, SUM(amount_due - amount_paid) AS outstanding')
             ->groupBy('household_id')->orderByDesc('outstanding')->get();

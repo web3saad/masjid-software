@@ -13,5 +13,6 @@ return [
         'welfare_submitted' => 'പുതിയ ക്ഷേമ അപേക്ഷ :no ന് തീരുമാനം വേണം.',
         'results_published' => ':exam ന്റെ ഫലം പ്രസിദ്ധീകരിച്ചു.',
         'dues_generated' => ':month മാസത്തെ മാസവരി :count കുടുംബങ്ങൾക്ക് തയ്യാറാക്കി.',
+        'masjid_registered' => 'പുതിയ പള്ളി രജിസ്റ്റർ ചെയ്തു: :name, :city.',
     ],
 ];

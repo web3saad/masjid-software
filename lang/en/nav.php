@@ -5,6 +5,7 @@ return [
         'jamaat' => 'Jamaat',
         'madrasa' => 'Madrasa',
         'admin' => 'Administration',
+        'platform' => 'Platform',
     ],
 
     'jamaat' => [
@@ -37,9 +38,17 @@ return [
         'users' => 'User Management',
         'settings' => 'Settings',
         'audit' => 'Audit Log',
+        'subscription' => 'Subscription',
     ],
 
     'main_navigation' => 'Main navigation',
+    'platform_console' => 'Platform console',
+
+    'platform' => [
+        'dashboard' => 'Overview',
+        'masjids' => 'Masjids',
+        'plans' => 'Plans',
+    ],
     'skip_to_content' => 'Skip to content',
     'collapse_sidebar' => 'Collapse sidebar',
     'expand_sidebar' => 'Expand sidebar',

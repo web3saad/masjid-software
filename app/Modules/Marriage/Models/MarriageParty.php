@@ -3,6 +3,7 @@
 namespace App\Modules\Marriage\Models;
 
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Community\Models\Household;
 use App\Modules\Community\Models\Resident;
 use App\Modules\Marriage\Enums\MarriageSide;
@@ -22,7 +23,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 ])]
 class MarriageParty extends Model
 {
-    use TracksUsers;
+    use BelongsToMasjid, TracksUsers;
 
     protected function casts(): array
     {

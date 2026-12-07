@@ -4,6 +4,7 @@ namespace App\Modules\Marriage\Models;
 
 use App\Core\Audit\Auditable;
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Core\Workflow\ApprovalRecord;
 use App\Models\User;
 use App\Modules\Marriage\Enums\MarriageSide;
@@ -25,7 +26,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 ])]
 class MarriageApplication extends Model
 {
-    use Auditable, TracksUsers;
+    use Auditable, BelongsToMasjid, TracksUsers;
 
     /** Statuses that still await a decision (shown as "pending applications"). */
     public const OPEN_STATUSES = [

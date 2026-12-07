@@ -4,6 +4,7 @@ namespace App\Modules\Madrasa\Students\Models;
 
 use App\Core\Audit\Auditable;
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Community\Models\Resident;
 use App\Modules\Madrasa\Students\Enums\StudentStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -23,7 +24,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 ])]
 class Student extends Model
 {
-    use Auditable, SoftDeletes, TracksUsers;
+    use Auditable, BelongsToMasjid, SoftDeletes, TracksUsers;
 
     protected function casts(): array
     {

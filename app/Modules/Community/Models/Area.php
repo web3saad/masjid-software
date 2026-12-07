@@ -3,6 +3,7 @@
 namespace App\Modules\Community\Models;
 
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use Database\Factories\AreaFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -19,7 +20,7 @@ use Spatie\Translatable\HasTranslations;
 #[Fillable(['name', 'code', 'sort_order', 'is_active'])]
 class Area extends Model
 {
-    use HasFactory, HasTranslations, SoftDeletes, TracksUsers;
+    use BelongsToMasjid, HasFactory, HasTranslations, SoftDeletes, TracksUsers;
 
     public array $translatable = ['name'];
 

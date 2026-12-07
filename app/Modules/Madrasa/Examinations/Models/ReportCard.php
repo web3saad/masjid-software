@@ -3,6 +3,7 @@
 namespace App\Modules\Madrasa\Examinations\Models;
 
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Madrasa\Examinations\Enums\ResultStatus;
 use App\Modules\Madrasa\Students\Models\StudentEnrollment;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -18,7 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 ])]
 class ReportCard extends Model
 {
-    use TracksUsers;
+    use BelongsToMasjid, TracksUsers;
 
     protected function casts(): array
     {

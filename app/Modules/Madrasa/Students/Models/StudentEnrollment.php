@@ -3,6 +3,7 @@
 namespace App\Modules\Madrasa\Students\Models;
 
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Madrasa\Academics\Models\AcademicYear;
 use App\Modules\Madrasa\Academics\Models\Division;
 use App\Modules\Madrasa\Attendance\Models\Attendance;
@@ -21,7 +22,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable(['student_id', 'academic_year_id', 'division_id', 'roll_number', 'status', 'enrolled_on', 'ended_on'])]
 class StudentEnrollment extends Model
 {
-    use TracksUsers;
+    use BelongsToMasjid, TracksUsers;
 
     protected function casts(): array
     {

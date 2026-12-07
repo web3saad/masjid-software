@@ -13,6 +13,9 @@ class TranslationChecker
 {
     private const PARTIAL_FILES = ['validation' => ['custom', 'attributes']];
 
+    /** Used only by the people who run the service; not translated. */
+    private const ENGLISH_ONLY = ['console'];
+
     /**
      * @return array<string, list<string>> locale => missing keys
      */
@@ -28,6 +31,10 @@ class TranslationChecker
 
             foreach (glob($source.'/*.php') as $file) {
                 $group = basename($file, '.php');
+
+                if (in_array($group, self::ENGLISH_ONLY, true)) {
+                    continue;
+                }
                 $english = Arr::dot(require $file);
                 $targetFile = lang_path("{$locale}/{$group}.php");
                 $target = is_file($targetFile) ? Arr::dot(require $targetFile) : [];

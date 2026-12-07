@@ -9,6 +9,7 @@ use App\Modules\Events\EventsServiceProvider;
 use App\Modules\Jamaat\JamaatServiceProvider;
 use App\Modules\Madrasa\MadrasaServiceProvider;
 use App\Modules\Marriage\MarriageServiceProvider;
+use App\Modules\Platform\PlatformServiceProvider;
 use App\Modules\Registry\RegistryServiceProvider;
 use App\Modules\Reports\ReportsServiceProvider;
 use App\Modules\Welfare\WelfareServiceProvider;
@@ -30,4 +31,5 @@ return [
     EventsServiceProvider::class,
     MadrasaServiceProvider::class,
     ReportsServiceProvider::class,
+    PlatformServiceProvider::class,
 ];

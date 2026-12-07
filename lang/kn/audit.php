@@ -53,6 +53,14 @@ return [
         'promoted' => 'ಬಡ್ತಿ ನೀಡಿದರು',
         'locked' => 'ಲಾಕ್ ಮಾಡಿದರು',
         'unpublished' => 'ಪ್ರಕಟಣೆ ಹಿಂಪಡೆದರು',
+        'masjid_registered' => 'ಮಸೀದಿಯನ್ನು ನೋಂದಾಯಿಸಿದರು',
+        'subscription_paid' => 'ಚಂದಾದಾರಿಕೆ ಪಾವತಿ ದಾಖಲಿಸಿದರು:',
+        'trial_extended' => 'ಉಚಿತ ಪ್ರಯೋಗ ವಿಸ್ತರಿಸಿದರು:',
+        'masjid_suspended' => 'ಸ್ಥಗಿತಗೊಳಿಸಿದರು',
+        'masjid_reactivated' => 'ಮರು ಸಕ್ರಿಯಗೊಳಿಸಿದರು',
+        'plan_changed' => 'ಯೋಜನೆ ಬದಲಿಸಿದರು:',
+        'plan_created' => 'ಯೋಜನೆ ರಚಿಸಿದರು',
+        'plan_updated' => 'ಯೋಜನೆ ನವೀಕರಿಸಿದರು',
     ],
 
     'subjects' => [
@@ -61,6 +69,8 @@ return [
         'permission' => 'ಅನುಮತಿ',
         'audit_log' => 'ಚಟುವಟಿಕೆ ನಮೂದು',
         'login_history' => 'ಸೈನ್ ಇನ್ ದಾಖಲೆ',
+        'masjid' => 'ಮಸೀದಿ',
+        'plan' => 'ಯೋಜನೆ',
         'approval_record' => 'ಅನುಮೋದನೆ',
         'setting' => 'ಸೆಟ್ಟಿಂಗ್',
         'file' => 'ಕಡತ',

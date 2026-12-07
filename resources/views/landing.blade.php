@@ -3,6 +3,8 @@
     $email = config('landing.email');
     $wa = preg_replace('/\D+/', '', (string) config('landing.whatsapp'));
     $demo = $wa ? 'https://wa.me/'.$wa : ($email ? 'mailto:'.$email.'?subject='.rawurlencode($name) : '#contact');
+    // Main call to action: self-service sign-up with a free trial (or a demo request when sign-up is closed).
+    $start = config('platform.registration_open') ? route('register') : $demo;
     $links = ['features' => '#features', 'madrasa' => '#madrasa', 'trust' => '#trust', 'faq' => '#faq'];
     $featureIcons = ['community' => 'users', 'accounts' => 'wallet', 'madrasa' => 'graduation-cap', 'records' => 'scroll-text', 'welfare' => 'heart-handshake', 'reports' => 'file-chart-column'];
     $trustIcons = ['funds' => 'landmark', 'approval' => 'circle-check', 'audit' => 'history', 'access' => 'lock', 'backup' => 'database', 'language' => 'languages'];
@@ -45,7 +47,7 @@
         <div class="flex items-center gap-1.5">
             <x-nav.language-switcher />
             <a href="{{ route('login') }}" class="hidden rounded-md px-3 py-2 text-sm text-ink-muted transition hover:text-ink md:block">{{ __('landing.nav.sign_in') }}</a>
-            <a href="{{ $demo }}" class="hidden rounded-full bg-brand-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-800 md:block">{{ __('landing.nav.demo') }}</a>
+            <a href="{{ $start }}" class="hidden rounded-full bg-brand-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-800 md:block">{{ __('landing.nav.demo') }}</a>
             <button type="button" @click="open = true" :aria-expanded="open" aria-controls="mobile-menu" aria-label="{{ __('landing.nav.menu') }}"
                     class="rounded-md p-2 text-ink-muted hover:bg-surface-warm md:hidden">
                 <x-ui.icon name="menu" class="size-6" />
@@ -92,7 +94,7 @@
     </nav>
 
     <div class="space-y-3 border-t border-line p-5">
-        <a href="{{ $demo }}" class="block rounded-full bg-brand-900 px-5 py-3 text-center text-sm font-medium text-white">{{ __('landing.nav.demo') }}</a>
+        <a href="{{ $start }}" class="block rounded-full bg-brand-900 px-5 py-3 text-center text-sm font-medium text-white">{{ __('landing.nav.demo') }}</a>
         <a href="{{ route('login') }}" class="block rounded-full border border-line-strong px-5 py-3 text-center text-sm font-medium text-ink">{{ __('landing.nav.sign_in') }}</a>
     </div>
 </aside>
@@ -120,7 +122,7 @@
             </p>
 
             <div class="landing-rise landing-rise-3 mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-                <a href="{{ $demo }}" class="group inline-flex items-center gap-2 rounded-full bg-brand-900 px-7 py-3.5 text-sm font-medium text-white shadow-pop transition hover:-translate-y-0.5 hover:bg-brand-800">
+                <a href="{{ $start }}" class="group inline-flex items-center gap-2 rounded-full bg-brand-900 px-7 py-3.5 text-sm font-medium text-white shadow-pop transition hover:-translate-y-0.5 hover:bg-brand-800">
                     {{ __('landing.hero.primary') }}
                     <x-ui.icon name="arrow-right" class="size-4 transition group-hover:translate-x-0.5" />
                 </a>
@@ -378,11 +380,12 @@
             <h2 class="mx-auto max-w-2xl font-display text-3xl font-medium tracking-tight sm:text-4xl">{{ __('landing.cta.title') }}</h2>
             <p class="mx-auto mt-4 max-w-md text-brand-200">{{ __('landing.cta.text') }}</p>
             <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <a href="{{ $start }}" class="rounded-full bg-gold-500 px-7 py-3.5 text-sm font-medium text-brand-950 transition hover:bg-gold-200">{{ __('landing.cta.trial') }}</a>
                 @if ($wa)
-                    <a href="https://wa.me/{{ $wa }}" class="rounded-full bg-gold-500 px-7 py-3.5 text-sm font-medium text-brand-950 transition hover:bg-gold-200">{{ __('landing.cta.whatsapp') }}</a>
+                    <a href="https://wa.me/{{ $wa }}" class="rounded-full border border-white/25 px-7 py-3.5 text-sm font-medium text-white transition hover:bg-white/10">{{ __('landing.cta.whatsapp') }}</a>
                 @endif
                 @if ($email)
-                    <a href="mailto:{{ $email }}" @class(['rounded-full px-7 py-3.5 text-sm font-medium transition', 'border border-white/25 text-white hover:bg-white/10' => $wa, 'bg-gold-500 text-brand-950 hover:bg-gold-200' => ! $wa])>{{ __('landing.cta.email') }}</a>
+                    <a href="mailto:{{ $email }}" class="rounded-full border border-white/25 px-7 py-3.5 text-sm font-medium text-white transition hover:bg-white/10">{{ __('landing.cta.email') }}</a>
                 @endif
                 <a href="{{ route('login') }}" class="px-4 py-3 text-sm text-brand-200 underline-offset-4 hover:underline">{{ __('landing.cta.sign_in') }}</a>
             </div>

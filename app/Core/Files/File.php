@@ -2,6 +2,7 @@
 
 namespace App\Core\Files;
 
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
@@ -22,7 +23,7 @@ use Illuminate\Support\Str;
 #[Fillable(['fileable_type', 'fileable_id', 'collection', 'document_type', 'disk', 'path', 'original_name', 'mime_type', 'size_bytes', 'checksum_sha256', 'width', 'height', 'uploaded_by'])]
 class File extends Model
 {
-    use SoftDeletes;
+    use BelongsToMasjid, SoftDeletes;
 
     protected static function booted(): void
     {

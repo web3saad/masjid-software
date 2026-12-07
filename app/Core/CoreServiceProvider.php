@@ -9,6 +9,8 @@ use App\Core\Auth\Middleware\EnsureUserIsActive;
 use App\Core\Navigation\NavigationRegistry;
 use App\Core\Settings\Settings;
 use App\Core\Support\MorphMap;
+use App\Core\Tenancy\Tenancy;
+use App\Core\Tenancy\TenantPresenceVerifier;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Auth\Events\Login;
@@ -25,7 +27,11 @@ class CoreServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->singleton(Tenancy::class);
         $this->app->singleton(Settings::class);
+
+        // exists/unique validation rules only see the current masjid's rows.
+        $this->app->extend('validation.presence', fn ($verifier, $app) => new TenantPresenceVerifier($app['db']));
         $this->app->singleton(AuditLogger::class);
         $this->app->singleton(NavigationRegistry::class, fn () => NavigationRegistry::defaults());
     }

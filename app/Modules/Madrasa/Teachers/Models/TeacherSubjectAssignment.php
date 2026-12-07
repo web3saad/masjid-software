@@ -3,6 +3,7 @@
 namespace App\Modules\Madrasa\Teachers\Models;
 
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Madrasa\Academics\Models\Division;
 use App\Modules\Madrasa\Academics\Models\Subject;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -14,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['teacher_id', 'division_id', 'subject_id'])]
 class TeacherSubjectAssignment extends Model
 {
-    use TracksUsers;
+    use BelongsToMasjid, TracksUsers;
 
     public function teacher(): BelongsTo
     {

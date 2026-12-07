@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Core\Tenancy\MasjidScope;
 use App\Models\User;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -30,7 +31,7 @@ class FortifyServiceProvider extends ServiceProvider
             $login = Str::lower(trim((string) $request->input('login')));
             $password = (string) $request->input('password');
 
-            $user = User::query()
+            $user = User::query()->withoutGlobalScope(MasjidScope::class) // usernames are global; the masjid follows from the account
                 ->where('username', $login)
                 ->orWhere(fn ($q) => $q->whereNotNull('email')->where('email', $login))
                 ->first();
@@ -42,7 +43,7 @@ class FortifyServiceProvider extends ServiceProvider
                 return null;
             }
 
-            if (! Hash::check($password, $user->password) || ! $user->is_active || $user->primaryRole() === null) {
+            if (! Hash::check($password, $user->password) || ! $user->is_active || ($user->primaryRole() === null && ! $user->isPlatformAdmin())) {
                 return null;
             }
 

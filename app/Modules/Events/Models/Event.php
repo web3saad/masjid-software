@@ -4,6 +4,7 @@ namespace App\Modules\Events\Models;
 
 use App\Core\Files\File;
 use App\Core\Support\Concerns\TracksUsers;
+use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Events\Enums\EventCategory;
 use App\Modules\Events\Enums\EventStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -17,7 +18,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 #[Fillable(['title', 'description', 'category', 'starts_at', 'ends_at', 'is_all_day', 'venue', 'status'])]
 class Event extends Model
 {
-    use SoftDeletes, TracksUsers;
+    use BelongsToMasjid, SoftDeletes, TracksUsers;
 
     protected function casts(): array
     {
