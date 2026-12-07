@@ -16,7 +16,17 @@ return [
         'password' => 'Password',
         'submit' => 'Sign in',
         'signing_in' => 'Signing in…',
-        'help' => 'Accounts are created by the Jamaat administrator. Forgot your password? Ask an administrator to reset it.',
+        'forgot' => 'Forgot password?',
+        'create' => 'Create account',
+        'help' => 'Accounts are created by the Jamaat administrator.',
+    ],
+
+    'forgot' => [
+        'title' => 'Forgot your password?',
+        'subtitle' => 'There is no automatic email reset, so ask your administrator.',
+        'steps' => ['Tell your Jamaat administrator that you forgot your password.', 'They open User Management and choose Reset password for your name.', 'Sign in with the temporary password they give you and set a new one.'],
+        'admin_note' => 'If you are the only administrator, ask the service provider who set up your account to reset it for you.',
+        'back' => 'Back to sign in',
     ],
 
     'confirm' => [
