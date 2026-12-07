@@ -21,8 +21,6 @@ class Register extends Component
 
     public string $city = '';
 
-
-
     public string $contact_name = '';
 
     public string $phone = '';

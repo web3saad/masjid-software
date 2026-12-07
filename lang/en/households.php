@@ -18,7 +18,7 @@ return [
         'code' => 'Code',
         'head' => 'Head of household',
         'head_name' => 'Name of head',
-        'house_name' => 'House name',
+        'house_name' => 'Owner name',
         'house_number' => 'House number',
         'address_line' => 'Address',
         'area' => 'Area',

@@ -28,10 +28,6 @@ class Form extends Component
 
     public ?int $area_id = null;
 
-    public string $post_office = '';
-
-    public string $pin_code = '';
-
     public string $mobile = '';
 
     public string $registration_date = '';
@@ -39,21 +35,6 @@ class Form extends Component
     public string $monthly_contribution = '';
 
     public string $notes = '';
-
-    /** Register the head of household together with the household (create only). */
-    public bool $withHead = true;
-
-    public string $head_name = '';
-
-    public string $head_name_local = '';
-
-    public string $head_gender = 'male';
-
-    public string $head_dob = '';
-
-    public string $head_mobile = '';
-
-    public string $head_father_name = '';
 
     public function mount(?Household $household = null): void
     {
@@ -63,11 +44,10 @@ class Form extends Component
 
         if ($household?->exists) {
             $this->householdId = $household->id;
-            $this->fill(array_map(fn ($v) => (string) $v, $household->only(['house_name', 'house_number', 'address_line', 'post_office', 'pin_code', 'mobile', 'notes'])));
+            $this->fill(array_map(fn ($v) => (string) $v, $household->only(['house_name', 'house_number', 'address_line', 'mobile', 'notes'])));
             $this->area_id = $household->area_id;
             $this->registration_date = $household->registration_date->toDateString();
             $this->monthly_contribution = (string) ($household->monthly_contribution ?? '');
-            $this->withHead = false;
         }
     }
 
@@ -79,25 +59,15 @@ class Form extends Component
 
     protected function rules(): array
     {
-        $creatingHead = $this->householdId === null && $this->withHead;
-
         return [
-            'house_name' => ['nullable', 'string', 'max:150'],
+            'house_name' => ['required', 'string', 'max:150'],
             'house_number' => ['nullable', 'string', 'max:30'],
             'address_line' => ['required', 'string', 'max:255'],
             'area_id' => ['required', 'integer', Rule::exists('areas', 'id')],
-            'post_office' => ['nullable', 'string', 'max:100'],
-            'pin_code' => ['nullable', 'regex:/^\d{6}$/'],
             'mobile' => ['nullable', 'regex:/^[6-9]\d{9}$/'],
             'registration_date' => ['required', 'date', 'before_or_equal:today'],
             'monthly_contribution' => ['nullable', 'numeric', 'min:0', 'max:9999999'],
             'notes' => ['nullable', 'string', 'max:2000'],
-            'head_name' => [Rule::requiredIf($creatingHead), 'nullable', 'string', 'max:150'],
-            'head_name_local' => ['nullable', 'string', 'max:150'],
-            'head_gender' => [Rule::requiredIf($creatingHead), Rule::enum(Gender::class)],
-            'head_dob' => ['nullable', 'date', 'before_or_equal:today'],
-            'head_mobile' => ['nullable', 'regex:/^[6-9]\d{9}$/'],
-            'head_father_name' => ['nullable', 'string', 'max:150'],
         ];
     }
 
@@ -106,10 +76,8 @@ class Form extends Component
         return [
             'address_line' => __('households.fields.address_line'),
             'area_id' => __('households.fields.area'),
-            'head_name' => __('households.fields.head_name'),
+            'house_name' => __('households.fields.house_name'),
             'mobile' => __('households.fields.mobile'),
-            'head_mobile' => __('households.fields.mobile'),
-            'pin_code' => __('households.fields.pin_code'),
         ];
     }
 
@@ -119,12 +87,10 @@ class Form extends Component
 
         $v = $this->validate();
         $data = [
-            'house_name' => $v['house_name'] ?: null,
+            'house_name' => $v['house_name'],
             'house_number' => $v['house_number'] ?: null,
             'address_line' => $v['address_line'],
             'area_id' => $v['area_id'],
-            'post_office' => $v['post_office'] ?: null,
-            'pin_code' => $v['pin_code'] ?: null,
             'mobile' => $v['mobile'] ?: null,
             'registration_date' => $v['registration_date'],
             'monthly_contribution' => $v['monthly_contribution'] !== '' && $v['monthly_contribution'] !== null ? $v['monthly_contribution'] : null,
@@ -135,14 +101,12 @@ class Form extends Component
             $household = $service->update(Household::findOrFail($this->householdId), $data);
             $this->flashToast(__('households.messages.updated'));
         } else {
-            $head = $this->withHead ? [
-                'full_name' => $v['head_name'],
-                'full_name_local' => $v['head_name_local'] ?: null,
-                'gender' => $v['head_gender'],
-                'date_of_birth' => $v['head_dob'] ?: null,
-                'mobile' => $v['head_mobile'] ?: null,
-                'father_name' => $v['head_father_name'] ?: null,
-            ] : null;
+            // The owner is registered as the head of the household; more details can be added on their resident page.
+            $head = [
+                'full_name' => $v['house_name'],
+                'gender' => Gender::Male->value,
+                'mobile' => $v['mobile'] ?: null,
+            ];
             $household = $service->create($data, $head);
             $this->flashToast(__('households.messages.created', ['code' => $household->code]));
         }

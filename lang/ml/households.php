@@ -19,7 +19,7 @@ return [
         'code' => 'കോഡ്',
         'head' => 'ഗൃഹനാഥൻ',
         'head_name' => 'ഗൃഹനാഥന്റെ പേര്',
-        'house_name' => 'വീട്ടുപേര്',
+        'house_name' => 'ഉടമയുടെ പേര്',
         'house_number' => 'വീട്ടുനമ്പർ',
         'address_line' => 'വിലാസം',
         'area' => 'പ്രദേശം',

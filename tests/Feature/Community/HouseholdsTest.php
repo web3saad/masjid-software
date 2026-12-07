@@ -17,15 +17,13 @@ beforeEach(function () {
     $this->area = Area::factory()->create();
 });
 
-it('registers a household together with its head', function () {
+it('registers a household with its owner as head', function () {
     Livewire::test(Form::class)
-        ->set('house_name', 'Baitul Noor')
+        ->set('house_name', 'Abdul Rahman')
         ->set('address_line', 'Main Road')
         ->set('area_id', $this->area->id)
         ->set('mobile', '9876543210')
         ->set('monthly_contribution', '200')
-        ->set('head_name', 'Abdul Rahman')
-        ->set('head_gender', 'male')
         ->call('save')
         ->assertHasNoErrors()
         ->assertRedirect();
@@ -43,10 +41,9 @@ it('validates the household form', function () {
     Livewire::test(Form::class)
         ->set('address_line', '')
         ->set('mobile', '12345')
-        ->set('pin_code', 'abc')
-        ->set('head_name', '')
+        ->set('house_name', '')
         ->call('save')
-        ->assertHasErrors(['address_line', 'area_id', 'mobile', 'pin_code', 'head_name']);
+        ->assertHasErrors(['address_line', 'area_id', 'mobile', 'house_name']);
 });
 
 it('lists and searches households', function () {

@@ -19,7 +19,7 @@ return [
         'code' => 'ಕೋಡ್',
         'head' => 'ಮನೆಯ ಯಜಮಾನ',
         'head_name' => 'ಯಜಮಾನರ ಹೆಸರು',
-        'house_name' => 'ಮನೆಯ ಹೆಸರು',
+        'house_name' => 'ಮಾಲೀಕರ ಹೆಸರು',
         'house_number' => 'ಮನೆ ಸಂಖ್ಯೆ',
         'address_line' => 'ವಿಳಾಸ',
         'area' => 'ಪ್ರದೇಶ',
