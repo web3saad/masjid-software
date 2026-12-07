@@ -15,6 +15,21 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /** [table, column] pairs that were unique globally and become unique per masjid. */
+    /** The tenant tables as they were when this migration was written (TenantTables grows later). */
+    private const TABLES = [
+        'login_history', 'audit_logs', 'approval_records', 'application_settings', 'files', 'number_sequences',
+        'areas', 'households', 'residents', 'resident_history',
+        'financial_years', 'funds', 'financial_accounts', 'income_categories', 'expense_categories',
+        'transactions', 'ledger_entries', 'contribution_dues', 'contribution_allocations',
+        'marriage_applications', 'marriage_parties', 'marriage_witnesses', 'marriage_documents',
+        'welfare_requests', 'welfare_payments', 'birth_records', 'death_records', 'events', 'announcements',
+        'academic_years', 'classes', 'divisions', 'subjects', 'class_subjects',
+        'teachers', 'teacher_class_assignments', 'teacher_subject_assignments', 'students', 'student_enrollments',
+        'attendance_sheets', 'attendance', 'grade_scales', 'grade_scale_bands',
+        'examinations', 'examination_subjects', 'marks', 'report_cards',
+        'users',
+    ];
+
     private const PER_MASJID_UNIQUE = [
         ['application_settings', 'key'],
         ['number_sequences', 'key'],
@@ -109,7 +124,7 @@ return new class extends Migration
             ]);
         }
 
-        foreach (TenantTables::all() as $name) {
+        foreach (self::TABLES as $name) {
             Schema::table($name, function (Blueprint $table) {
                 $table->foreignId('masjid_id')->nullable()->after('id')->constrained('masjids');
             });
@@ -142,7 +157,7 @@ return new class extends Migration
             });
         }
 
-        foreach (TenantTables::all() as $name) {
+        foreach (self::TABLES as $name) {
             Schema::table($name, function (Blueprint $table) {
                 $table->dropConstrainedForeignId('masjid_id');
             });

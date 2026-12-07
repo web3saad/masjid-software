@@ -9,6 +9,8 @@ use App\Core\Sequences\NumberSequence;
 use App\Core\Settings\Setting;
 use App\Core\Workflow\ApprovalRecord;
 use App\Models\User;
+use App\Modules\Accounting\Models\Collection;
+use App\Modules\Accounting\Models\CollectionDue;
 use App\Modules\Accounting\Models\ContributionAllocation;
 use App\Modules\Accounting\Models\ContributionDue;
 use App\Modules\Accounting\Models\ExpenseCategory;
@@ -85,6 +87,8 @@ final class MorphMap
         'transaction' => Transaction::class,
         'ledger_entry' => LedgerEntry::class,
         'contribution_due' => ContributionDue::class,
+        'collection' => Collection::class,
+        'collection_due' => CollectionDue::class,
         'contribution_allocation' => ContributionAllocation::class,
         'marriage_application' => MarriageApplication::class,
         'marriage_party' => MarriageParty::class,

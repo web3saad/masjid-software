@@ -32,7 +32,7 @@ use LogicException;
 #[Fillable([
     'voucher_no', 'financial_year_id', 'type', 'status', 'transaction_date', 'amount', 'financial_account_id',
     'to_account_id', 'fund_id', 'to_fund_id', 'income_category_id', 'expense_category_id', 'payment_method',
-    'reference_no', 'household_id', 'resident_id', 'party_name', 'description', 'reverses_id', 'reversal_reason',
+    'reference_no', 'household_id', 'collection_due_id', 'resident_id', 'party_name', 'description', 'reverses_id', 'reversal_reason',
     'submitted_at', 'posted_at', 'approved_by', 'approved_at', 'rejected_by', 'rejected_at', 'rejection_reason',
 ])]
 class Transaction extends Model
@@ -132,6 +132,11 @@ class Transaction extends Model
     public function ledgerEntries(): HasMany
     {
         return $this->hasMany(LedgerEntry::class);
+    }
+
+    public function collectionDue(): BelongsTo
+    {
+        return $this->belongsTo(CollectionDue::class);
     }
 
     public function contributionAllocations(): HasMany

@@ -14,7 +14,7 @@
     <nav class="mb-6 flex flex-wrap gap-2 text-sm">
         <x-ui.button size="sm" variant="secondary" icon="list" :href="route('jamaat.accounts.transactions.index')" wire:navigate>{{ __('accounting.transactions.title') }}</x-ui.button>
         @can('accounts.approve')<x-ui.button size="sm" variant="secondary" icon="list-checks" :href="route('jamaat.accounts.approvals')" wire:navigate>{{ __('accounting.approvals.title') }} @if ($d['pending'])<x-ui.badge tone="warning">{{ $d['pending'] }}</x-ui.badge>@endif</x-ui.button>@endcan
-        <x-ui.button size="sm" variant="secondary" icon="calendar-clock" :href="route('jamaat.accounts.dues')" wire:navigate>{{ __('accounting.dues.title') }}</x-ui.button>
+        <x-ui.button size="sm" variant="secondary" icon="calendar-clock" :href="route('jamaat.collections.monthly')" wire:navigate>{{ __('accounting.dues.title') }}</x-ui.button>
         @can('accounts.setup')<x-ui.button size="sm" variant="secondary" icon="settings-2" :href="route('jamaat.accounts.setup')" wire:navigate>{{ __('accounting.setup.title') }}</x-ui.button>@endcan
         @can('accounts.close_year')<x-ui.button size="sm" variant="secondary" icon="calendar-range" :href="route('jamaat.accounts.years')" wire:navigate>{{ __('accounting.years.title') }}</x-ui.button>@endcan
     </nav>
@@ -23,7 +23,7 @@
         <x-ui.stat :label="__('accounting.stats.income_month')" :value="money($d['income'])" icon="trending-up" />
         <x-ui.stat :label="__('accounting.stats.expense_month')" :value="money($d['expense'])" icon="trending-down" tone="gold" />
         <x-ui.stat :label="__('accounting.stats.pending')" :value="num($d['pending'])" icon="hourglass" tone="warning" :href="auth()->user()->can('accounts.approve') ? route('jamaat.accounts.approvals') : null" />
-        <x-ui.stat :label="__('accounting.stats.outstanding')" :value="money($d['outstanding'])" icon="calendar-clock" tone="danger" :href="route('jamaat.accounts.dues')" />
+        <x-ui.stat :label="__('accounting.stats.outstanding')" :value="money($d['outstanding'])" icon="calendar-clock" tone="danger" :href="route('jamaat.collections.monthly')" />
     </div>
 
     <x-ui.card :title="__('accounting.balances.title')" :description="__('accounting.balances.subtitle')" :padded="false" class="mb-6">

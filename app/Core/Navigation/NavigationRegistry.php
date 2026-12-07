@@ -68,6 +68,7 @@ class NavigationRegistry
             ->add('jamaat', new NavItem('nav.jamaat.dashboard', 'jamaat.dashboard', 'layout-dashboard', ['jamaat.dashboard']))
             ->add('jamaat', new NavItem('nav.jamaat.households', 'jamaat.households.index', 'house', ['households.view'], 'jamaat.households.*'))
             ->add('jamaat', new NavItem('nav.jamaat.residents', 'jamaat.residents.index', 'users', ['residents.view'], 'jamaat.residents.*'))
+            ->add('jamaat', new NavItem('nav.jamaat.collections', 'jamaat.collections.monthly', 'hand-coins', ['accounts.view'], 'jamaat.collections.*'))
             ->add('jamaat', new NavItem('nav.jamaat.accounts', 'jamaat.accounts.dashboard', 'wallet', ['accounts.view'], 'jamaat.accounts.*'))
             ->add('jamaat', new NavItem('nav.jamaat.marriages', 'jamaat.marriages.index', 'heart-handshake', ['marriage.view'], 'jamaat.marriages.*'))
             ->add('jamaat', new NavItem('nav.jamaat.welfare', 'jamaat.welfare.index', 'hand-heart', ['welfare.view'], 'jamaat.welfare.*'))

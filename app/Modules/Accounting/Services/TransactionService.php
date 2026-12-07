@@ -44,6 +44,7 @@ class TransactionService
         private readonly LedgerQuery $ledger,
         private readonly SequenceGenerator $sequences,
         private readonly ContributionDueService $dues,
+        private readonly CollectionService $collections,
         private readonly AuditLogger $audit,
         private readonly Settings $settings,
     ) {}
@@ -234,6 +235,10 @@ class TransactionService
 
             $this->dues->deallocate($original);
 
+            if ($original->collection_due_id) {
+                $this->collections->unapply($original);
+            }
+
             $original->update(['status' => TransactionStatus::Reversed]);
             $this->trail($original, 'reversed', TransactionStatus::Posted, TransactionStatus::Reversed, $reason);
             $this->audit->record('reversed', $original, null, ['reversal' => $reversal->voucher_no], $reason);
@@ -291,6 +296,7 @@ class TransactionService
             'payment_method' => $data['payment_method'] ?? 'cash',
             'reference_no' => $data['reference_no'] ?? null,
             'household_id' => $data['household_id'] ?? null,
+            'collection_due_id' => $data['collection_due_id'] ?? null,
             'resident_id' => $data['resident_id'] ?? null,
             'party_name' => $data['party_name'] ?? null,
             'description' => $data['description'] ?? '',
@@ -362,7 +368,9 @@ class TransactionService
             ]);
         }
 
-        if ($transaction->type === TransactionType::Income && $transaction->incomeCategory?->is_contribution) {
+        if ($transaction->type === TransactionType::Income && $transaction->collection_due_id) {
+            $this->collections->apply($transaction);
+        } elseif ($transaction->type === TransactionType::Income && $transaction->incomeCategory?->is_contribution) {
             $this->dues->allocate($transaction);
         }
 

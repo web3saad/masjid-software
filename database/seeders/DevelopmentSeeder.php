@@ -3,11 +3,15 @@
 namespace Database\Seeders;
 
 use App\Core\Auth\Role;
+use App\Core\Sequences\NumberSequence;
 use App\Core\Tenancy\Tenancy;
 use App\Models\User;
+use App\Modules\Accounting\Enums\DueStatus;
 use App\Modules\Accounting\Enums\PaymentMethod;
 use App\Modules\Accounting\Enums\TransactionStatus;
 use App\Modules\Accounting\Enums\TransactionType;
+use App\Modules\Accounting\Models\ContributionAllocation;
+use App\Modules\Accounting\Models\ContributionDue;
 use App\Modules\Accounting\Models\ExpenseCategory;
 use App\Modules\Accounting\Models\FinancialAccount;
 use App\Modules\Accounting\Models\FinancialYear;
@@ -15,6 +19,9 @@ use App\Modules\Accounting\Models\Fund;
 use App\Modules\Accounting\Models\IncomeCategory;
 use App\Modules\Accounting\Models\LedgerEntry;
 use App\Modules\Accounting\Models\Transaction;
+use App\Modules\Accounting\Services\CollectionService;
+use App\Modules\Accounting\Services\ContributionDueService;
+use App\Modules\Accounting\Services\PaymentCollector;
 use App\Modules\Community\Enums\Gender;
 use App\Modules\Community\Enums\RelationToHead;
 use App\Modules\Community\Models\Area;
@@ -123,6 +130,7 @@ class DevelopmentSeeder extends Seeder
                 $this->accounts($households);
                 $this->jamaatRecords($households);
                 $this->madrasa($households);
+                $this->collections();
 
                 auth()->forgetUser();
             });
@@ -142,6 +150,107 @@ class DevelopmentSeeder extends Seeder
         $user->syncRoles([$role->value]);
 
         return $user;
+    }
+
+    /**
+     * Monthly dues for the last three months (settled by the sample payments), and one special
+     * collection with some households paid. Also used on its own for a masjid that already has
+     * sample data (`app:sample-data --collections`).
+     */
+    public function seedCollections(Masjid $masjid, User $admin): void
+    {
+        mt_srand(1448);
+
+        app(Tenancy::class)->run($masjid, function () use ($admin): void {
+            DB::transaction(function () use ($admin): void {
+                auth()->setUser($admin);
+                $this->collections();
+                auth()->forgetUser();
+            });
+        });
+    }
+
+    private function collections(): void
+    {
+        $this->syncVoucherSequences();
+
+        // Monthly dues, matched against the monthly payments the sample data already holds.
+        $category = IncomeCategory::query()->where('is_contribution', true)->value('id');
+        $dues = app(ContributionDueService::class);
+
+        for ($m = 2; $m >= 0; $m--) {
+            $month = CarbonImmutable::today()->subMonthsNoOverflow($m)->startOfMonth();
+            $dues->generate($month);
+
+            ContributionDue::query()->whereDate('period', $month->toDateString())->whereIn('status', [DueStatus::Due, DueStatus::Partial])->get()
+                ->each(function (ContributionDue $due) use ($month, $category): void {
+                    Transaction::query()
+                        ->where('household_id', $due->household_id)->where('income_category_id', $category)
+                        ->where('status', TransactionStatus::Posted)
+                        ->whereBetween('transaction_date', [$month->toDateString(), $month->endOfMonth()->toDateString()])
+                        ->whereDoesntHave('contributionAllocations')
+                        ->get()
+                        ->each(function (Transaction $txn) use ($due): void {
+                            $take = min((float) $txn->amount, (float) $due->amount_due - (float) $due->amount_paid);
+                            if ($take <= 0) {
+                                return;
+                            }
+                            ContributionAllocation::create(['contribution_due_id' => $due->id, 'transaction_id' => $txn->id, 'amount' => $take]);
+                            $paid = (float) $due->amount_paid + $take;
+                            $due->update(['amount_paid' => $paid, 'status' => $paid >= (float) $due->amount_due ? DueStatus::Paid : DueStatus::Partial]);
+                        });
+                });
+        }
+
+        // A few pending households were already reminded.
+        ContributionDue::query()->whereIn('status', [DueStatus::Due])->inRandomOrder()->limit(3)->update(['last_reminded_at' => now()->subDays(2)]);
+
+        // A special collection: same amount for everyone, a few households with their own amount, some paid.
+        $categoryId = IncomeCategory::query()->where('code', 'other_contribution')->value('id')
+            ?? IncomeCategory::query()->where('is_contribution', false)->value('id');
+        $collection = app(CollectionService::class)->create([
+            'name' => 'Masjid renovation fund',
+            'description' => 'New roof and wudu area before Ramadan.',
+            'income_category_id' => $categoryId,
+            'default_amount' => 1000,
+            'due_date' => CarbonImmutable::today()->addDays(30)->toDateString(),
+        ]);
+
+        $account = FinancialAccount::query()->where('type', 'cash')->value('id');
+        $collector = app(PaymentCollector::class);
+
+        foreach ($collection->dues()->orderBy('id')->get() as $i => $due) {
+            if ($i % 5 === 1) {
+                app(CollectionService::class)->setAmount($due, '500'); // smaller families give less
+                $due->refresh();
+            }
+            if ($account && $i % 3 !== 2) {
+                $amount = $i % 4 === 3 ? (string) ((float) $due->amount_due / 2) : (string) $due->amount_due;
+                $collector->forCollection($due->fresh(), [
+                    'amount' => $amount, 'transaction_date' => CarbonImmutable::today()->subDays(mt_rand(0, 6))->toDateString(),
+                    'payment_method' => $i % 2 ? 'upi' : 'cash', 'financial_account_id' => $account,
+                ]);
+            }
+        }
+    }
+
+    /** The sample receipts are numbered directly, so the number counters must continue after them. */
+    private function syncVoucherSequences(): void
+    {
+        $max = [];
+        foreach (Transaction::query()->whereNotNull('voucher_no')->pluck('voucher_no') as $no) {
+            if (preg_match('#^([A-Z]+)/([^/]+)/(\d+)$#', $no, $m)) {
+                $key = "voucher.{$m[1]}.{$m[2]}";
+                $max[$key] = max($max[$key] ?? 0, (int) $m[3]);
+            }
+        }
+
+        foreach ($max as $key => $last) {
+            [, $prefix, $label] = explode('.', $key, 3);
+            $sequence = NumberSequence::query()->firstOrNew(['key' => $key], ['prefix' => "{$prefix}/{$label}/", 'padding' => 5, 'next_value' => 1]);
+            $sequence->next_value = max((int) $sequence->next_value, $last + 1);
+            $sequence->save();
+        }
     }
 
     /** @return list<Household> */

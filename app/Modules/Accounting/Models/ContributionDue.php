@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Table('contribution_dues')]
-#[Fillable(['household_id', 'period', 'amount_due', 'amount_paid', 'status', 'waived_by', 'waived_reason'])]
+#[Fillable(['household_id', 'period', 'amount_due', 'amount_paid', 'status', 'waived_by', 'waived_reason', 'last_reminded_at'])]
 class ContributionDue extends Model
 {
     use BelongsToMasjid, TracksUsers;
@@ -25,6 +25,7 @@ class ContributionDue extends Model
             'amount_due' => 'decimal:2',
             'amount_paid' => 'decimal:2',
             'status' => DueStatus::class,
+            'last_reminded_at' => 'datetime',
         ];
     }
 

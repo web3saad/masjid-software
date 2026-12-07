@@ -13,6 +13,7 @@ return [
         'households' => 'Households',
         'residents' => 'Residents',
         'accounts' => 'Accounts',
+        'collections' => 'Collections',
         'marriages' => 'Marriage Documentation',
         'welfare' => 'Welfare',
         'registry' => 'Birth & Death',

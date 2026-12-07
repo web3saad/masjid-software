@@ -70,6 +70,8 @@ return [
         'audit_log' => 'പ്രവർത്തന എൻട്രി',
         'login_history' => 'സൈൻ ഇൻ രേഖ',
         'masjid' => 'പള്ളി',
+        'collection' => 'പിരിവ്',
+        'collection_due' => 'പിരിവ് ബാക്കി',
         'plan' => 'പ്ലാൻ',
         'approval_record' => 'അംഗീകാരം',
         'setting' => 'ക്രമീകരണം',

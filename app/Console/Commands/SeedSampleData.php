@@ -15,7 +15,8 @@ class SeedSampleData extends Command
 {
     protected $signature = 'app:sample-data
         {masjid : Id of the masjid to fill}
-        {--force : Add the sample data even if the masjid already has households}';
+        {--force : Add the sample data even if the masjid already has households}
+        {--collections : Only add monthly dues and a special collection (for a masjid that already has sample data)}';
 
     protected $description = 'Add sample families, accounts, madrasa and records to one masjid, for testing';
 
@@ -35,6 +36,13 @@ class SeedSampleData extends Command
             $this->error('This masjid has no administrator yet.');
 
             return self::FAILURE;
+        }
+
+        if ($this->option('collections')) {
+            (new DevelopmentSeeder)->seedCollections($masjid, $admin);
+            $this->info("Monthly dues and a special collection added to \"{$masjid->name}\".");
+
+            return self::SUCCESS;
         }
 
         if (! $this->option('force') && $tenancy->run($masjid, fn () => Household::query()->exists())) {

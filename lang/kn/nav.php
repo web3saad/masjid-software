@@ -14,6 +14,7 @@ return [
         'households' => 'ಕುಟುಂಬಗಳು',
         'residents' => 'ನಿವಾಸಿಗಳು',
         'accounts' => 'ಲೆಕ್ಕಪತ್ರ',
+        'collections' => 'ಸಂಗ್ರಹ',
         'marriages' => 'ವಿವಾಹ ದಾಖಲೆಗಳು',
         'welfare' => 'ಕಲ್ಯಾಣ',
         'registry' => 'ಜನನ ಮತ್ತು ಮರಣ',

@@ -70,6 +70,8 @@ return [
         'audit_log' => 'ಚಟುವಟಿಕೆ ನಮೂದು',
         'login_history' => 'ಸೈನ್ ಇನ್ ದಾಖಲೆ',
         'masjid' => 'ಮಸೀದಿ',
+        'collection' => 'ಸಂಗ್ರಹ',
+        'collection_due' => 'ಸಂಗ್ರಹ ಬಾಕಿ',
         'plan' => 'ಯೋಜನೆ',
         'approval_record' => 'ಅನುಮೋದನೆ',
         'setting' => 'ಸೆಟ್ಟಿಂಗ್',

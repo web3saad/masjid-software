@@ -80,6 +80,9 @@ return [
 
     'locale' => env('APP_LOCALE', 'en'),
 
+    // Added to 10-digit mobile numbers for WhatsApp links.
+    'phone_country_code' => env('PHONE_COUNTRY_CODE', '91'),
+
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
     /*

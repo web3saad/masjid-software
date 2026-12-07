@@ -69,6 +69,8 @@ return [
         'audit_log' => 'audit entry',
         'login_history' => 'sign-in record',
         'masjid' => 'masjid',
+        'collection' => 'collection',
+        'collection_due' => 'collection due',
         'plan' => 'plan',
         'approval_record' => 'approval',
         'setting' => 'setting',

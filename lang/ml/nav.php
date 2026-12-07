@@ -14,6 +14,7 @@ return [
         'households' => 'കുടുംബങ്ങൾ',
         'residents' => 'അംഗങ്ങൾ',
         'accounts' => 'കണക്കുകൾ',
+        'collections' => 'പിരിവ്',
         'marriages' => 'വിവാഹ രേഖകൾ',
         'welfare' => 'ക്ഷേമം',
         'registry' => 'ജനനവും മരണവും',

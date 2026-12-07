@@ -17,6 +17,7 @@ final class TenantTables
         'teachers', 'teacher_class_assignments', 'teacher_subject_assignments', 'students', 'student_enrollments',
         'attendance_sheets', 'attendance', 'grade_scales', 'grade_scale_bands',
         'examinations', 'examination_subjects', 'marks', 'report_cards',
+        'collections', 'collection_dues',
     ];
 
     /** masjid_id may be null: platform-level rows and platform administrators. */

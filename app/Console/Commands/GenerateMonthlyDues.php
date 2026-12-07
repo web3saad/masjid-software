@@ -39,7 +39,7 @@ class GenerateMonthlyDues extends Command
 
                 if ($count > 0) {
                     $notifier->toPermission('accounts.view', 'dues_generated',
-                        ['month' => $month->translatedFormat('F Y'), 'count' => $count], route('jamaat.accounts.dues'), icon: 'calendar');
+                        ['month' => $month->translatedFormat('F Y'), 'count' => $count], route('jamaat.collections.monthly'), icon: 'calendar');
                 }
 
                 return $count;

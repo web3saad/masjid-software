@@ -5,6 +5,7 @@ use App\Modules\Accounting\Models\ExpenseCategory;
 use App\Modules\Accounting\Models\FinancialAccount;
 use App\Modules\Accounting\Models\Fund;
 use App\Modules\Accounting\Models\IncomeCategory;
+use App\Modules\Accounting\Services\CollectionService;
 use App\Modules\Accounting\Services\TransactionService;
 use App\Modules\Community\Models\Household;
 use App\Modules\Community\Models\Resident;
@@ -39,8 +40,15 @@ return function (User $admin, Household $household, Resident $resident): array {
         'transaction_date' => $today,
     ], forcePost: true);
 
+    $collection = app(CollectionService::class)->create([
+        'name' => 'Renovation fund',
+        'income_category_id' => IncomeCategory::where('code', 'general_donation')->value('id'),
+        'default_amount' => '500',
+    ], null);
+
     return [
         'transaction' => $income->id,
+        'collection' => $collection->id,
         'jamaat.accounts.voucher:transaction' => $expense->id,
     ];
 };
