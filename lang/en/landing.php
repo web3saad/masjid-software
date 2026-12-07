@@ -7,6 +7,7 @@ return [
     ],
 
     'nav' => [
+        'how' => 'How it works',
         'features' => 'What it does',
         'madrasa' => 'Madrasa',
         'trust' => 'Safety',
@@ -19,19 +20,22 @@ return [
     ],
 
     'hero' => [
-        'eyebrow' => 'Made for mosques and madrasas',
+        'eyebrow' => 'Made for Mosques and Madrasas',
         'title' => 'Everything your masjid needs, in one simple place.',
         'text' => 'Keep your families, donations, madrasa and records neatly organised — so your committee spends less time on paperwork and more time serving the community.',
         'primary' => 'Start your free trial',
-        'secondary' => 'See how it helps',
+        'secondary' => 'See how it works',
         'note' => 'Works in Kannada, Malayalam and English',
         'price' => 'Free for :days days, then :price a month',
-        'receipt' => 'Receipt ready',
-        'zakat' => 'Zakat kept separate',
-        'saved' => 'Attendance saved',
+        'image' => 'A white mosque with a dome and minaret in warm evening light',
+        'trust' => [
+            'free' => 'Free for :days days',
+            'then' => 'Then :price/month',
+        ],
     ],
 
     'preview' => [
+        'sample' => 'Sample figures, shown for illustration',
         'eyebrow' => 'A quick look',
         'title' => 'Clear at a glance.',
         'text' => 'Open the system and see how your masjid is doing today — no digging through registers.',
@@ -69,12 +73,14 @@ return [
         'title' => 'Simple tools for everyday masjid work.',
         'text' => 'Each part is easy to find and easy to use. No training course needed.',
         'items' => [
-            'community' => ['title' => 'Know your community', 'text' => 'Keep every family and member in one list, with their area, relations and history.'],
-            'accounts' => ['title' => 'Keep the accounts clear', 'text' => 'Give receipts, record expenses and see every fund. Monthly contributions are prepared for you.'],
-            'madrasa' => ['title' => 'Run the madrasa smoothly', 'text' => 'Students, teachers, classes, daily attendance, exams and printable report cards.'],
-            'records' => ['title' => 'Marriage, birth and death records', 'text' => 'Save records with their documents and print certificates whenever a family asks.'],
-            'welfare' => ['title' => 'Help people with dignity', 'text' => 'Handle requests for help privately, with clear approval and a record of what was given.'],
-            'reports' => ['title' => 'Reports in one click', 'text' => 'Fifteen ready reports. See them on screen, print them, or open them in Excel.'],
+            'community' => ['title' => 'Member Management', 'text' => 'Every family and member in one clear register, with area, relations and history.'],
+            'zakat' => ['title' => 'Zakat & Donations', 'text' => 'Record donations and keep Zakat in its own fund, separate from everything else.'],
+            'events' => ['title' => 'Events & Announcements', 'text' => 'Plan events and share announcements with your committee and teachers.'],
+            'madrasa' => ['title' => 'Madrasa Management', 'text' => 'Students, teachers, classes, exams and printable report cards.'],
+            'attendance' => ['title' => 'Attendance Management', 'text' => 'Teachers mark daily attendance from a phone. The office sees it at once.'],
+            'receipts' => ['title' => 'Receipt Management', 'text' => 'Issue numbered receipts and vouchers, ready to print or share.'],
+            'families' => ['title' => 'Family Records', 'text' => 'Marriage, birth and death records, with documents and printable certificates.'],
+            'reports' => ['title' => 'Reports & Administration', 'text' => 'Ready reports with Excel export, user roles and a full audit trail.'],
         ],
     ],
 
@@ -120,6 +126,12 @@ return [
         ],
     ],
 
+    'languages' => [
+        'eyebrow' => 'Your language',
+        'title' => 'Works the way your community speaks.',
+        'text' => 'Switch between Kannada, Malayalam and English at any time. Screens, receipts and reports follow the language you choose.',
+    ],
+
     'pricing' => [
         'eyebrow' => 'Pricing',
         'title' => 'One simple price.',
@@ -160,6 +172,9 @@ return [
     ],
 
     'footer' => [
+        'by' => 'A product of BNC',
+        'product' => 'Product',
+        'account' => 'Account',
         'rights' => 'All rights reserved.',
         'tagline' => 'Simple software for mosques and madrasas.',
     ],

@@ -153,31 +153,33 @@ html:lang(ml) {
     -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 0%, transparent 75%);
 }
 
-@keyframes landing-rise {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: none; }
+/* Landing-only brand palette and type, scoped so the signed-in app is unchanged. */
+body.landing {
+    --font-display: 'DM Serif Display', 'Iowan Old Style', Georgia, 'Noto Sans Kannada', 'Noto Sans Malayalam', serif;
+    --color-brand-950: #073c30;
+    --color-brand-900: #064b38;
+    --color-brand-800: #0b5b45;
+    --color-gold-600: #9a7237;
+    --color-gold-500: #b58a45;
+    --color-canvas: #f8f7f2;
+    --color-surface-warm: #f3f1e9;
+    --color-ink: #172b27;
+    --color-ink-muted: #68736f;
+    --color-ink-subtle: #7d8884;
+    --color-line: #e4e2d9;
+    --color-line-strong: #d3d0c5;
 }
 
-.landing-rise { animation: landing-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.landing-rise-2 { animation-delay: 0.12s; }
-.landing-rise-3 { animation-delay: 0.24s; }
+/* Section reveal: content stays visible without JavaScript or with reduced motion. */
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+.js .reveal[data-delay='1'] { transition-delay: 0.08s; }
+.js .reveal[data-delay='2'] { transition-delay: 0.16s; }
+.js .reveal[data-delay='3'] { transition-delay: 0.24s; }
 
 @media (prefers-reduced-motion: reduce) {
-    .landing-rise { animation: none; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
     html { scroll-behavior: auto; }
 }
 
 html:has(body.landing) { scroll-behavior: smooth; }
-
-@keyframes landing-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-7px); }
-}
-
-.landing-float { animation: landing-float 6s ease-in-out infinite; }
-.landing-float-2 { animation-delay: -2s; }
-.landing-float-3 { animation-delay: -4s; }
-
-@media (prefers-reduced-motion: reduce) {
-    .landing-float { animation: none; }
-}
