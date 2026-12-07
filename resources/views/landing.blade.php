@@ -119,11 +119,15 @@
                 <x-ui.icon name="sparkle" class="size-4 shrink-0 fill-gold-500 text-gold-500" />{{ __('landing.hero.eyebrow') }}
             </p>
 
-            <h1 class="reveal mt-7 font-sans text-balance text-[2.15rem] font-medium leading-[1.1] tracking-[-0.035em] text-[#172b27] min-[420px]:text-[2.4rem] sm:text-5xl lg:text-[3.6rem] lg:leading-[1.06]" data-delay="1">
+            <h1 class="reveal mt-6 font-sans text-[1.65rem] font-semibold leading-[1.18] tracking-[-0.025em] text-[#172b27] min-[420px]:text-[1.85rem] sm:text-5xl lg:text-[3.2rem] lg:leading-[1.1] lg:text-balance" data-delay="1">
                 {{ __('landing.hero.title') }} <span class="text-gold-500">{{ __('landing.hero.title_accent') }}</span>
             </h1>
 
-            <div class="reveal mt-8 grid grid-cols-[1.27fr_1fr] gap-3 sm:flex sm:gap-4" data-delay="3">
+            <p class="reveal mt-4 max-w-xl text-[13.2px] tracking-normal leading-[1.6] text-ink-muted sm:text-lg" data-delay="2">
+                {{ __('landing.hero.text') }}
+            </p>
+
+            <div class="reveal mt-7 grid grid-cols-[1.27fr_1fr] gap-3 sm:flex sm:gap-4" data-delay="3">
                 <a href="{{ $start }}" class="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#0b6a4f] to-brand-900 whitespace-nowrap px-2 py-3 text-[14px] font-medium text-white shadow-[0_12px_22px_-10px_rgb(6_75_56/0.65)] transition duration-200 hover:brightness-110 active:scale-[0.99] sm:px-7 sm:text-[15px]">
                     {{ __('landing.hero.primary') }}
                     <x-ui.icon name="arrow-right" class="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
