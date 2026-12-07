@@ -119,7 +119,7 @@
                 <x-ui.icon name="sparkle" class="size-4 shrink-0 fill-gold-500 text-gold-500" />{{ __('landing.hero.eyebrow') }}
             </p>
 
-            <h1 class="reveal mt-6 font-display text-[1.85rem] font-normal leading-[1.15] tracking-[-0.015em] text-[#172b27] min-[420px]:text-[2.1rem] sm:text-5xl lg:text-[3.4rem] lg:leading-[1.1]" data-delay="1">
+            <h1 class="reveal mt-6 font-sans text-[1.65rem] font-semibold leading-[1.18] tracking-[-0.025em] text-[#172b27] min-[420px]:text-[1.85rem] sm:text-5xl lg:text-[3.2rem] lg:leading-[1.1] lg:text-balance" data-delay="1">
                 {{ __('landing.hero.title') }} <span class="text-gold-500">{{ __('landing.hero.title_accent') }}</span>
             </h1>
 
