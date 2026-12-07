@@ -168,3 +168,16 @@ html:lang(ml) {
 }
 
 html:has(body.landing) { scroll-behavior: smooth; }
+
+@keyframes landing-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+.landing-float { animation: landing-float 6s ease-in-out infinite; }
+.landing-float-2 { animation-delay: -2s; }
+.landing-float-3 { animation-delay: -4s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .landing-float { animation: none; }
+}

@@ -2,30 +2,37 @@
 
 return [
     'meta' => [
-        'title' => ':name — Software for mosques and madrasas',
-        'description' => 'One calm system for your jamaat: families, accounts, zakat funds, madrasa attendance and exams, certificates and reports. In Kannada, Malayalam and English.',
+        'title' => ':name — Simple software for mosques and madrasas',
+        'description' => 'Keep your families, donations, madrasa and records organised in one simple place. Easy for your whole committee, in Kannada, Malayalam and English.',
     ],
 
     'nav' => [
-        'features' => 'Features',
+        'features' => 'What it does',
         'madrasa' => 'Madrasa',
-        'trust' => 'Trust',
-        'faq' => 'FAQ',
+        'trust' => 'Safety',
+        'faq' => 'Questions',
         'sign_in' => 'Sign in',
         'demo' => 'Request a demo',
         'menu' => 'Menu',
+        'close' => 'Close menu',
     ],
 
     'hero' => [
-        'eyebrow' => 'For mosques and madrasas',
-        'title' => 'Run your masjid with calm, clarity and trust.',
-        'text' => 'Families, accounts, zakat funds, madrasa attendance and exams — together in one quiet, careful system your whole committee can rely on.',
+        'eyebrow' => 'Made for mosques and madrasas',
+        'title' => 'Everything your masjid needs, in one simple place.',
+        'text' => 'Keep your families, donations, madrasa and records neatly organised — so your committee spends less time on paperwork and more time serving the community.',
         'primary' => 'Request a demo',
-        'secondary' => 'See what it does',
-        'note' => 'Kannada · Malayalam · English',
+        'secondary' => 'See how it helps',
+        'note' => 'Works in Kannada, Malayalam and English',
+        'receipt' => 'Receipt ready',
+        'zakat' => 'Zakat kept separate',
+        'saved' => 'Attendance saved',
     ],
 
     'preview' => [
+        'eyebrow' => 'A quick look',
+        'title' => 'Clear at a glance.',
+        'text' => 'Open the system and see how your masjid is doing today — no digging through registers.',
         'households' => 'Households',
         'collected' => 'Collected this month',
         'attendance' => 'Attendance today',
@@ -37,32 +44,45 @@ return [
     ],
 
     'strip' => [
-        'one' => 'Built for the jamaat committee',
-        'two' => 'Teachers see only their own classes',
-        'three' => 'Every change is on record',
+        'one' => 'Easy for everyone on your committee',
+        'two' => 'Teachers only see their own classes',
+        'three' => 'Every change is recorded',
+    ],
+
+    'change' => [
+        'eyebrow' => 'Why committees choose it',
+        'title' => 'Leave the paperwork behind.',
+        'before' => [
+            'title' => 'Without it',
+            'items' => ['Names in many different notebooks', 'Receipts that get lost', 'Attendance and marks on paper', 'Hard to explain where the money went'],
+        ],
+        'after' => [
+            'title' => 'With it',
+            'items' => ['Every family and member in one place', 'Receipts and records saved for you', 'Teachers mark attendance on a phone', 'Clear reports you can show the jamaat'],
+        ],
     ],
 
     'features' => [
-        'eyebrow' => 'Everything in one place',
-        'title' => 'The whole jamaat, gently organised.',
-        'text' => 'No spreadsheets, no paper registers, no lost receipts. Each part of the work has a clear home.',
+        'eyebrow' => 'What you can do',
+        'title' => 'Simple tools for everyday masjid work.',
+        'text' => 'Each part is easy to find and easy to use. No training course needed.',
         'items' => [
-            'community' => ['title' => 'Families and members', 'text' => 'A complete register of households and people, with areas, relations and history that stays accurate over time.'],
-            'accounts' => ['title' => 'Accounts and funds', 'text' => 'Receipts, vouchers and a day book. General, Zakat and special funds stay separate, and monthly dues are created for you.'],
-            'madrasa' => ['title' => 'Madrasa', 'text' => 'Students, teachers, classes, daily attendance, exams, results and printable report cards.'],
-            'records' => ['title' => 'Marriages, births and deaths', 'text' => 'Careful registers with supporting documents and printable certificates, ready when families ask.'],
-            'welfare' => ['title' => 'Welfare', 'text' => 'Handle requests for help with privacy: confidential cases, clear approval, and a record of what was given.'],
-            'reports' => ['title' => 'Reports', 'text' => 'Fifteen ready reports for the committee. View them on screen, print them, or take them to Excel.'],
+            'community' => ['title' => 'Know your community', 'text' => 'Keep every family and member in one list, with their area, relations and history.'],
+            'accounts' => ['title' => 'Keep the accounts clear', 'text' => 'Give receipts, record expenses and see every fund. Monthly contributions are prepared for you.'],
+            'madrasa' => ['title' => 'Run the madrasa smoothly', 'text' => 'Students, teachers, classes, daily attendance, exams and printable report cards.'],
+            'records' => ['title' => 'Marriage, birth and death records', 'text' => 'Save records with their documents and print certificates whenever a family asks.'],
+            'welfare' => ['title' => 'Help people with dignity', 'text' => 'Handle requests for help privately, with clear approval and a record of what was given.'],
+            'reports' => ['title' => 'Reports in one click', 'text' => 'Fifteen ready reports. See them on screen, print them, or open them in Excel.'],
         ],
     ],
 
     'madrasa' => [
-        'eyebrow' => 'The madrasa, handled',
-        'title' => 'From the first bell to the report card.',
-        'text' => 'Teachers take attendance and enter marks on their phone or any computer. The office reviews, publishes and prints — with every step recorded.',
+        'eyebrow' => 'For your madrasa',
+        'title' => 'From the first class to the report card.',
+        'text' => 'Teachers mark attendance and enter marks from their phone. The office checks the results, publishes them and prints the report cards.',
         'points' => [
-            'Daily attendance by class, with a clear edit window',
-            'Marks entry, review and password-protected publishing',
+            'Daily attendance for every class',
+            'Marks entered by teachers, checked by the office',
             'Ranks, grades and printable report cards',
             'ID cards and yearly promotion in a few clicks',
         ],
@@ -76,49 +96,49 @@ return [
     ],
 
     'trust' => [
-        'eyebrow' => 'Built for trust',
-        'title' => 'Money and records people can stand behind.',
+        'eyebrow' => 'Safe and honest',
+        'title' => 'Clear accounts everyone can trust.',
         'items' => [
-            'funds' => ['title' => 'Funds kept apart', 'text' => 'Zakat can only be spent on its allowed categories, and money cannot quietly move between funds.'],
-            'approval' => ['title' => 'Two sets of eyes', 'text' => 'Expenses can need a second administrator’s approval before they touch the books.'],
-            'audit' => ['title' => 'A record of every change', 'text' => 'Who did what and when. Corrections are made by reversal, never by erasing.'],
-            'access' => ['title' => 'The right access', 'text' => 'Administrators and teachers have different views. Teachers see only their own classes.'],
-            'backup' => ['title' => 'Backed up every night', 'text' => 'Your data is saved daily and kept safe, so a bad day never becomes a lost year.'],
-            'language' => ['title' => 'In your language', 'text' => 'The whole system, and printed documents, in Kannada, Malayalam and English.'],
+            'funds' => ['title' => 'Every fund stays separate', 'text' => 'Zakat can only be spent where it is allowed, and money never moves between funds unnoticed.'],
+            'approval' => ['title' => 'A second person checks', 'text' => 'Expenses can need another administrator to approve them before they count.'],
+            'audit' => ['title' => 'Every change is recorded', 'text' => 'You can always see who did what, and when. Mistakes are corrected, never hidden.'],
+            'access' => ['title' => 'Everyone sees only what they need', 'text' => 'Administrators and teachers get different views. Teachers see only their own classes.'],
+            'backup' => ['title' => 'Saved safely every night', 'text' => 'Your information is backed up daily, so you never lose your records.'],
+            'language' => ['title' => 'In your own language', 'text' => 'Everything on screen and on paper works in Kannada, Malayalam and English.'],
         ],
     ],
 
     'steps' => [
         'eyebrow' => 'Getting started',
-        'title' => 'Ready in three simple steps.',
+        'title' => 'We take care of the setup.',
         'items' => [
-            ['title' => 'We set it up', 'text' => 'Your own private installation, named for your jamaat, with your funds and categories.'],
-            ['title' => 'Bring your records', 'text' => 'Add your families, members and students, with guidance every step of the way.'],
-            ['title' => 'Go live', 'text' => 'Your committee and teachers sign in and start. We are here when you need help.'],
+            ['title' => 'We prepare it', 'text' => 'We set up your own private system with your masjid’s name and funds.'],
+            ['title' => 'You add your records', 'text' => 'Add your families, members and students. We guide you at every step.'],
+            ['title' => 'You start using it', 'text' => 'Your committee and teachers sign in and begin. We are here whenever you need help.'],
         ],
     ],
 
     'faq' => [
-        'title' => 'Questions, answered.',
+        'title' => 'Questions you may have.',
         'items' => [
-            ['q' => 'Who owns our data?', 'a' => 'You do. Each mosque gets its own private installation and database, kept separate from every other mosque.'],
-            ['q' => 'Is it available in our language?', 'a' => 'Yes. The system and its printed documents work in Kannada, Malayalam and English, and each person can choose their own.'],
-            ['q' => 'Can teachers see everything?', 'a' => 'No. Teachers sign in to a simple workspace and only see the classes assigned to them. Accounts and community records are for administrators.'],
-            ['q' => 'Do we need technical people?', 'a' => 'No. If you can use a phone or a browser, you can use this. We handle the setup, updates and backups.'],
-            ['q' => 'What does it cost?', 'a' => 'Pricing is simple and per mosque. Get in touch and we will share it with you after a short demo.'],
+            ['q' => 'Who owns our information?', 'a' => 'You do. Each masjid gets its own private system, kept separate from every other masjid.'],
+            ['q' => 'Can we use it in our language?', 'a' => 'Yes. It works in Kannada, Malayalam and English, and each person can choose the language they like.'],
+            ['q' => 'Can teachers see everything?', 'a' => 'No. Teachers only see the classes given to them. Accounts and community records are for administrators only.'],
+            ['q' => 'Do we need a computer expert?', 'a' => 'No. If you can use a phone or a web browser, you can use this. We take care of setup, updates and backups.'],
+            ['q' => 'How much does it cost?', 'a' => 'The price is simple and depends on your masjid. Contact us and we will explain it after a short demo.'],
         ],
     ],
 
     'cta' => [
-        'title' => 'See it for your masjid.',
-        'text' => 'A short, friendly demo with your own questions in mind. No pressure, no jargon.',
+        'title' => 'See how it can help your masjid.',
+        'text' => 'A short, friendly demo that answers your own questions. No pressure.',
         'email' => 'Email us',
-        'whatsapp' => 'WhatsApp us',
+        'whatsapp' => 'Chat on WhatsApp',
         'sign_in' => 'Already a customer? Sign in',
     ],
 
     'footer' => [
         'rights' => 'All rights reserved.',
-        'tagline' => 'Software for mosques and madrasas.',
+        'tagline' => 'Simple software for mosques and madrasas.',
     ],
 ];
