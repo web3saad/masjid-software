@@ -63,9 +63,6 @@ class DevelopmentSeeder extends Seeder
             throw new RuntimeException('DevelopmentSeeder must never run in production.');
         }
 
-        mt_srand(1447);
-        fake()->seed(1447);
-
         $this->call(DatabaseSeeder::class);
 
         // Everything below belongs to one demo masjid.
@@ -76,19 +73,42 @@ class DevelopmentSeeder extends Seeder
         app(Tenancy::class)->set($masjid);
         $this->call(ReferenceDataSeeder::class);
 
-        DB::transaction(function (): void {
-            $admin = $this->user('Jamaat Administrator', 'admin', 'Admin@12345', Role::JamaatAdmin);
-            auth()->setUser($admin); // so created_by / audit entries have an author (no login event)
-
-            $households = $this->community();
-            $this->accounts($households);
-            $this->jamaatRecords($households);
-            $this->madrasa($households);
-
-            auth()->forgetUser();
-        });
+        $this->seedMasjid($masjid);
 
         $this->command?->info('Development data ready. Sign in with admin / Admin@12345 or teacher / Teacher@12345');
+    }
+
+    private string $teacherUsername = 'teacher';
+
+    private string $secondTeacherUsername = 'yusuf';
+
+    /**
+     * Fills one masjid with sample families, accounts, records and a madrasa, as that masjid.
+     * Used by the `app:sample-data` command so a registered masjid can be tried out with realistic data.
+     * Its reference data (funds, categories, subjects) must already exist, as it does after registration.
+     *
+     * @param  User|null  $admin  the signed-in author of the records; the sample administrator is created when omitted
+     */
+    public function seedMasjid(Masjid $masjid, ?User $admin = null, string $teacherUsername = 'teacher', string $secondTeacherUsername = 'yusuf'): void
+    {
+        mt_srand(1447);
+        fake()->seed(1447);
+        $this->teacherUsername = $teacherUsername;
+        $this->secondTeacherUsername = $secondTeacherUsername;
+
+        app(Tenancy::class)->run($masjid, function () use ($admin): void {
+            DB::transaction(function () use ($admin): void {
+                $admin ??= $this->user('Jamaat Administrator', 'admin', 'Admin@12345', Role::JamaatAdmin);
+                auth()->setUser($admin); // so created_by / audit entries have an author (no login event)
+
+                $households = $this->community();
+                $this->accounts($households);
+                $this->jamaatRecords($households);
+                $this->madrasa($households);
+
+                auth()->forgetUser();
+            });
+        });
     }
 
     private function user(string $name, string $username, string $password, Role $role): User
@@ -296,8 +316,8 @@ class DevelopmentSeeder extends Seeder
         }
 
         // Teachers: personal details in residents (non-members), logins in users.
-        $teacherUser = $this->user('Ustad Abdul Rahman', 'teacher', 'Teacher@12345', Role::Teacher);
-        $secondUser = $this->user('Ustad Yusuf Ali', 'yusuf', 'Teacher@12345', Role::Teacher);
+        $teacherUser = $this->user('Ustad Abdul Rahman', $this->teacherUsername, 'Teacher@12345', Role::Teacher);
+        $secondUser = $this->user('Ustad Yusuf Ali', $this->secondTeacherUsername, 'Teacher@12345', Role::Teacher);
         $teachers = [];
         foreach ([[$teacherUser, 'Abdul Rahman Saqafi'], [$secondUser, 'Yusuf Ali Faizy']] as $i => [$user, $fullName]) {
             $person = Resident::create([
