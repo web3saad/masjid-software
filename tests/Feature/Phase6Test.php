@@ -7,18 +7,21 @@ use App\Core\Reports\ReportRegistry;
 use App\Core\Settings\Settings;
 use App\Models\User;
 use App\Modules\Account\Livewire\Notifications;
+use App\Modules\Accounting\Models\ContributionDue;
 use App\Modules\Accounting\Models\ExpenseCategory;
 use App\Modules\Accounting\Models\FinancialAccount;
 use App\Modules\Accounting\Models\Fund;
 use App\Modules\Accounting\Models\IncomeCategory;
 use App\Modules\Accounting\Services\TransactionService;
 use App\Modules\Admin\Livewire\Settings as SettingsPage;
+use App\Modules\Community\Models\Household;
 use App\Modules\Community\Models\Resident;
 use App\Modules\Madrasa\Academics\Models\Division;
 use App\Modules\Madrasa\Students\Services\StudentService;
 use App\Modules\Madrasa\Teachers\Services\TeacherService;
 use App\Modules\Reports\Livewire\Viewer;
 use Database\Seeders\ReferenceDataSeeder;
+use Illuminate\Console\Scheduling\Schedule;
 use Livewire\Livewire;
 
 beforeEach(function () {
@@ -159,4 +162,21 @@ it('marks all notifications read', function () {
 
     Livewire::test(Notifications::class)->call('markAllRead');
     expect($this->admin->unreadNotifications()->count())->toBe(0);
+});
+
+it('generates monthly dues from the console and tells the accounts team', function () {
+    Household::factory()->create(['monthly_contribution' => 100, 'status' => 'active']);
+
+    $this->artisan('app:generate-dues', ['month' => '2026-11'])->assertSuccessful();
+    $this->artisan('app:generate-dues', ['month' => '2026-11'])->assertSuccessful();
+    $this->artisan('app:generate-dues', ['month' => 'nope'])->assertFailed();
+
+    expect(ContributionDue::count())->toBe(1)
+        ->and($this->admin->notifications()->where('data->key', 'dues_generated')->count())->toBe(1);
+});
+
+it('schedules the monthly dues run', function () {
+    $events = collect(app(Schedule::class)->events());
+
+    expect($events->contains(fn ($e) => str_contains((string) $e->command, 'app:generate-dues') && $e->expression === '30 0 1 * *'))->toBeTrue();
 });

@@ -1,8 +1,13 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+// Runs inside the "scheduler" container (php artisan schedule:work).
+Schedule::command('app:generate-dues')->monthlyOn(1, '00:30')->withoutOverlapping();
+
+// Read notifications are kept for 90 days.
+Schedule::call(fn () => DB::table('notifications')->whereNotNull('read_at')->where('read_at', '<', now()->subDays(90))->delete())
+    ->name('prune-notifications')->daily();
+
+Schedule::command('queue:prune-failed', ['--hours' => 24 * 30])->weekly();
