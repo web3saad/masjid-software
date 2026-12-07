@@ -26,6 +26,12 @@ return [
         'paid' => 'recorded a payment for',
         'unlocked' => 'unlocked',
         'settings_changed' => 'changed settings',
+        'closed' => 'closed',
+        'reopened' => 'reopened',
+        'waived' => 'waived',
+        'cancelled' => 'cancelled',
+        'promoted' => 'promoted',
+        'locked' => 'locked',
     ],
 
     'subjects' => [

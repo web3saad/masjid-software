@@ -2,6 +2,7 @@
 
 use App\Core\CoreServiceProvider;
 use App\Modules\Account\AccountServiceProvider;
+use App\Modules\Accounting\AccountingServiceProvider;
 use App\Modules\Admin\AdminServiceProvider;
 use App\Modules\Community\CommunityServiceProvider;
 use App\Modules\Jamaat\JamaatServiceProvider;
@@ -17,5 +18,6 @@ return [
     AdminServiceProvider::class,
     JamaatServiceProvider::class,
     CommunityServiceProvider::class,
+    AccountingServiceProvider::class,
     MadrasaServiceProvider::class,
 ];

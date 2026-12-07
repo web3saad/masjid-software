@@ -73,6 +73,7 @@ export function registerChart(Alpine) {
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    indexAxis: cfg.horizontal ? 'y' : 'x',
                     animation: false,
                     plugins: {
                         legend: {
@@ -80,13 +81,17 @@ export function registerChart(Alpine) {
                             position: 'bottom',
                             labels: { boxWidth: 10, boxHeight: 10, color: palette.muted, font: { family: 'Inter, "Noto Sans Kannada", "Noto Sans Malayalam", sans-serif', size: 12 } },
                         },
-                        tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label || ctx.label}: ${format(ctx.parsed.y ?? ctx.parsed)}` } },
+                        tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label || ctx.label}: ${format(cfg.horizontal ? ctx.parsed.x : (ctx.parsed.y ?? ctx.parsed))}` } },
                     },
                     scales: isDoughnut
                         ? {}
                         : {
-                              x: { grid: { display: false }, ticks: { color: palette.muted, font: { size: 11 } } },
-                              y: { beginAtZero: true, grid: { color: palette.line }, border: { display: false }, ticks: { color: palette.muted, font: { size: 11 }, callback: (v) => format(v) } },
+                              x: cfg.horizontal
+                                  ? { beginAtZero: true, grid: { color: palette.line }, border: { display: false }, ticks: { color: palette.muted, font: { size: 11 }, callback: (v) => format(v) } }
+                                  : { grid: { display: false }, ticks: { color: palette.muted, font: { size: 11 } } },
+                              y: cfg.horizontal
+                                  ? { grid: { display: false }, ticks: { color: palette.muted, font: { size: 11 } } }
+                                  : { beginAtZero: true, grid: { color: palette.line }, border: { display: false }, ticks: { color: palette.muted, font: { size: 11 }, callback: (v) => format(v) } },
                           },
                 },
             })

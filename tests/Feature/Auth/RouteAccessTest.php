@@ -20,11 +20,14 @@ function appGetRoutes(callable $filter): array
 }
 
 /**
- * @param  int|array<string, int|string>  $ids  one id for every parameter, or fixture ids keyed by parameter name
+ * @param  int|array<string, int|string>  $ids  one id for every parameter, or fixture ids keyed by parameter
+ *                                            name ("route.name:param" overrides it for one route)
  */
 function routeUrl(RouteObject $route, int|array $ids): string
 {
-    $uri = preg_replace_callback('/\{([^}?:]+)[^}]*\}/', fn ($m) => (string) (is_array($ids) ? ($ids[$m[1]] ?? 1) : $ids), $route->uri());
+    $uri = preg_replace_callback('/\{([^}?:]+)[^}]*\}/', fn ($m) => (string) (is_array($ids)
+        ? ($ids[$route->getName().':'.$m[1]] ?? $ids[$m[1]] ?? 1)
+        : $ids), $route->uri());
 
     return '/'.ltrim($uri, '/');
 }
