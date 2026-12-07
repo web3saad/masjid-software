@@ -1,14 +1,21 @@
+@props(['compact' => false])
 @php($current = app()->getLocale())
 @php($locales = config('app.supported_locales'))
 
-{{-- A plain POST form: works without JavaScript and returns to the same page. --}}
+{{-- A plain POST form: works without JavaScript and returns to the same page. `compact` shows a globe and the language code ("EN"). --}}
 <div x-data="{ open: false }" class="relative" @click.outside="open = false" @keydown.escape="open = false">
     <button type="button" @click="open = !open" :aria-expanded="open"
-            class="flex items-center gap-1.5 rounded-md px-2.5 py-2 text-sm text-ink-muted hover:bg-surface-warm hover:text-ink"
+            @class(['flex items-center rounded-md hover:bg-surface-warm hover:text-ink', 'gap-1.5 px-2.5 py-2 text-sm text-ink-muted' => ! $compact, 'gap-2 px-2 py-2 text-[15px] font-medium text-ink' => $compact])
             aria-label="{{ __('nav.language') }}">
-        <x-ui.icon name="languages" class="size-4" />
-        <span class="hidden sm:inline">{{ $locales[$current] }}</span>
-        <x-ui.icon name="chevron-down" class="size-3.5" />
+        @if ($compact)
+            <x-ui.icon name="globe" class="size-6 stroke-[1.5]" />
+            <span class="uppercase">{{ $current }}</span>
+            <x-ui.icon name="chevron-down" class="size-4" />
+        @else
+            <x-ui.icon name="languages" class="size-4" />
+            <span class="hidden sm:inline">{{ $locales[$current] }}</span>
+            <x-ui.icon name="chevron-down" class="size-3.5" />
+        @endif
     </button>
 
     <form method="POST" action="{{ route('locale.update') }}" x-show="open" x-cloak x-transition.origin.top.right

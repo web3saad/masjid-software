@@ -20,8 +20,9 @@ return [
     ],
 
     'hero' => [
-        'eyebrow' => 'Made for Mosques and Madrasas',
-        'title' => 'Everything your masjid needs, in one simple place.',
+        'eyebrow' => 'Mosque & Madrasah Management Platform',
+        'title' => 'Everything your masjid needs, in',
+        'title_accent' => 'one simple place.',
         'text' => 'Keep your families, donations, madrasa and records neatly organised — so your committee spends less time on paperwork and more time serving the community.',
         'primary' => 'Start your free trial',
         'secondary' => 'See how it works',
@@ -30,7 +31,10 @@ return [
         'image' => 'A white mosque with a dome and minaret in warm evening light',
         'trust' => [
             'free' => 'Free for :days days',
-            'then' => 'Then :price/month',
+            'from' => 'From :price/month',
+            'langs_label' => 'Available in',
+            'langs' => 'Kannada, Malayalam & English',
+            'committees' => 'Trusted by masjid and community committees',
         ],
     ],
 

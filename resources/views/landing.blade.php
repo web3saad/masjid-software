@@ -39,11 +39,12 @@
      @scroll.window.passive="scrolled = window.scrollY > 8" @keydown.escape.window="open = false" class="contents">
 
 {{-- ------------------------------------------------------------ Header --}}
-<header class="sticky top-0 z-40 border-b backdrop-blur transition-colors duration-300"
-        :class="scrolled ? 'border-line bg-canvas/90' : 'border-transparent bg-canvas/60'">
-    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+<header class="sticky top-0 z-40 backdrop-blur transition-colors duration-300"
+        :class="scrolled ? 'bg-canvas/90 shadow-[0_1px_0_0_var(--color-line)]' : 'bg-[#fdfcf9]/70'">
+    <div class="relative mx-auto flex h-20 max-w-6xl items-center justify-between px-6 sm:px-8">
+        <span class="pointer-events-none absolute inset-x-6 bottom-0 h-px bg-line sm:inset-x-8" aria-hidden="true"></span>
         <a href="{{ route('home') }}" class="flex items-center" aria-label="{{ $name }}">
-            <x-brand.logo class="h-11 sm:h-12" />
+            <x-brand.logo class="h-12" />
         </a>
 
         <nav class="hidden items-center gap-8 text-sm text-ink-muted md:flex" aria-label="Primary">
@@ -53,12 +54,12 @@
         </nav>
 
         <div class="flex items-center gap-1.5">
-            <x-nav.language-switcher />
+            <x-nav.language-switcher compact />
             <a href="{{ route('login') }}" class="hidden rounded-md px-3 py-2 text-sm text-ink-muted transition-colors hover:text-ink md:block">{{ __('landing.nav.sign_in') }}</a>
             <a href="{{ $start }}" class="hidden rounded-lg bg-brand-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-800 md:block">{{ __('landing.nav.demo') }}</a>
             <button type="button" @click="open = true" :aria-expanded="open" aria-controls="mobile-menu" aria-label="{{ __('landing.nav.menu') }}"
                     class="rounded-md p-2 text-ink hover:bg-surface-warm md:hidden">
-                <x-ui.icon name="menu" class="size-6" />
+                <x-ui.icon name="menu" class="size-8 stroke-[1.5]" />
             </button>
         </div>
     </div>
@@ -108,59 +109,72 @@
 
 <main>
 {{-- --------------------------------------------------------------- Hero --}}
-<section class="relative">
-    <div class="mx-auto max-w-6xl px-5 pb-10 pt-8 sm:px-8 sm:pt-14 lg:grid lg:grid-cols-[1fr_1.08fr] lg:items-center lg:gap-14 lg:pb-20 lg:pt-16">
-        <div>
-            <p class="reveal inline-flex items-center gap-2 rounded-full border border-gold-200 bg-gold-50 px-3.5 py-1.5 text-xs font-medium text-gold-700">
-                <x-ui.icon name="sparkles" class="size-3.5 text-gold-600" />{{ __('landing.hero.eyebrow') }}
+@php
+    $heroCards = [['community', 'users', 6.2], ['zakat', 'layers', 29.0], ['events', 'calendar', 51.4], ['madrasa', 'book-open', 74.1]];
+@endphp
+<section class="relative bg-gradient-to-b from-[#fdfcf9] to-canvas">
+    <div class="mx-auto max-w-6xl lg:grid lg:grid-cols-[1fr_1.08fr] lg:items-center lg:gap-14 lg:px-8 lg:pb-16 lg:pt-12">
+        <div class="px-6 pt-7 sm:px-8 sm:pt-12 lg:px-0 lg:pt-0">
+            <p class="reveal inline-flex items-center gap-2.5 rounded-full border border-[#e6d3a6] bg-gradient-to-b from-[#fcf6e8] to-[#f8eed7] whitespace-nowrap px-3.5 py-2 text-[12.5px] font-medium text-ink shadow-[0_6px_14px_-8px_rgb(154_114_55/0.45)] sm:text-sm">
+                <x-ui.icon name="sparkle" class="size-4 shrink-0 fill-gold-500 text-gold-500" />{{ __('landing.hero.eyebrow') }}
             </p>
 
-            <h1 class="reveal mt-5 font-display text-[2.35rem] font-normal leading-[1.08] tracking-tight text-brand-950 sm:text-5xl lg:text-[3.5rem]" data-delay="1">
-                {{ __('landing.hero.title') }}
+            <h1 class="reveal mt-6 font-display text-[1.85rem] font-normal leading-[1.15] tracking-[-0.015em] text-[#172b27] min-[420px]:text-[2.1rem] sm:text-5xl lg:text-[3.4rem] lg:leading-[1.1]" data-delay="1">
+                {{ __('landing.hero.title') }} <span class="text-gold-500">{{ __('landing.hero.title_accent') }}</span>
             </h1>
 
-            <p class="reveal mt-5 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg" data-delay="2">
+            <p class="reveal mt-5 max-w-xl text-[15.5px] leading-[1.6] text-ink-muted sm:text-lg" data-delay="2">
                 {{ __('landing.hero.text') }}
             </p>
 
-            <div class="reveal mt-8 flex flex-col gap-3 sm:flex-row" data-delay="3">
-                <a href="{{ $start }}" class="group inline-flex items-center justify-center gap-2 rounded-lg bg-brand-900 px-6 py-3.5 text-[15px] font-medium text-white shadow-pop transition duration-200 hover:bg-brand-800 active:scale-[0.99]">
+            <div class="reveal mt-7 grid grid-cols-[1.12fr_1fr] gap-3 sm:flex sm:gap-4" data-delay="3">
+                <a href="{{ $start }}" class="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#0b6a4f] to-brand-900 whitespace-nowrap px-2 py-3.5 text-[13.5px] font-medium text-white shadow-[0_12px_22px_-10px_rgb(6_75_56/0.65)] transition duration-200 hover:brightness-110 active:scale-[0.99] sm:px-7 sm:text-[15px]">
                     {{ __('landing.hero.primary') }}
-                    <x-ui.icon name="arrow-right" class="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    <x-ui.icon name="arrow-right" class="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </a>
-                <a href="#how" class="inline-flex items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface px-6 py-3.5 text-[15px] font-medium text-ink transition duration-200 hover:border-brand-700 active:scale-[0.99]">
-                    <x-ui.icon name="circle-play" class="size-4 text-brand-700" />{{ __('landing.hero.secondary') }}
+                <a href="#how" class="inline-flex items-center justify-center gap-2 rounded-xl border border-line-strong bg-white/70 whitespace-nowrap px-2 py-3.5 text-[13.5px] font-medium text-ink shadow-xs transition duration-200 hover:border-brand-700 active:scale-[0.99] sm:px-7 sm:text-[15px]">
+                    <x-ui.icon name="circle-play" class="size-5 shrink-0 stroke-[1.5]" />{{ __('landing.hero.secondary') }}
                 </a>
             </div>
 
-            <ul class="reveal mt-8 grid gap-3 text-sm text-ink-muted sm:flex sm:flex-wrap sm:gap-x-7" data-delay="3">
-                <li class="flex items-center gap-2"><x-ui.icon name="calendar-check" class="size-4 shrink-0 text-gold-600" />{{ __('landing.hero.trust.free', ['days' => $days]) }}</li>
+            <ul class="reveal mt-7 flex items-start justify-between gap-3 text-[12px] leading-snug text-ink sm:justify-start sm:gap-8 sm:text-sm" data-delay="3">
+                <li class="flex items-center gap-2"><x-ui.icon name="calendar-check" class="size-[1.15rem] shrink-0 stroke-[1.5] text-gold-500" />{{ __('landing.hero.trust.free', ['days' => $days]) }}</li>
                 @if ($price)
-                    <li class="flex items-center gap-2"><x-ui.icon name="credit-card" class="size-4 shrink-0 text-gold-600" />{{ __('landing.hero.trust.then', ['price' => $price]) }}</li>
+                    <li class="flex items-center gap-2"><x-ui.icon name="credit-card" class="size-[1.15rem] shrink-0 stroke-[1.5] text-gold-500" />{{ __('landing.hero.trust.from', ['price' => $price]) }}</li>
                 @endif
-                <li class="flex items-center gap-2"><x-ui.icon name="languages" class="size-4 shrink-0 text-gold-600" />{{ __('landing.hero.note') }}</li>
+                <li class="flex items-center gap-2"><x-ui.icon name="globe" class="size-[1.15rem] shrink-0 stroke-[1.5] text-gold-500" />
+                    <span><span class="block">{{ __('landing.hero.trust.langs_label') }}</span><span class="block text-[11px] sm:text-[13px]">{{ __('landing.hero.trust.langs') }}</span></span>
+                </li>
             </ul>
         </div>
 
-        {{-- Mosque photograph with the four everyday tools resting on its lower edge --}}
-        <div class="mt-10 lg:mt-0">
-            <div class="relative -mx-5 overflow-hidden sm:mx-0 sm:rounded-lg sm:border sm:border-line">
-                <img src="{{ asset('images/minara-hero.jpg') }}" width="893" height="480" fetchpriority="high" decoding="async"
-                     alt="{{ __('landing.hero.image') }}"
-                     class="aspect-[5/4] w-full object-cover object-[60%_center] sm:aspect-[4/3] sm:object-[62%_center] lg:aspect-[5/4]">
-                <div class="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-canvas to-transparent sm:hidden" aria-hidden="true"></div>
-                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-canvas/90 to-transparent sm:from-canvas/70" aria-hidden="true"></div>
+        {{-- Mosque photograph. The four tools sit on it at fixed positions that scale with the picture. --}}
+        <div class="mt-8 lg:mt-0">
+            <div class="relative overflow-hidden lg:rounded-xl lg:border lg:border-line" style="container-type: inline-size">
+                <img src="{{ asset('images/minara-hero.jpg') }}" width="893" height="706" fetchpriority="high" decoding="async"
+                     alt="{{ __('landing.hero.image') }}" class="block h-auto w-full">
+                <div class="pointer-events-none absolute inset-x-0 top-0 h-[18%] bg-gradient-to-b from-[#fdfcf9] via-[#fdfcf9]/60 to-transparent lg:hidden" aria-hidden="true"></div>
+                <ul>
+                    @foreach ($heroCards as [$key, $icon, $left])
+                        <li class="absolute" style="left: {{ $left - 0.5 }}%; top: 67.6%; width: 21.5%; height: 26.2%">
+                            <a href="#features" class="flex h-full flex-col items-center justify-center rounded-[4.6cqw] bg-[#f5f4ee] px-[1.5cqw] text-center font-medium leading-[1.25] text-[#172b27] shadow-[0_1.5cqw_4cqw_-2cqw_rgb(7_60_48/0.25)] transition duration-200 hover:-translate-y-0.5"
+                               style="font-size: max(10.5px, 2.35cqw); gap: max(6px, 1.6cqw)">
+                                <x-ui.icon :name="$icon" class="shrink-0 stroke-[1.5] text-brand-900" style="width: max(20px, 4.3cqw); height: max(20px, 4.3cqw)" />
+                                <span>{{ __('landing.features.items.'.$key.'.title') }}</span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
             </div>
-            <ul class="relative -mt-10 grid grid-cols-2 gap-2.5 sm:mx-4 sm:-mt-10 sm:grid-cols-4">
-                @foreach (['community', 'zakat', 'events', 'madrasa'] as $key)
-                    <li>
-                        <a href="#features" class="flex h-full flex-col items-center gap-2 rounded-lg border border-line bg-surface/95 px-2 py-3.5 text-center text-xs font-medium leading-snug text-ink shadow-xs backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 sm:text-[13px]">
-                            <x-ui.icon :name="$featureIcons[$key]" class="size-5 text-brand-700" />
-                            {{ __('landing.features.items.'.$key.'.title') }}
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
+        </div>
+    </div>
+
+    {{-- Trusted-by strip: rounded sheet rising under the photo on phones --}}
+    <div class="relative z-10 -mt-5 rounded-t-[1.75rem] bg-[#f6f5f3] shadow-[0_-10px_30px_-18px_rgb(7_60_48/0.3)] lg:mt-0 lg:rounded-none lg:border-y lg:border-line lg:bg-surface-warm lg:shadow-none">
+        <div class="mx-auto flex max-w-6xl items-center justify-center gap-4 px-6 py-4 sm:px-8">
+            <img src="{{ asset('images/minara-avatars.png') }}" width="176" height="76" alt="" loading="lazy" class="h-[3.1rem] w-auto shrink-0">
+            <span class="h-9 w-px shrink-0 bg-line-strong" aria-hidden="true"></span>
+            <p class="max-w-[14rem] text-[15px] font-medium leading-snug text-ink sm:max-w-none">{{ __('landing.hero.trust.committees') }}</p>
         </div>
     </div>
 </section>
