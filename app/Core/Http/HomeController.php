@@ -2,6 +2,7 @@
 
 namespace App\Core\Http;
 
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -11,12 +12,13 @@ use Illuminate\Support\Facades\Auth;
  */
 class HomeController
 {
-    public function __invoke(Request $request): RedirectResponse
+    public function __invoke(Request $request): RedirectResponse|View
     {
         $user = $request->user();
 
+        // Signed-out visitors see the public landing page.
         if (! $user) {
-            return redirect()->route('login');
+            return view('landing');
         }
 
         $route = $user->homeRouteName();
