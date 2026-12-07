@@ -34,12 +34,12 @@
 
             <div class="mt-5 grid gap-3 {{ Route::has('register') && config('platform.registration_open') ? 'sm:grid-cols-2' : '' }}">
                 <a href="{{ route('password.request') }}"
-                   class="inline-flex items-center justify-center gap-2 rounded-full border border-line-strong px-4 py-2.5 text-sm font-medium text-ink transition hover:bg-surface-muted">
+                   class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line-strong px-3 py-2.5 text-sm font-medium text-ink transition hover:bg-surface-muted">
                     <x-ui.icon name="key-round" class="size-4 text-ink-muted" />{{ __('auth.login.forgot') }}
                 </a>
                 @if (Route::has('register') && config('platform.registration_open'))
                     <a href="{{ route('register') }}"
-                       class="inline-flex items-center justify-center gap-2 rounded-full border border-brand-700 px-4 py-2.5 text-sm font-medium text-brand-800 transition hover:bg-brand-50">
+                       class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-brand-700 px-3 py-2.5 text-sm font-medium text-brand-800 transition hover:bg-brand-50">
                         <x-ui.icon name="user-plus" class="size-4" />{{ __('auth.login.create') }}
                     </a>
                 @endif
