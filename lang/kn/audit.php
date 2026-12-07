@@ -33,6 +33,7 @@ return [
         'cancelled' => 'ರದ್ದುಗೊಳಿಸಿದರು',
         'promoted' => 'ಬಡ್ತಿ ನೀಡಿದರು',
         'locked' => 'ಲಾಕ್ ಮಾಡಿದರು',
+        'unpublished' => 'ಪ್ರಕಟಣೆ ಹಿಂಪಡೆದರು',
     ],
 
     'subjects' => [

@@ -1,15 +1,21 @@
 <?php
 
 use App\Modules\Madrasa\Http\IdCardController;
+use App\Modules\Madrasa\Http\ReportCardController;
 use App\Modules\Madrasa\Livewire\Academics\AcademicYears;
 use App\Modules\Madrasa\Livewire\Academics\Classes;
 use App\Modules\Madrasa\Livewire\Academics\DivisionShow;
 use App\Modules\Madrasa\Livewire\Academics\GradeScales;
 use App\Modules\Madrasa\Livewire\Academics\Subjects;
+use App\Modules\Madrasa\Livewire\Attendance;
 use App\Modules\Madrasa\Livewire\Dashboard as MadrasaDashboard;
+use App\Modules\Madrasa\Livewire\Exams;
+use App\Modules\Madrasa\Livewire\Marks;
+use App\Modules\Madrasa\Livewire\Results;
 use App\Modules\Madrasa\Livewire\Students;
 use App\Modules\Madrasa\Livewire\Teachers;
 use App\Modules\Madrasa\Teaching\Livewire\Dashboard as TeacherDashboard;
+use App\Modules\Madrasa\Teaching\Livewire\MyClasses;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['web', 'auth', 'active', 'password.changed'])
@@ -45,9 +51,30 @@ Route::middleware(['web', 'auth', 'active', 'password.changed'])
             Route::livewire('/students/{student}/edit', Students\Form::class)->middleware('can:students.manage')->name('students.edit');
         });
 
-        // Students: admins see all; teachers see students in their own divisions (checked in the component).
+        // Exam set-up (admin).
+        Route::middleware('role:jamaat_admin')->group(function () {
+            Route::livewire('/examinations/create', Exams\Form::class)->middleware('can:exams.manage')->name('exams.create');
+            Route::livewire('/examinations/{exam}/edit', Exams\Form::class)->middleware('can:exams.manage')->name('exams.edit');
+        });
+
+        // Shared by admins and teachers; records are scoped to the teacher's assignments in each component.
         Route::middleware('role:jamaat_admin|teacher')->group(function () {
+            Route::livewire('/my/classes', MyClasses::class)->middleware('can:madrasa.teach')->name('my.classes');
+
             Route::livewire('/students', Students\Index::class)->name('students.index');
             Route::livewire('/students/{student}', Students\Show::class)->name('students.show');
+
+            Route::livewire('/attendance', Attendance\Picker::class)->middleware('can:attendance.mark')->name('attendance.index');
+            Route::livewire('/attendance/{division}/{date}', Attendance\Sheet::class)->middleware('can:attendance.mark')
+                ->where('date', '\d{4}-\d{2}-\d{2}')->name('attendance.sheet');
+
+            Route::livewire('/examinations', Exams\Index::class)->name('exams.index');
+            Route::livewire('/examinations/{exam}', Exams\Show::class)->name('exams.show');
+            Route::livewire('/examinations/{exam}/marks/{division}/{subject}', Marks\EntryGrid::class)
+                ->whereNumber('subject')->name('marks.entry');
+
+            Route::livewire('/results', Results\Index::class)->middleware('can:madrasa.reports')->name('results.index');
+            Route::livewire('/examinations/{exam}/results/{division}', Results\DivisionResults::class)->middleware('can:madrasa.reports')->name('results.division');
+            Route::get('/report-cards/{reportCard}', ReportCardController::class)->middleware(['can:madrasa.reports', 'doc.locale'])->name('report-cards.pdf');
         });
     });

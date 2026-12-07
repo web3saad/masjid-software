@@ -11,7 +11,7 @@
             @endunless
             <x-ui.button variant="secondary" icon="user-x" wire:click="open('deactivate')">{{ __('madrasa.teachers.deactivate') }}</x-ui.button>
         @else
-            <x-ui.confirm action="reactivate" icon="user-check" :title="__('madrasa.teachers.reactivate')" :message="__('madrasa.teachers.reactivate_text')">{{ __('madrasa.teachers.reactivate') }}</x-ui.confirm>
+            <x-ui.confirm action="reactivate" tone="success" icon="user-check" :title="__('madrasa.teachers.reactivate')" :message="__('madrasa.teachers.reactivate_text')">{{ __('madrasa.teachers.reactivate') }}</x-ui.confirm>
         @endif
     </x-ui.page-header>
 

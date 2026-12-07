@@ -39,7 +39,7 @@ it('redirects guests to login from every authenticated page', function () {
     expect($routes)->not->toBeEmpty();
 
     foreach ($routes as $route) {
-        $this->get(routeUrl($route, 1))->assertRedirect(route('login'));
+        $this->get(routeUrl($route, ['date' => now()->toDateString()]))->assertRedirect(route('login'));
     }
 });
 
@@ -73,12 +73,13 @@ it('blocks teachers from every Madrasa admin route', function () {
     }
 });
 
-it('lets admins open every Jamaat, administration and Madrasa admin page', function () {
+it('lets admins open every Jamaat, administration and Madrasa page', function () {
     $admin = User::factory()->admin()->create();
     $ids = routeFixtures($admin);
 
-    $routes = appGetRoutes(fn (RouteObject $r) => preg_match('#^(jamaat|admin)(/|$)#', $r->uri()) === 1
-        || madrasaAdminRoute($r) || in_array($r->getName(), ['madrasa.students.index', 'madrasa.students.show'], true));
+    // Every page except the teacher's own workspace (madrasa/my…), which admins may not open.
+    $routes = appGetRoutes(fn (RouteObject $r) => preg_match('#^(jamaat|admin|madrasa)(/|$)#', $r->uri()) === 1
+        && ! str_starts_with($r->uri(), 'madrasa/my'));
 
     foreach ($routes as $route) {
         $url = routeUrl($route, $ids).($route->getName() === 'madrasa.students.id-cards' ? '?division='.$ids['division'] : '');

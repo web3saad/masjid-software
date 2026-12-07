@@ -15,9 +15,15 @@ return function (User $admin, Household $household, Resident $resident): array {
     app(TeacherService::class)->assignClass($teacher, $m['division'], true);
     $student = app(StudentService::class)->admit(['full_name' => 'Student Fixture', 'gender' => 'male'], ['admission_date' => now()->toDateString()], $m['division']);
 
+    $exam = madrasaExamWithResults($admin, $m);
+
     return [
         'division' => $m['division']->id,
         'teacher' => $teacher->id,
         'student' => $student->id,
+        'exam' => $exam['exam']->id,
+        'subject' => $exam['subject']->id,
+        'reportCard' => $exam['exam']->reportCards()->value('id'),
+        'date' => now()->toDateString(),
     ];
 };

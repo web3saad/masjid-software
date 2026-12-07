@@ -32,6 +32,7 @@ return [
         'cancelled' => 'cancelled',
         'promoted' => 'promoted',
         'locked' => 'locked',
+        'unpublished' => 'unpublished',
     ],
 
     'subjects' => [

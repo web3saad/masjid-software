@@ -55,7 +55,7 @@
             </x-ui.table>
             @if ($this->enrollments->isNotEmpty())
                 <div class="flex justify-end border-t border-line px-5 py-3">
-                    <x-ui.confirm action="apply" icon="check" :title="__('madrasa.promotions.confirm_title')" :message="__('madrasa.promotions.confirm_text')">{{ __('madrasa.promotions.apply') }}</x-ui.confirm>
+                    <x-ui.confirm action="apply" tone="success" button-variant="primary" icon="check" :title="__('madrasa.promotions.confirm_title')" :message="__('madrasa.promotions.confirm_text')">{{ __('madrasa.promotions.apply') }}</x-ui.confirm>
                 </div>
             @endif
         </x-ui.card>
