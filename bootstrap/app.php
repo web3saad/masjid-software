@@ -53,6 +53,8 @@ return Application::configure(basePath: dirname(__DIR__))
             prepend: RoleMiddleware::class,
         );
 
+        $middleware->preventRequestForgery(except: ['razorpay/webhook']);
+
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('home'));
     })

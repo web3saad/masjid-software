@@ -5,10 +5,12 @@
     $demo = $wa ? 'https://wa.me/'.$wa : ($email ? 'mailto:'.$email.'?subject='.rawurlencode($name) : '#contact');
     // Main call to action: self-service sign-up with a free trial (or a demo request when sign-up is closed).
     $start = config('platform.registration_open') ? route('register') : $demo;
-    $links = ['features' => '#features', 'madrasa' => '#madrasa', 'trust' => '#trust', 'faq' => '#faq'];
+    $links = ['features' => '#features', 'madrasa' => '#madrasa', 'trust' => '#trust', 'pricing' => '#pricing', 'faq' => '#faq'];
     $featureIcons = ['community' => 'users', 'accounts' => 'wallet', 'madrasa' => 'graduation-cap', 'records' => 'scroll-text', 'welfare' => 'heart-handshake', 'reports' => 'file-chart-column'];
     $trustIcons = ['funds' => 'landmark', 'approval' => 'circle-check', 'audit' => 'history', 'access' => 'lock', 'backup' => 'database', 'language' => 'languages'];
     $locales = config('app.supported_locales');
+    $plan = \App\Modules\Platform\Models\Plan::query()->active()->orderBy('sort_order')->first();
+    $price = $plan ? '₹'.rtrim(rtrim(number_format((float) $plan->price_monthly, 2), '0'), '.') : null;
 @endphp
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}" class="scroll-pt-20">
@@ -107,34 +109,39 @@
     <div class="landing-pattern pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden="true"></div>
     <div class="pointer-events-none absolute -right-40 top-10 size-[34rem] rounded-full bg-brand-100/70 blur-3xl" aria-hidden="true"></div>
 
-    <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8 lg:pb-28">
-        <div class="text-center lg:text-left">
+    <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-8 sm:gap-14 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8 lg:pb-28">
+        <div class="lg:text-left">
             <p class="landing-rise inline-flex items-center gap-2 rounded-full border border-gold-200 bg-gold-50 px-3.5 py-1 text-xs font-medium tracking-wide text-gold-700">
                 <span class="size-1.5 rounded-full bg-gold-500"></span>{{ __('landing.hero.eyebrow') }}
             </p>
 
-            <h1 class="landing-rise landing-rise-2 mt-6 font-display text-[2.35rem] font-medium leading-[1.12] tracking-tight text-brand-950 sm:text-5xl lg:text-[3.4rem]">
+            <h1 class="landing-rise landing-rise-2 mt-5 font-display text-[2.15rem] font-medium leading-[1.12] tracking-tight text-brand-950 sm:mt-6 sm:text-5xl lg:text-[3.4rem]">
                 {{ __('landing.hero.title') }}
             </h1>
 
-            <p class="landing-rise landing-rise-3 mx-auto mt-6 max-w-xl text-base text-ink-muted sm:text-lg lg:mx-0">
+            <p class="landing-rise landing-rise-3 mt-4 max-w-xl text-[15px] leading-relaxed text-ink-muted sm:mx-auto sm:mt-6 sm:text-lg lg:mx-0">
                 {{ __('landing.hero.text') }}
             </p>
 
-            <div class="landing-rise landing-rise-3 mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-                <a href="{{ $start }}" class="group inline-flex items-center gap-2 rounded-full bg-brand-900 px-7 py-3.5 text-sm font-medium text-white shadow-pop transition hover:-translate-y-0.5 hover:bg-brand-800">
+            <div class="landing-rise landing-rise-3 mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:justify-center lg:justify-start">
+                <a href="{{ $start }}" class="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-900 px-7 py-4 text-[15px] font-medium text-white shadow-pop transition hover:-translate-y-0.5 hover:bg-brand-800">
                     {{ __('landing.hero.primary') }}
                     <x-ui.icon name="arrow-right" class="size-4 transition group-hover:translate-x-0.5" />
                 </a>
-                <a href="#features" class="rounded-full border border-line-strong bg-surface/60 px-7 py-3.5 text-sm font-medium text-ink transition hover:bg-surface">{{ __('landing.hero.secondary') }}</a>
+                <a href="#features" class="rounded-full border border-line-strong bg-surface/60 px-7 py-3.5 text-center text-sm font-medium text-ink transition hover:bg-surface">{{ __('landing.hero.secondary') }}</a>
             </div>
-            <p class="landing-rise landing-rise-3 mt-6 flex items-center justify-center gap-2 text-xs tracking-wide text-ink-subtle lg:justify-start">
+            @if ($price)
+                <p class="landing-rise landing-rise-3 mt-5 flex items-center gap-2 text-sm font-medium text-brand-800 sm:justify-center lg:justify-start">
+                    <x-ui.icon name="circle-check" class="size-4 text-gold-600" />{{ __('landing.hero.price', ['price' => $price, 'days' => config('platform.trial_days')]) }}
+                </p>
+            @endif
+            <p class="landing-rise landing-rise-3 mt-2.5 flex items-center gap-2 text-xs tracking-wide text-ink-subtle sm:justify-center lg:justify-start">
                 <x-ui.icon name="languages" class="size-4 text-gold-600" />{{ __('landing.hero.note') }}
             </p>
         </div>
 
         {{-- Mosque illustration with floating highlights --}}
-        <div class="landing-rise landing-rise-3 relative mx-auto w-full max-w-[22rem] lg:max-w-[25rem]">
+        <div class="landing-rise landing-rise-3 relative mx-auto w-full max-w-[17rem] sm:max-w-[22rem] lg:max-w-[25rem]">
             <div class="absolute inset-x-6 -bottom-4 h-10 rounded-full bg-brand-900/25 blur-2xl" aria-hidden="true"></div>
             <x-landing.mosque class="relative w-full drop-shadow-[0_24px_40px_rgb(5_61_46/0.28)]" />
 
@@ -156,22 +163,22 @@
 
 {{-- ---------------------------------------------------------- Value strip --}}
 <section class="border-y border-line bg-surface-warm">
-    <div class="mx-auto grid max-w-6xl gap-4 px-5 py-6 text-center text-sm text-ink-muted sm:grid-cols-3 sm:px-8">
+    <div class="mx-auto grid max-w-6xl gap-3 px-5 py-5 text-sm text-ink-muted sm:grid-cols-3 sm:gap-4 sm:px-8 sm:py-6">
         @foreach (['one', 'two', 'three'] as $k)
-            <p class="flex items-center justify-center gap-2.5"><x-ui.icon name="check" class="size-4 text-gold-600" />{{ __('landing.strip.'.$k) }}</p>
+            <p class="flex items-center gap-2.5 sm:justify-center"><x-ui.icon name="check" class="size-4 shrink-0 text-gold-600" />{{ __('landing.strip.'.$k) }}</p>
         @endforeach
     </div>
 </section>
 
 {{-- ------------------------------------------------------ Before / after --}}
-<section class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
+<section class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-28">
     <div class="mx-auto max-w-2xl text-center">
         <p class="text-xs font-medium uppercase tracking-[0.18em] text-gold-600">{{ __('landing.change.eyebrow') }}</p>
         <h2 class="mt-4 font-display text-3xl font-medium leading-tight tracking-tight text-brand-950 sm:text-4xl">{{ __('landing.change.title') }}</h2>
     </div>
 
-    <div class="mt-14 grid gap-5 md:grid-cols-2">
-        <div class="rounded-2xl border border-line bg-surface p-8">
+    <div class="mt-10 sm:mt-14 grid gap-5 md:grid-cols-2">
+        <div class="rounded-2xl border border-line bg-surface p-6 sm:p-8">
             <p class="text-sm font-semibold uppercase tracking-wider text-ink-subtle">{{ __('landing.change.before.title') }}</p>
             <ul class="mt-6 space-y-4">
                 @foreach (__('landing.change.before.items') as $item)
@@ -181,7 +188,7 @@
                 @endforeach
             </ul>
         </div>
-        <div class="rounded-2xl bg-brand-900 p-8 text-white shadow-[0_24px_60px_-28px_rgb(5_61_46/0.7)]">
+        <div class="rounded-2xl bg-brand-900 p-6 text-white sm:p-8 shadow-[0_24px_60px_-28px_rgb(5_61_46/0.7)]">
             <p class="text-sm font-semibold uppercase tracking-wider text-gold-500">{{ __('landing.change.after.title') }}</p>
             <ul class="mt-6 space-y-4">
                 @foreach (__('landing.change.after.items') as $item)
@@ -196,19 +203,21 @@
 
 {{-- ------------------------------------------------------------ Features --}}
 <section id="features" class="border-y border-line bg-surface-warm">
-    <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
+    <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-28">
         <div class="mx-auto max-w-2xl text-center">
             <p class="text-xs font-medium uppercase tracking-[0.18em] text-gold-600">{{ __('landing.features.eyebrow') }}</p>
             <h2 class="mt-4 font-display text-3xl font-medium leading-tight tracking-tight text-brand-950 sm:text-4xl">{{ __('landing.features.title') }}</h2>
             <p class="mt-4 text-ink-muted">{{ __('landing.features.text') }}</p>
         </div>
 
-        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-10 sm:mt-14 grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             @foreach ($featureIcons as $key => $icon)
-                <article class="group rounded-2xl border border-line bg-surface p-7 transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-pop">
-                    <span class="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-700 transition group-hover:bg-brand-900 group-hover:text-gold-500"><x-ui.icon :name="$icon" class="size-5" /></span>
-                    <h3 class="mt-5 font-display text-xl font-medium text-brand-950">{{ __('landing.features.items.'.$key.'.title') }}</h3>
-                    <p class="mt-2 text-sm text-ink-muted">{{ __('landing.features.items.'.$key.'.text') }}</p>
+                <article class="group flex items-start gap-4 rounded-2xl border border-line bg-surface p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-pop sm:block sm:p-7">
+                    <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700 transition group-hover:bg-brand-900 group-hover:text-gold-500"><x-ui.icon :name="$icon" class="size-5" /></span>
+                    <div>
+                        <h3 class="font-display text-lg font-medium text-brand-950 sm:mt-5 sm:text-xl">{{ __('landing.features.items.'.$key.'.title') }}</h3>
+                        <p class="mt-1 text-sm text-ink-muted sm:mt-2">{{ __('landing.features.items.'.$key.'.text') }}</p>
+                    </div>
                 </article>
             @endforeach
         </div>
@@ -216,14 +225,14 @@
 </section>
 
 {{-- -------------------------------------------------------------- Preview --}}
-<section class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
+<section class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-28">
     <div class="mx-auto max-w-2xl text-center">
         <p class="text-xs font-medium uppercase tracking-[0.18em] text-gold-600">{{ __('landing.preview.eyebrow') }}</p>
         <h2 class="mt-4 font-display text-3xl font-medium leading-tight tracking-tight text-brand-950 sm:text-4xl">{{ __('landing.preview.title') }}</h2>
         <p class="mt-4 text-ink-muted">{{ __('landing.preview.text') }}</p>
     </div>
 
-    <div class="mx-auto mt-14 max-w-4xl text-left" aria-hidden="true">
+    <div class="mx-auto mt-10 sm:mt-14 max-w-4xl text-left" aria-hidden="true">
         <div class="rounded-2xl border border-line bg-surface p-2 shadow-[0_30px_80px_-30px_rgb(5_61_46/0.35)]">
             <div class="overflow-hidden rounded-xl border border-line bg-canvas">
                 <div class="flex items-center gap-1.5 border-b border-line bg-surface px-4 py-3">
@@ -274,7 +283,7 @@
 
 {{-- -------------------------------------------------------------- Madrasa --}}
 <section id="madrasa" class="bg-brand-950 text-white">
-    <div class="mx-auto grid max-w-6xl items-center gap-14 px-5 py-24 sm:px-8 sm:py-28 lg:grid-cols-2">
+    <div class="mx-auto grid max-w-6xl items-center gap-14 px-5 py-16 sm:px-8 sm:py-28 lg:grid-cols-2">
         <div>
             <p class="text-xs font-medium uppercase tracking-[0.18em] text-gold-500">{{ __('landing.madrasa.eyebrow') }}</p>
             <h2 class="mt-4 font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">{{ __('landing.madrasa.title') }}</h2>
@@ -316,13 +325,13 @@
 </section>
 
 {{-- ---------------------------------------------------------------- Trust --}}
-<section id="trust" class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
+<section id="trust" class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-28">
     <div class="mx-auto max-w-2xl text-center">
         <p class="text-xs font-medium uppercase tracking-[0.18em] text-gold-600">{{ __('landing.trust.eyebrow') }}</p>
         <h2 class="mt-4 font-display text-3xl font-medium leading-tight tracking-tight text-brand-950 sm:text-4xl">{{ __('landing.trust.title') }}</h2>
     </div>
 
-    <div class="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-10 sm:mt-14 grid gap-x-10 gap-y-8 sm:gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         @foreach ($trustIcons as $key => $icon)
             <div class="flex gap-4">
                 <span class="grid size-11 shrink-0 place-items-center rounded-full border border-gold-200 bg-gold-50 text-gold-600"><x-ui.icon :name="$icon" class="size-5" /></span>
@@ -337,25 +346,61 @@
 
 {{-- ---------------------------------------------------------------- Steps --}}
 <section class="border-y border-line bg-surface-warm">
-    <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8">
+    <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         <div class="mx-auto max-w-2xl text-center">
             <p class="text-xs font-medium uppercase tracking-[0.18em] text-gold-600">{{ __('landing.steps.eyebrow') }}</p>
             <h2 class="mt-4 font-display text-3xl font-medium leading-tight tracking-tight text-brand-950 sm:text-4xl">{{ __('landing.steps.title') }}</h2>
         </div>
-        <ol class="mt-14 grid gap-5 md:grid-cols-3">
+        <ol class="mt-10 sm:mt-14 grid gap-3 sm:gap-5 md:grid-cols-3">
             @foreach (__('landing.steps.items') as $i => $step)
-                <li class="rounded-2xl border border-line bg-surface p-7">
-                    <span class="grid size-10 place-items-center rounded-full bg-brand-900 font-display text-lg text-gold-500">{{ $i + 1 }}</span>
-                    <h3 class="mt-5 font-display text-xl font-medium text-brand-950">{{ $step['title'] }}</h3>
-                    <p class="mt-2 text-sm text-ink-muted">{{ $step['text'] }}</p>
+                <li class="flex items-start gap-4 rounded-2xl border border-line bg-surface p-5 sm:block sm:p-7">
+                    <span class="grid size-10 shrink-0 place-items-center rounded-full bg-brand-900 font-display text-lg text-gold-500">{{ $i + 1 }}</span>
+                    <div>
+                        <h3 class="font-display text-lg font-medium text-brand-950 sm:mt-5 sm:text-xl">{{ $step['title'] }}</h3>
+                        <p class="mt-1 text-sm text-ink-muted sm:mt-2">{{ $step['text'] }}</p>
+                    </div>
                 </li>
             @endforeach
         </ol>
     </div>
 </section>
 
+{{-- --------------------------------------------------------------- Pricing --}}
+@if ($price)
+<section id="pricing" class="border-y border-line bg-surface-warm">
+    <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+        <div class="mx-auto max-w-2xl text-center">
+            <p class="text-xs font-medium uppercase tracking-[0.18em] text-gold-600">{{ __('landing.pricing.eyebrow') }}</p>
+            <h2 class="mt-4 font-display text-3xl font-medium leading-tight tracking-tight text-brand-950 sm:text-4xl">{{ __('landing.pricing.title') }}</h2>
+            <p class="mt-4 text-ink-muted">{{ __('landing.pricing.text') }}</p>
+        </div>
+
+        <div class="relative mx-auto mt-10 max-w-md overflow-hidden rounded-3xl border border-brand-200 bg-surface shadow-[0_30px_80px_-40px_rgb(5_61_46/0.45)] sm:mt-14">
+            <div class="bg-brand-900 px-7 py-8 text-center text-white">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-gold-500/20 px-3 py-1 text-xs font-medium text-gold-200"><span class="size-1.5 rounded-full bg-gold-500"></span>{{ __('landing.pricing.badge', ['days' => config('platform.trial_days')]) }}</span>
+                <p class="mt-5 font-display text-6xl font-medium tracking-tight">{{ $price }}<span class="ml-1 font-sans text-base font-normal text-brand-200">/ {{ __('landing.pricing.per') }}</span></p>
+                <p class="mt-2 text-sm text-brand-200">{{ __('landing.pricing.sub') }}</p>
+            </div>
+            <div class="px-7 py-7">
+                <ul class="space-y-3.5">
+                    @foreach (__('landing.pricing.items') as $item)
+                        <li class="flex items-start gap-3 text-sm text-ink">
+                            <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700"><x-ui.icon name="check" class="size-3" /></span>{{ $item }}
+                        </li>
+                    @endforeach
+                </ul>
+                <a href="{{ $start }}" class="mt-7 flex items-center justify-center gap-2 rounded-full bg-brand-900 px-7 py-4 text-[15px] font-medium text-white shadow-pop transition hover:bg-brand-800">
+                    {{ __('landing.cta.trial') }}<x-ui.icon name="arrow-right" class="size-4" />
+                </a>
+                <p class="mt-4 text-center text-xs text-ink-subtle">{{ __('landing.pricing.note') }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+@endif
+
 {{-- ------------------------------------------------------------------ FAQ --}}
-<section id="faq" class="mx-auto max-w-3xl px-5 py-24 sm:px-8 sm:py-28">
+<section id="faq" class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-28">
     <h2 class="text-center font-display text-3xl font-medium tracking-tight text-brand-950 sm:text-4xl">{{ __('landing.faq.title') }}</h2>
     <div class="mt-12 divide-y divide-line border-y border-line">
         @foreach (__('landing.faq.items') as $item)
@@ -373,19 +418,19 @@
 </section>
 
 {{-- ------------------------------------------------------------------ CTA --}}
-<section id="contact" class="px-5 pb-24 sm:px-8">
-    <div class="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-brand-900 px-6 py-16 text-center text-white sm:px-12 sm:py-20">
+<section id="contact" class="px-5 pb-16 sm:px-8 sm:pb-24">
+    <div class="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-brand-900 px-6 py-12 text-center text-white sm:px-12 sm:py-20">
         <div class="landing-pattern pointer-events-none absolute inset-0 opacity-[0.12]" aria-hidden="true"></div>
         <div class="relative">
             <h2 class="mx-auto max-w-2xl font-display text-3xl font-medium tracking-tight sm:text-4xl">{{ __('landing.cta.title') }}</h2>
             <p class="mx-auto mt-4 max-w-md text-brand-200">{{ __('landing.cta.text') }}</p>
             <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <a href="{{ $start }}" class="rounded-full bg-gold-500 px-7 py-3.5 text-sm font-medium text-brand-950 transition hover:bg-gold-200">{{ __('landing.cta.trial') }}</a>
+                <a href="{{ $start }}" class="w-full rounded-full bg-gold-500 px-7 py-4 text-center sm:w-auto sm:py-3.5 text-sm font-medium text-brand-950 transition hover:bg-gold-200">{{ __('landing.cta.trial') }}</a>
                 @if ($wa)
-                    <a href="https://wa.me/{{ $wa }}" class="rounded-full border border-white/25 px-7 py-3.5 text-sm font-medium text-white transition hover:bg-white/10">{{ __('landing.cta.whatsapp') }}</a>
+                    <a href="https://wa.me/{{ $wa }}" class="w-full rounded-full border border-white/25 px-7 py-3.5 text-center text-sm sm:w-auto font-medium text-white transition hover:bg-white/10">{{ __('landing.cta.whatsapp') }}</a>
                 @endif
                 @if ($email)
-                    <a href="mailto:{{ $email }}" class="rounded-full border border-white/25 px-7 py-3.5 text-sm font-medium text-white transition hover:bg-white/10">{{ __('landing.cta.email') }}</a>
+                    <a href="mailto:{{ $email }}" class="w-full rounded-full border border-white/25 px-7 py-3.5 text-center text-sm sm:w-auto font-medium text-white transition hover:bg-white/10">{{ __('landing.cta.email') }}</a>
                 @endif
                 <a href="{{ route('login') }}" class="px-4 py-3 text-sm text-brand-200 underline-offset-4 hover:underline">{{ __('landing.cta.sign_in') }}</a>
             </div>
@@ -394,12 +439,21 @@
 </section>
 </main>
 
-<footer class="border-t border-line">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-8 text-xs text-ink-subtle sm:flex-row sm:px-8">
+<footer class="border-t border-line pb-20 md:pb-0">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-8 text-center text-xs text-ink-subtle sm:flex-row sm:px-8">
         <p class="flex items-center gap-2"><x-ui.icon name="landmark" class="size-4 text-brand-700" /><span class="font-display text-sm text-brand-900">{{ $name }}</span> · {{ __('landing.footer.tagline') }}</p>
         <p>© {{ now()->year }} {{ $name }}. {{ __('landing.footer.rights') }}</p>
     </div>
 </footer>
+
+{{-- Phones: a sticky call to action once the hero has scrolled away --}}
+<div x-data="{ show: false }" @scroll.window.passive="show = window.scrollY > 520" x-show="show" x-cloak
+     x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="translate-y-full" x-transition:enter-end="translate-y-0"
+     class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-canvas/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_30px_-12px_rgb(5_61_46/0.25)] backdrop-blur md:hidden">
+    <a href="{{ $start }}" class="flex items-center justify-center gap-2 rounded-full bg-brand-900 px-6 py-3.5 text-[15px] font-medium text-white">
+        {{ __('landing.cta.trial') }}@if ($price)<span class="text-brand-200">· {{ __('landing.hero.price', ['price' => $price, 'days' => config('platform.trial_days')]) }}</span>@endif
+    </a>
+</div>
 
 @livewireScriptConfig
 </body>

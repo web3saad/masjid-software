@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\Response;
 class IdentifyMasjid
 {
     /** Routes a blocked masjid can still use. */
-    private const ALWAYS_OPEN = ['subscription', 'logout', 'locale.update'];
+    private const ALWAYS_OPEN = ['subscription', 'subscription.*', 'razorpay.webhook', 'logout', 'locale.update'];
 
     public function __construct(private readonly Tenancy $tenancy) {}
 

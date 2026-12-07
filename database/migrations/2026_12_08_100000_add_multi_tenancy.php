@@ -92,7 +92,7 @@ return new class extends Migration
         });
 
         $planId = DB::table('plans')->insertGetId([
-            'name' => 'Standard', 'price_monthly' => 999, 'description' => 'Everything included',
+            'name' => 'Standard', 'price_monthly' => 299, 'description' => 'Everything included',
             'is_active' => true, 'sort_order' => 1, 'created_at' => now(), 'updated_at' => now(),
         ]);
 

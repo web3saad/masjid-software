@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\Platform\Http\SubscriptionController;
+use App\Modules\Platform\Http\SubscriptionPaymentController;
 use App\Modules\Platform\Livewire\Dashboard;
 use App\Modules\Platform\Livewire\Masjids\Index as MasjidIndex;
 use App\Modules\Platform\Livewire\Masjids\Show as MasjidShow;
@@ -16,7 +17,12 @@ Route::middleware(['web', 'guest'])->group(function () {
 // A masjid's own plan and renewal page (open even when the subscription has lapsed).
 Route::middleware(['web', 'auth', 'active', 'password.changed'])->group(function () {
     Route::get('/subscription', SubscriptionController::class)->name('subscription');
+    Route::post('/subscription/order', [SubscriptionPaymentController::class, 'order'])->middleware('throttle:10,1')->name('subscription.order');
+    Route::post('/subscription/verify', [SubscriptionPaymentController::class, 'verify'])->middleware('throttle:20,1')->name('subscription.verify');
 });
+
+// Razorpay calls this itself (no session, no CSRF token; the signature is checked instead).
+Route::post('/razorpay/webhook', [SubscriptionPaymentController::class, 'webhook'])->middleware('web')->name('razorpay.webhook');
 
 // The platform console: only for the people who run the service.
 Route::middleware(['web', 'auth', 'active', 'password.changed', 'platform'])

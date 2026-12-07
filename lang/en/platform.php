@@ -81,6 +81,17 @@ return [
         'payments' => 'Payments',
         'back' => 'Back to the dashboard',
         'sign_out' => 'Sign out',
+        'pay' => [
+            'title' => 'Pay online',
+            'text' => 'Choose how many months to pay for. Your access is extended as soon as the payment goes through.',
+            'months' => '{1} :count month|[2,*] :count months',
+            'button' => 'Pay securely',
+            'secure' => 'Secure payment by Razorpay — UPI, cards, net banking and wallets.',
+            'description' => '{1} Subscription — :count month|[2,*] Subscription — :count months',
+            'success' => 'Payment received. Thank you — your subscription has been extended.',
+            'failed' => 'The payment could not be completed. Nothing was charged. Please try again.',
+            'invalid' => 'We could not confirm this payment. If money was deducted, it will be applied automatically within a few minutes.',
+        ],
     ],
 
     'banner' => [

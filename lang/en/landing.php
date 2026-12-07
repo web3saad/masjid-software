@@ -11,6 +11,7 @@ return [
         'madrasa' => 'Madrasa',
         'trust' => 'Safety',
         'faq' => 'Questions',
+        'pricing' => 'Pricing',
         'sign_in' => 'Sign in',
         'demo' => 'Start free trial',
         'menu' => 'Menu',
@@ -24,6 +25,7 @@ return [
         'primary' => 'Start your free trial',
         'secondary' => 'See how it helps',
         'note' => 'Works in Kannada, Malayalam and English',
+        'price' => 'Free for :days days, then :price a month',
         'receipt' => 'Receipt ready',
         'zakat' => 'Zakat kept separate',
         'saved' => 'Attendance saved',
@@ -116,6 +118,25 @@ return [
             ['title' => 'You add your records', 'text' => 'Add your families, members and students. We guide you at every step.'],
             ['title' => 'You start using it', 'text' => 'Your committee and teachers sign in and begin. After the free trial, it is one simple monthly subscription.'],
         ],
+    ],
+
+    'pricing' => [
+        'eyebrow' => 'Pricing',
+        'title' => 'One simple price.',
+        'text' => 'No setup fee and no hidden charges. Everything is included.',
+        'badge' => ':days-day free trial',
+        'per' => 'month',
+        'sub' => 'for your whole masjid',
+        'items' => [
+            'Unlimited families, members and students',
+            'Accounts and receipts, with Zakat kept separate',
+            'Madrasa attendance, exams and report cards',
+            'Marriage, birth and death records',
+            'Fifteen printable reports with Excel export',
+            'Kannada, Malayalam and English',
+            'Daily backups and friendly support',
+        ],
+        'note' => 'Pay securely online with UPI, cards or net banking. Stop any time.',
     ],
 
     'faq' => [
