@@ -27,8 +27,8 @@
     <meta property="og:image" content="{{ asset('images/minara-hero.jpg') }}">
     <meta name="theme-color" content="#064b38">
     <x-brand.head />
-    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
-    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=dm-serif-display:400|inter:400,500,600&display=swap">
+    <link rel="preload" href="/fonts/dm-serif-display-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" as="image" href="{{ asset('images/minara-hero.jpg') }}" fetchpriority="high">
     <script>document.documentElement.classList.add('js')</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
