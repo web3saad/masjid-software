@@ -14,6 +14,7 @@ use App\Modules\Accounting\Models\Fund;
 use App\Modules\Accounting\Models\IncomeCategory;
 use App\Modules\Accounting\Models\Transaction;
 use App\Modules\Accounting\Services\TransactionService;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -205,7 +206,7 @@ class Setup extends Component
         }
     }
 
-    /** @return class-string<\Illuminate\Database\Eloquent\Model> */
+    /** @return class-string<Model> */
     private function modelFor(string $type): string
     {
         return ['account' => FinancialAccount::class, 'fund' => Fund::class, 'income' => IncomeCategory::class, 'expense' => ExpenseCategory::class][$type];

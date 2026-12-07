@@ -4,6 +4,10 @@ use App\Models\User;
 use App\Modules\Community\Enums\RelationToHead;
 use App\Modules\Community\Models\Household;
 use App\Modules\Community\Models\Resident;
+use App\Modules\Madrasa\Academics\Models\AcademicYear;
+use App\Modules\Madrasa\Academics\Models\Division;
+use App\Modules\Madrasa\Academics\Models\MadrasaClass;
+use App\Modules\Madrasa\Academics\Services\AcademicService;
 
 /**
  * One record of every routable model, keyed by route parameter name.
@@ -28,4 +32,30 @@ function routeFixtures(User $admin): array
     }
 
     return $ids;
+}
+
+/**
+ * A current academic year with one class ("Class 1", level 1) and division "A", plus a
+ * planning year after it with class 2 / division "A" — enough for enrolment and promotion.
+ *
+ * @return array{year: AcademicYear, next: AcademicYear, class: MadrasaClass, division: Division, nextDivision: Division}
+ */
+function madrasaSetup(): array
+{
+    $service = app(AcademicService::class);
+    $y = (int) now()->format('Y');
+    $year = $service->createYear("$y-".($y + 1 - 2000), now()->startOfYear()->toDateString(), now()->endOfYear()->toDateString());
+    $service->setCurrent($year);
+    $next = $service->createYear(($y + 1).'-'.($y + 2 - 2000), now()->addYear()->startOfYear()->toDateString(), now()->addYear()->endOfYear()->toDateString());
+
+    $class1 = MadrasaClass::create(['name' => ['en' => 'Class 1'], 'level' => 1, 'is_active' => true]);
+    $class2 = MadrasaClass::create(['name' => ['en' => 'Class 2'], 'level' => 2, 'is_active' => true]);
+
+    return [
+        'year' => $year->refresh(),
+        'next' => $next,
+        'class' => $class1,
+        'division' => Division::create(['academic_year_id' => $year->id, 'class_id' => $class1->id, 'name' => 'A', 'capacity' => 30]),
+        'nextDivision' => Division::create(['academic_year_id' => $next->id, 'class_id' => $class2->id, 'name' => 'A']),
+    ];
 }

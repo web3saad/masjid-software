@@ -13,9 +13,14 @@ use App\Modules\Community\Enums\RelationToHead;
 use App\Modules\Community\Enums\ResidentStatus;
 use App\Modules\Community\Models\Household;
 use App\Modules\Community\Models\Resident;
+use App\Modules\Events\Enums\AnnouncementAudience;
+use App\Modules\Events\Livewire\Announcements;
+use App\Modules\Events\Livewire\Events;
+use App\Modules\Events\Models\Announcement;
 use App\Modules\Marriage\Enums\MarriageStatus;
 use App\Modules\Marriage\Enums\VerificationStatus;
 use App\Modules\Marriage\Livewire\Form as MarriageForm;
+use App\Modules\Marriage\Models\MarriageApplication;
 use App\Modules\Marriage\Services\MarriageService;
 use App\Modules\Registry\Services\RegistryService;
 use App\Modules\Welfare\Enums\WelfareStatus;
@@ -24,6 +29,8 @@ use Database\Seeders\ReferenceDataSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
 
 beforeEach(function () {
     $this->seed(ReferenceDataSeeder::class);
@@ -35,7 +42,7 @@ beforeEach(function () {
     $this->household->update(['head_resident_id' => $this->head->id]);
 });
 
-function marriageDraft(array $nikah = []): App\Modules\Marriage\Models\MarriageApplication
+function marriageDraft(array $nikah = []): MarriageApplication
 {
     return app(MarriageService::class)->create(
         $nikah + ['nikah_date' => now()->subDay()->toDateString()],
@@ -113,7 +120,7 @@ it('fills a marriage party from a picked resident', function () {
         ->call('save')
         ->assertHasNoErrors();
 
-    $m = App\Modules\Marriage\Models\MarriageApplication::first();
+    $m = MarriageApplication::first();
     expect($m->groom->resident_id)->toBe($groom->id)
         ->and($m->groom->household_id)->toBe($this->household->id);
 });
@@ -158,8 +165,8 @@ it('hides confidential welfare from users without the permission', function () {
     $request = app(WelfareService::class)->create(['applicant_resident_id' => $this->head->id, 'category' => 'financial', 'requested_amount' => '100', 'description' => 'Private matter', 'is_confidential' => true]);
 
     // Permissions come from the role, so take the permission away from the role itself.
-    Spatie\Permission\Models\Role::findByName('jamaat_admin')->revokePermissionTo('welfare.confidential');
-    app(Spatie\Permission\PermissionRegistrar::class)->forgetCachedPermissions();
+    Role::findByName('jamaat_admin')->revokePermissionTo('welfare.confidential');
+    app(PermissionRegistrar::class)->forgetCachedPermissions();
     $limited = User::factory()->admin()->create();
 
     expect($limited->can('welfare.confidential'))->toBeFalse();
@@ -198,7 +205,7 @@ it('registers a death, marks the person deceased and frees the head slot', funct
 });
 
 it('manages events and announcements', function () {
-    Livewire::test(App\Modules\Events\Livewire\Events::class)
+    Livewire::test(Events::class)
         ->call('create')
         ->set('form.title', 'Milad programme')
         ->set('form.date', now()->addWeek()->toDateString())
@@ -207,7 +214,7 @@ it('manages events and announcements', function () {
         ->assertHasNoErrors()
         ->assertSee('Milad programme');
 
-    Livewire::test(App\Modules\Events\Livewire\Announcements::class)
+    Livewire::test(Announcements::class)
         ->call('create')
         ->set('form.title', 'Eid prayer time')
         ->set('form.body', 'Eid prayer at 7:30 AM in the main hall.')
@@ -215,5 +222,5 @@ it('manages events and announcements', function () {
         ->assertHasNoErrors()
         ->assertSee('Eid prayer time');
 
-    expect(App\Modules\Events\Models\Announcement::query()->visibleTo(App\Modules\Events\Enums\AnnouncementAudience::Teachers)->count())->toBe(1);
+    expect(Announcement::query()->visibleTo(AnnouncementAudience::Teachers)->count())->toBe(1);
 });

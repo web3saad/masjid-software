@@ -6,11 +6,11 @@ use App\Modules\Accounting\AccountingServiceProvider;
 use App\Modules\Admin\AdminServiceProvider;
 use App\Modules\Community\CommunityServiceProvider;
 use App\Modules\Events\EventsServiceProvider;
+use App\Modules\Jamaat\JamaatServiceProvider;
+use App\Modules\Madrasa\MadrasaServiceProvider;
 use App\Modules\Marriage\MarriageServiceProvider;
 use App\Modules\Registry\RegistryServiceProvider;
 use App\Modules\Welfare\WelfareServiceProvider;
-use App\Modules\Jamaat\JamaatServiceProvider;
-use App\Modules\Madrasa\MadrasaServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Providers\FortifyServiceProvider;
 

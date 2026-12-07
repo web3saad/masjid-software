@@ -3,11 +3,13 @@
 use App\Core\Auth\Middleware\EnsurePasswordChanged;
 use App\Core\Auth\Middleware\EnsureUserIsActive;
 use App\Core\Http\Middleware\SecurityHeaders;
+use App\Core\Localization\DocumentLocale;
 use App\Core\Localization\SetLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 use Spatie\Permission\Middleware\PermissionMiddleware;
 use Spatie\Permission\Middleware\RoleMiddleware;
 use Spatie\Permission\Middleware\RoleOrPermissionMiddleware;
@@ -30,13 +32,13 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => RoleMiddleware::class,
             'permission' => PermissionMiddleware::class,
             'role_or_permission' => RoleOrPermissionMiddleware::class,
-            'doc.locale' => \App\Core\Localization\DocumentLocale::class,
+            'doc.locale' => DocumentLocale::class,
         ]);
 
         // Check the role BEFORE route-model binding, so a teacher gets 403 on every Jamaat URL
         // and cannot probe which record ids exist (a missing id would otherwise answer 404).
         $middleware->prependToPriorityList(
-            before: \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            before: SubstituteBindings::class,
             prepend: RoleMiddleware::class,
         );
 

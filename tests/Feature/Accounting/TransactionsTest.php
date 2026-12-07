@@ -4,6 +4,7 @@ use App\Core\Support\Exceptions\BusinessRuleException;
 use App\Models\User;
 use App\Modules\Accounting\Enums\DueStatus;
 use App\Modules\Accounting\Enums\TransactionStatus;
+use App\Modules\Accounting\Livewire\IncomeForm;
 use App\Modules\Accounting\Models\ContributionDue;
 use App\Modules\Accounting\Models\ExpenseCategory;
 use App\Modules\Accounting\Models\FinancialAccount;
@@ -178,7 +179,7 @@ it('prints receipts for income only', function () {
 });
 
 it('records income through the form', function () {
-    Livewire\Livewire::test(App\Modules\Accounting\Livewire\IncomeForm::class)
+    Livewire\Livewire::test(IncomeForm::class)
         ->set('financial_account_id', $this->cash->id)
         ->set('category_id', IncomeCategory::where('code', 'general_donation')->value('id'))
         ->set('fund_id', $this->general->id)

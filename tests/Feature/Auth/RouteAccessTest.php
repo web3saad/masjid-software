@@ -21,7 +21,7 @@ function appGetRoutes(callable $filter): array
 
 /**
  * @param  int|array<string, int|string>  $ids  one id for every parameter, or fixture ids keyed by parameter
- *                                            name ("route.name:param" overrides it for one route)
+ *                                              name ("route.name:param" overrides it for one route)
  */
 function routeUrl(RouteObject $route, int|array $ids): string
 {
@@ -56,18 +56,33 @@ it('blocks teachers from every Jamaat and administration route', function () {
     }
 });
 
-it('blocks teachers from the Madrasa admin overview', function () {
-    $teacher = User::factory()->teacher()->create();
+/** Madrasa routes reserved for admins (role:jamaat_admin only). */
+function madrasaAdminRoute(RouteObject $r): bool
+{
+    return str_starts_with($r->uri(), 'madrasa') && in_array('role:jamaat_admin', $r->gatherMiddleware(), true);
+}
 
-    $this->actingAs($teacher)->get(route('madrasa.dashboard'))->assertForbidden();
+it('blocks teachers from every Madrasa admin route', function () {
+    $teacher = User::factory()->teacher()->create();
+    $routes = appGetRoutes(fn (RouteObject $r) => madrasaAdminRoute($r));
+
+    expect(count($routes))->toBeGreaterThanOrEqual(10);
+
+    foreach ($routes as $route) {
+        $this->actingAs($teacher)->get(routeUrl($route, 1).'?division=1')->assertForbidden();
+    }
 });
 
-it('lets admins open every Jamaat and administration page', function () {
+it('lets admins open every Jamaat, administration and Madrasa admin page', function () {
     $admin = User::factory()->admin()->create();
     $ids = routeFixtures($admin);
 
-    foreach (appGetRoutes(fn (RouteObject $r) => preg_match('#^(jamaat|admin)(/|$)#', $r->uri()) === 1) as $route) {
-        $response = $this->actingAs($admin)->get(routeUrl($route, $ids));
+    $routes = appGetRoutes(fn (RouteObject $r) => preg_match('#^(jamaat|admin)(/|$)#', $r->uri()) === 1
+        || madrasaAdminRoute($r) || in_array($r->getName(), ['madrasa.students.index', 'madrasa.students.show'], true));
+
+    foreach ($routes as $route) {
+        $url = routeUrl($route, $ids).($route->getName() === 'madrasa.students.id-cards' ? '?division='.$ids['division'] : '');
+        $response = $this->actingAs($admin)->get($url);
         expect($response->status())->toBe(200, 'GET /'.$route->uri().' returned '.$response->status());
     }
 });
