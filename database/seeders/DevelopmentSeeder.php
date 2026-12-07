@@ -78,9 +78,28 @@ class DevelopmentSeeder extends Seeder
         $this->command?->info('Development data ready. Sign in with admin / Admin@12345 or teacher / Teacher@12345');
     }
 
+    private const SURNAMES = ['Khan', 'Shaikh', 'Ansari', 'Qureshi', 'Siddiqui', 'Mulla', 'Bhatkal', 'Sayyed', 'Pathan', 'Hussain', 'Kazi', 'Nadaf', 'Mukri', 'Saqafi'];
+
+    private const MALE_NAMES = ['Abdul', 'Mohammed', 'Ibrahim', 'Yusuf', 'Ismail', 'Hamza', 'Ahmed', 'Zakariya', 'Ayaan', 'Bilal', 'Salman', 'Farhan', 'Umar', 'Rashid'];
+
+    private const FEMALE_NAMES = ['Fatima', 'Aisha', 'Zainab', 'Maryam', 'Khadija', 'Ruqayya', 'Sumayya', 'Hafsa', 'Safiya', 'Asma', 'Naseema', 'Raheela', 'Shabana', 'Ayesha'];
+
+    private const STREETS = ['Masjid Road', 'Main Bazaar', 'Hill View Lane', 'Market Street', 'Church Road', 'Station Road'];
+
     private string $teacherUsername = 'teacher';
 
     private string $secondTeacherUsername = 'yusuf';
+
+    /** One of the list, chosen with the seeded generator so sample data is repeatable (and needs no faker in production). */
+    private function pick(array $list): string
+    {
+        return $list[mt_rand(0, count($list) - 1)];
+    }
+
+    private function digits(int $n): string
+    {
+        return implode('', array_map(fn () => mt_rand(0, 9), range(1, $n)));
+    }
 
     /**
      * Fills one masjid with sample families, accounts, records and a madrasa, as that masjid.
@@ -92,7 +111,6 @@ class DevelopmentSeeder extends Seeder
     public function seedMasjid(Masjid $masjid, ?User $admin = null, string $teacherUsername = 'teacher', string $secondTeacherUsername = 'yusuf'): void
     {
         mt_srand(1447);
-        fake()->seed(1447);
         $this->teacherUsername = $teacherUsername;
         $this->secondTeacherUsername = $secondTeacherUsername;
 
@@ -141,11 +159,11 @@ class DevelopmentSeeder extends Seeder
         for ($h = 1; $h <= 24; $h++) {
             $household = Household::create([
                 'code' => sprintf('HH-%05d', $h),
-                'house_name' => fake()->lastName().' Manzil',
+                'house_name' => $this->pick(self::SURNAMES).' Manzil',
                 'house_number' => (string) (100 + $h),
-                'address_line' => fake()->streetAddress(),
+                'address_line' => mt_rand(1, 99).', '.$this->pick(self::STREETS),
                 'area_id' => $areas->random()->id,
-                'mobile' => '9'.fake()->numerify('#########'),
+                'mobile' => '9'.$this->digits(9),
                 'registration_date' => CarbonImmutable::today()->subDays(mt_rand(5, 1500)),
                 'status' => $h === 24 ? 'inactive' : 'active',
                 'monthly_contribution' => [100, 150, 200][mt_rand(0, 2)],
@@ -161,9 +179,9 @@ class DevelopmentSeeder extends Seeder
                 $members[] = [RelationToHead::Son, Gender::Male, mt_rand(6, 13)];
             }
 
-            $lastName = fake()->lastName();
+            $lastName = $this->pick(self::SURNAMES);
             foreach ($members as [$relation, $gender, $age]) {
-                $first = $gender === Gender::Male ? fake()->firstNameMale() : fake()->firstNameFemale();
+                $first = $gender === Gender::Male ? $this->pick(self::MALE_NAMES) : $this->pick(self::FEMALE_NAMES);
                 $resident = Resident::create([
                     'code' => sprintf('RES-%06d', $residentNo++),
                     'household_id' => $household->id,
@@ -171,7 +189,7 @@ class DevelopmentSeeder extends Seeder
                     'full_name' => "{$first} {$lastName}",
                     'gender' => $gender,
                     'date_of_birth' => CarbonImmutable::today()->subYears($age)->subDays(mt_rand(0, 300)),
-                    'father_name' => fake()->firstNameMale().' '.$lastName,
+                    'father_name' => $this->pick(self::MALE_NAMES).' '.$lastName,
                     'mobile' => $relation === RelationToHead::Head ? $household->mobile : null,
                     'registration_date' => CarbonImmutable::today()->subDays(mt_rand(0, 400)),
                     'status' => 'active',
@@ -322,7 +340,7 @@ class DevelopmentSeeder extends Seeder
         foreach ([[$teacherUser, 'Abdul Rahman Saqafi'], [$secondUser, 'Yusuf Ali Faizy']] as $i => [$user, $fullName]) {
             $person = Resident::create([
                 'code' => sprintf('RES-T%05d', $i + 1), 'is_member' => false, 'full_name' => $fullName, 'gender' => Gender::Male,
-                'date_of_birth' => $today->subYears(38 + $i * 7), 'mobile' => '98'.fake()->numerify('########'),
+                'date_of_birth' => $today->subYears(38 + $i * 7), 'mobile' => '98'.$this->digits(8),
                 'registration_date' => $year->starts_on, 'status' => 'active',
             ]);
             $teachers[] = Teacher::create(['code' => sprintf('TCH-%03d', $i + 1), 'resident_id' => $person->id, 'user_id' => $user->id, 'joining_date' => $today->subYears(3 + $i)]);
