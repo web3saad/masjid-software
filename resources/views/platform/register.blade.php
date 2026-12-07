@@ -41,20 +41,11 @@
 
         <h2 class="font-display text-xl font-medium text-brand-950">{{ __('platform.register.masjid_section') }}</h2>
         <div class="mt-4 grid gap-4 sm:grid-cols-2">
-            <x-form.field :label="__('platform.register.attributes.masjid_name')" for="masjid_name" required class="sm:col-span-2">
+            <x-form.field :label="__('platform.register.attributes.masjid_name')" for="masjid_name" required>
                 <x-form.input name="masjid_name" wire:model="masjid_name" autofocus :placeholder="__('platform.register.placeholders.masjid_name')" />
             </x-form.field>
             <x-form.field :label="__('platform.register.attributes.city')" for="city" required>
                 <x-form.input name="city" wire:model="city" />
-            </x-form.field>
-            <x-form.field :label="__('platform.register.attributes.district')" for="district">
-                <x-form.input name="district" wire:model="district" />
-            </x-form.field>
-            <x-form.field :label="__('platform.register.attributes.state')" for="state">
-                <x-form.input name="state" wire:model="state" />
-            </x-form.field>
-            <x-form.field :label="__('platform.register.attributes.address')" for="address">
-                <x-form.input name="address" wire:model="address" />
             </x-form.field>
         </div>
 
@@ -79,14 +70,6 @@
             <x-form.field :label="__('platform.register.attributes.password_confirmation')" for="password_confirmation" required>
                 <x-form.password name="password_confirmation" wire:model="password_confirmation" autocomplete="new-password" />
             </x-form.field>
-            <x-form.field :label="__('platform.register.attributes.locale')" for="locale" required>
-                <x-form.select name="locale" wire:model="locale" :options="config('app.supported_locales')" />
-            </x-form.field>
-            @if ($plans->count() > 1)
-                <x-form.field :label="__('platform.register.attributes.plan_id')" for="plan_id">
-                    <x-form.select name="plan_id" wire:model="plan_id" :options="$plans->mapWithKeys(fn ($p) => [$p->id => $p->name.' · '.money($p->price_monthly).' / '.__('platform.month')])->all()" />
-                </x-form.field>
-            @endif
         </div>
 
         <div class="mt-6">

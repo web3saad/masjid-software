@@ -21,11 +21,7 @@ class Register extends Component
 
     public string $city = '';
 
-    public string $district = '';
 
-    public string $state = '';
-
-    public string $address = '';
 
     public string $contact_name = '';
 
@@ -75,22 +71,17 @@ class Register extends Component
         $data = $this->validate([
             'masjid_name' => ['required', 'string', 'max:150'],
             'city' => ['required', 'string', 'max:80'],
-            'district' => ['nullable', 'string', 'max:80'],
-            'state' => ['nullable', 'string', 'max:80'],
-            'address' => ['nullable', 'string', 'max:255'],
             'contact_name' => ['required', 'string', 'max:120'],
             'phone' => ['required', 'string', 'regex:/^[0-9+\-\s]{8,20}$/'],
             'email' => ['nullable', 'email:rfc', 'max:190', Rule::unique('users', 'email')],
             'username' => ['required', 'string', 'min:3', 'max:60', 'regex:/^[a-z0-9._-]+$/', Rule::unique('users', 'username')],
             'password' => PasswordRules::rules($this->username),
-            'locale' => ['required', Rule::in(array_keys(config('app.supported_locales')))],
-            'plan_id' => ['nullable', 'integer', Rule::exists('plans', 'id')->where('is_active', true)],
             'terms' => ['accepted'],
         ], [], __('platform.register.attributes'));
 
         RateLimiter::hit($key, 3600);
 
-        [, $user] = $registration->register([...$data, 'email' => $data['email'] ?: null]);
+        [, $user] = $registration->register([...$data, 'locale' => $this->locale, 'email' => $data['email'] ?: null]);
 
         Auth::login($user);
         session()->regenerate();
