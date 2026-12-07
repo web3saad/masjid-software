@@ -3,6 +3,7 @@
 namespace App\Modules\Welfare\Services;
 
 use App\Core\Audit\AuditLogger;
+use App\Core\Notifications\Notifier;
 use App\Core\Sequences\SequenceGenerator;
 use App\Core\Support\Exceptions\BusinessRuleException;
 use App\Core\Workflow\ApprovalRecord;
@@ -46,6 +47,9 @@ class WelfareService
             ]);
 
             $this->trail($request, 'submitted', null, WelfareStatus::Submitted);
+
+            app(Notifier::class)->toPermission('welfare.approve', 'welfare_submitted',
+                ['no' => $request->request_no], route('jamaat.welfare.show', $request), except: auth()->id(), icon: 'hand-heart');
 
             return $request;
         });

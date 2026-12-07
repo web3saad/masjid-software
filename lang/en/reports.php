@@ -1,0 +1,62 @@
+<?php
+
+return [
+    'title' => 'Reports',
+    'subtitle' => [
+        'jamaat' => 'Registers and financial statements. Every report can be printed or downloaded as CSV.',
+        'madrasa' => 'Student, attendance and examination reports.',
+    ],
+    'none' => 'No reports are available to you.',
+    'empty' => 'Nothing to show for these filters.',
+    'csv' => 'Download CSV',
+    'print' => 'Print / PDF',
+    'total' => 'Total',
+    'row_count' => ':count rows',
+    'preview_limited' => 'showing the first :limit; download for all',
+    'generated' => 'Generated :date',
+
+    'filters' => [
+        'from' => 'From',
+        'to' => 'To',
+        'month' => 'Month',
+        'type' => 'Type',
+        'all' => 'All',
+        'income_and_expense' => 'Income and expense',
+    ],
+
+    'columns' => [
+        'members' => 'Members',
+        'party' => 'Received from / paid to',
+        'income' => 'Income',
+        'expense' => 'Expense',
+        'count' => 'Entries',
+        'months_due' => 'Months due',
+        'oldest' => 'Oldest',
+        'outstanding' => 'Outstanding',
+        'days' => 'Days',
+        'attended' => 'Attended',
+        'students' => 'Students',
+        'average' => 'Average',
+        'highest' => 'Highest',
+        'passed' => 'Passed',
+        'pass_rate' => 'Pass %',
+    ],
+
+    'items' => [
+        'households' => ['title' => 'Household register', 'description' => 'All households with head, area, members and monthly contribution.'],
+        'residents' => ['title' => 'Person register', 'description' => 'Everyone in the register, filtered by status and gender.'],
+        'transactions' => ['title' => 'Day book', 'description' => 'Posted income and expenses for a period, with totals.'],
+        'category-wise' => ['title' => 'Category-wise summary', 'description' => 'Income and expense totals by category for a period.'],
+        'outstanding-contributions' => ['title' => 'Outstanding contributions', 'description' => 'Households with unpaid monthly contributions.'],
+        'marriage-register' => ['title' => 'Marriage register', 'description' => 'Completed marriages recorded by the Jamaat.'],
+        'welfare' => ['title' => 'Welfare register', 'description' => 'Welfare requests with approved and paid amounts.'],
+        'birth-register' => ['title' => 'Birth register', 'description' => 'Births registered in a period.'],
+        'death-register' => ['title' => 'Death register', 'description' => 'Deaths registered in a period.'],
+        'student-register' => ['title' => 'Student register', 'description' => 'Active students by division with guardian details.'],
+        'monthly-attendance' => ['title' => 'Monthly attendance', 'description' => 'Present, late, absent and leave counts per student for a month.'],
+        'absentees' => ['title' => 'Absentees', 'description' => 'Students absent or on leave on a date.'],
+        'low-attendance' => ['title' => 'Low attendance', 'description' => 'Students below :threshold% attendance this year.'],
+        'merit-list' => ['title' => 'Merit list', 'description' => 'Ranked students of an examination.'],
+        'subject-performance' => ['title' => 'Subject performance', 'description' => 'Average, highest and pass rate per subject and division.'],
+    ],
+];

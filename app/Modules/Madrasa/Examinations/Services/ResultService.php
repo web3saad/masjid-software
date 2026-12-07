@@ -3,6 +3,7 @@
 namespace App\Modules\Madrasa\Examinations\Services;
 
 use App\Core\Audit\AuditLogger;
+use App\Core\Notifications\Notifier;
 use App\Core\Support\Exceptions\BusinessRuleException;
 use App\Models\User;
 use App\Modules\Madrasa\Academics\Models\Division;
@@ -128,6 +129,13 @@ class ResultService
             $exam->update(['status' => ExamStatus::Published, 'published_by' => $actor->id, 'published_at' => now()]);
             $exam->gradeScale()->update(['is_locked' => true]);
             $this->audit->record('published', $exam);
+
+            // Tell the teachers of the divisions that sat the exam.
+            $divisionIds = $this->exams->divisions($exam)->pluck('id');
+            $teachers = User::query()->where('is_active', true)->whereHas('teacher', fn ($t) => $t
+                ->whereHas('classAssignments', fn ($a) => $a->whereIn('division_id', $divisionIds))
+                ->orWhereHas('subjectAssignments', fn ($a) => $a->whereIn('division_id', $divisionIds)))->get();
+            app(Notifier::class)->send($teachers, 'results_published', ['exam' => $exam->name], route('madrasa.results.index'), 'award');
         });
     }
 

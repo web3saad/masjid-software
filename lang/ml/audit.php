@@ -3,6 +3,25 @@
 // DRAFT translation (Malayalam) — requires native-speaker review before go-live.
 return [
     'system' => 'സിസ്റ്റം',
+    'title' => 'ഓഡിറ്റ് ലോഗ്',
+    'subtitle' => 'ആര്, എന്ത്, എപ്പോൾ മാറ്റി. എൻട്രികൾ തിരുത്താനോ ഇല്ലാതാക്കാനോ കഴിയില്ല.',
+    'login_history' => 'ലോഗിൻ ചരിത്രം',
+    'empty' => 'എൻട്രികളൊന്നും കണ്ടെത്തിയില്ല.',
+    'fields' => [
+        'event' => 'പ്രവർത്തനം',
+        'subject' => 'രേഖ',
+        'user' => 'ഉപയോക്താവ്',
+        'before' => 'മുമ്പ്',
+        'after' => 'ശേഷം',
+        'ip' => 'IP വിലാസം',
+        'device' => 'ഉപകരണം',
+    ],
+    'filters' => [
+        'all_events' => 'എല്ലാ പ്രവർത്തനങ്ങളും',
+        'all_records' => 'എല്ലാ രേഖകളും',
+        'all_users' => 'എല്ലാ ഉപയോക്താക്കളും',
+        'login_search' => 'ഉപയോക്താവ്, യൂസർനെയിം അല്ലെങ്കിൽ IP തിരയുക',
+    ],
 
     'events' => [
         'created' => 'സൃഷ്ടിച്ചു',

@@ -3,6 +3,25 @@
 // DRAFT translation (Kannada) — requires native-speaker review before go-live.
 return [
     'system' => 'ವ್ಯವಸ್ಥೆ',
+    'title' => 'ಆಡಿಟ್ ಲಾಗ್',
+    'subtitle' => 'ಯಾರು ಏನು ಮತ್ತು ಯಾವಾಗ ಬದಲಾಯಿಸಿದರು. ನಮೂದುಗಳನ್ನು ತಿದ್ದಲು ಅಥವಾ ಅಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.',
+    'login_history' => 'ಲಾಗಿನ್ ಇತಿಹಾಸ',
+    'empty' => 'ಯಾವುದೇ ನಮೂದುಗಳು ಕಂಡುಬಂದಿಲ್ಲ.',
+    'fields' => [
+        'event' => 'ಕ್ರಿಯೆ',
+        'subject' => 'ದಾಖಲೆ',
+        'user' => 'ಬಳಕೆದಾರ',
+        'before' => 'ಮೊದಲು',
+        'after' => 'ನಂತರ',
+        'ip' => 'IP ವಿಳಾಸ',
+        'device' => 'ಸಾಧನ',
+    ],
+    'filters' => [
+        'all_events' => 'ಎಲ್ಲ ಕ್ರಿಯೆಗಳು',
+        'all_records' => 'ಎಲ್ಲ ದಾಖಲೆಗಳು',
+        'all_users' => 'ಎಲ್ಲ ಬಳಕೆದಾರರು',
+        'login_search' => 'ಬಳಕೆದಾರ, ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ IP ಹುಡುಕಿ',
+    ],
 
     'events' => [
         'created' => 'ರಚಿಸಿದರು',

@@ -39,7 +39,7 @@ it('redirects guests to login from every authenticated page', function () {
     expect($routes)->not->toBeEmpty();
 
     foreach ($routes as $route) {
-        $this->get(routeUrl($route, ['date' => now()->toDateString()]))->assertRedirect(route('login'));
+        $this->get(routeUrl($route, ['date' => now()->toDateString(), 'format' => 'csv']))->assertRedirect(route('login'));
     }
 });
 
@@ -78,7 +78,7 @@ it('lets admins open every Jamaat, administration and Madrasa page', function ()
     $ids = routeFixtures($admin);
 
     // Every page except the teacher's own workspace (madrasa/my…), which admins may not open.
-    $routes = appGetRoutes(fn (RouteObject $r) => preg_match('#^(jamaat|admin|madrasa)(/|$)#', $r->uri()) === 1
+    $routes = appGetRoutes(fn (RouteObject $r) => preg_match('#^(jamaat|admin|madrasa|reports|notifications)(/|$)#', $r->uri()) === 1
         && ! str_starts_with($r->uri(), 'madrasa/my'));
 
     foreach ($routes as $route) {

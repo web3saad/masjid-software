@@ -2,6 +2,25 @@
 
 return [
     'system' => 'System',
+    'title' => 'Audit log',
+    'subtitle' => 'Who changed what, and when. Entries cannot be edited or deleted.',
+    'login_history' => 'Sign-in history',
+    'empty' => 'No entries found.',
+    'fields' => [
+        'event' => 'Action',
+        'subject' => 'Record',
+        'user' => 'User',
+        'before' => 'Before',
+        'after' => 'After',
+        'ip' => 'IP address',
+        'device' => 'Device',
+    ],
+    'filters' => [
+        'all_events' => 'All actions',
+        'all_records' => 'All records',
+        'all_users' => 'All users',
+        'login_search' => 'Search user, username or IP',
+    ],
 
     'events' => [
         'created' => 'created',

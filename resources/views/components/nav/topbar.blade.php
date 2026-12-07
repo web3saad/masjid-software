@@ -9,6 +9,7 @@
         <p class="min-w-0 flex-1 truncate text-sm font-medium text-ink-muted">{{ $title }}</p>
 
         <div class="flex items-center gap-1 sm:gap-2">
+            <x-nav.notification-bell />
             <x-nav.language-switcher />
             <x-nav.user-menu />
         </div>

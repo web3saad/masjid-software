@@ -3,6 +3,7 @@
 namespace App\Modules\Accounting\Services;
 
 use App\Core\Audit\AuditLogger;
+use App\Core\Notifications\Notifier;
 use App\Core\Sequences\SequenceGenerator;
 use App\Core\Settings\Settings;
 use App\Core\Support\Exceptions\BusinessRuleException;
@@ -300,6 +301,10 @@ class TransactionService
     {
         $transaction->update(['status' => TransactionStatus::PendingApproval, 'submitted_at' => now()]);
         $this->trail($transaction, 'submitted', TransactionStatus::Draft, TransactionStatus::PendingApproval);
+
+        app(Notifier::class)->toPermission('accounts.approve', 'approval_needed',
+            ['voucher' => (string) ($transaction->voucher_no ?? '#'.$transaction->id), 'amount' => money($transaction->amount)],
+            route('jamaat.accounts.transactions.show', $transaction), except: auth()->id(), icon: 'banknote');
 
         return $transaction;
     }
