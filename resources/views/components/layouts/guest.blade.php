@@ -7,19 +7,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
-    <title>{{ $title ? $title.' · ' : '' }}{{ $settings->localized('org.jamaat_name') }}</title>
+    <title>{{ $title ? $title.' · ' : '' }}{{ config('landing.name') }}</title>
+    <x-brand.head />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
 <body class="h-full text-sm">
     <div class="flex min-h-full flex-col">
         <header class="flex items-center justify-between px-4 py-4 sm:px-8">
-            <div class="flex items-center gap-2.5">
-                <span class="grid size-9 place-items-center rounded-lg bg-brand-900 text-gold-500">
-                    <x-ui.icon name="landmark" class="size-5" />
-                </span>
-                <span class="font-semibold text-ink">{{ $settings->localized('org.jamaat_name') }}</span>
-            </div>
+            <a href="{{ url('/') }}" class="flex items-center" aria-label="{{ config('landing.name') }}">
+                <x-brand.logo class="h-12" />
+            </a>
             <x-nav.language-switcher />
         </header>
 

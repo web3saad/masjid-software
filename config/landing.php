@@ -3,7 +3,7 @@
 /** Public marketing page shown to signed-out visitors at "/". */
 return [
     // Product name shown in the header and footer.
-    'name' => env('LANDING_NAME', 'Masjid Manager'),
+    'name' => env('LANDING_NAME', 'Minara'),
 
     // How interested mosques reach you. Leave blank to hide the button.
     'email' => env('LANDING_EMAIL'),

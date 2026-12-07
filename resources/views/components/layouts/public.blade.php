@@ -7,6 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ? $title.' · ' : '' }}{{ config('landing.name') }}</title>
     <meta name="theme-color" content="#053d2e">
+    <x-brand.head />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
@@ -15,9 +16,8 @@
 
     <header class="relative border-b border-line/70 bg-canvas/85 backdrop-blur">
         <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-8">
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                <span class="grid size-8 place-items-center rounded-lg bg-brand-900 text-gold-500"><x-ui.icon name="landmark" class="size-[18px]" /></span>
-                <span class="font-display text-lg font-semibold tracking-tight text-brand-900">{{ config('landing.name') }}</span>
+            <a href="{{ route('home') }}" class="flex items-center" aria-label="{{ config('landing.name') }}">
+                <x-brand.logo class="h-12" />
             </a>
             <div class="flex items-center gap-1.5">
                 <x-nav.language-switcher />

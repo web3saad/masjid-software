@@ -24,6 +24,7 @@
     <meta property="og:title" content="{{ __('landing.meta.title', ['name' => $name]) }}">
     <meta property="og:description" content="{{ __('landing.meta.description') }}">
     <meta name="theme-color" content="#053d2e">
+    <x-brand.head />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="landing bg-canvas text-[15px] leading-relaxed text-ink antialiased">
@@ -33,11 +34,8 @@
 {{-- ------------------------------------------------------------ Header --}}
 <header class="sticky top-0 z-40 border-b border-line/70 bg-canvas/85 backdrop-blur">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-            <span class="grid size-8 place-items-center rounded-lg bg-brand-900 text-gold-500">
-                <x-ui.icon name="landmark" class="size-[18px]" />
-            </span>
-            <span class="font-display text-lg font-semibold tracking-tight text-brand-900">{{ $name }}</span>
+        <a href="{{ route('home') }}" class="flex items-center" aria-label="{{ $name }}">
+            <x-brand.logo class="h-12" />
         </a>
 
         <nav class="hidden items-center gap-8 text-sm text-ink-muted md:flex" aria-label="Primary">
@@ -69,10 +67,7 @@
        x-transition:leave="transform transition duration-200 ease-in" x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full"
        class="fixed inset-y-0 right-0 z-[60] flex w-[86%] max-w-sm flex-col bg-canvas shadow-2xl md:hidden">
     <div class="flex h-16 items-center justify-between border-b border-line px-5">
-        <span class="flex items-center gap-2.5">
-            <span class="grid size-8 place-items-center rounded-lg bg-brand-900 text-gold-500"><x-ui.icon name="landmark" class="size-[18px]" /></span>
-            <span class="font-display text-lg font-semibold text-brand-900">{{ $name }}</span>
-        </span>
+        <x-brand.logo class="h-11" />
         <button type="button" @click="open = false" aria-label="{{ __('landing.nav.close') }}" class="rounded-md p-2 text-ink-muted hover:bg-surface-warm">
             <x-ui.icon name="x" class="size-6" />
         </button>
@@ -441,7 +436,7 @@
 
 <footer class="border-t border-line pb-20 md:pb-0">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-8 text-center text-xs text-ink-subtle sm:flex-row sm:px-8">
-        <p class="flex items-center gap-2"><x-ui.icon name="landmark" class="size-4 text-brand-700" /><span class="font-display text-sm text-brand-900">{{ $name }}</span> · {{ __('landing.footer.tagline') }}</p>
+        <p class="flex items-center gap-2.5"><x-brand.logo mark class="h-6" /><span class="font-display text-sm text-brand-900">{{ $name }}</span> · {{ __('landing.footer.tagline') }}</p>
         <p>© {{ now()->year }} {{ $name }}. {{ __('landing.footer.rights') }}</p>
     </div>
 </footer>

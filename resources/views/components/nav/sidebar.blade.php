@@ -9,8 +9,8 @@
 <aside class="no-print fixed inset-y-0 left-0 z-30 hidden flex-col bg-brand-900 text-surface-warm transition-[width] duration-200 lg:flex"
        :class="collapsed ? 'w-[72px]' : 'w-64'" aria-label="{{ __('nav.main_navigation') }}">
     <div class="flex h-16 shrink-0 items-center gap-2.5 border-b border-white/10 px-4">
-        <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-950 text-gold-500">
-            <x-ui.icon name="landmark" class="size-5" />
+        <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-white">
+            <x-brand.logo mark class="h-6" />
         </span>
         <div class="min-w-0" x-show="!collapsed">
             <p class="truncate text-sm font-semibold text-white">{{ $orgName }}</p>
@@ -40,8 +40,8 @@
            x-show="drawerOpen" x-transition:enter="transition duration-200" x-transition:enter-start="-translate-x-full" x-transition:leave="transition duration-150" x-transition:leave-end="-translate-x-full">
         <div class="flex h-16 items-center justify-between border-b border-white/10 px-4">
             <div class="flex min-w-0 items-center gap-2.5">
-                <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-950 text-gold-500">
-                    <x-ui.icon name="landmark" class="size-5" />
+                <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-white">
+                    <x-brand.logo mark class="h-6" />
                 </span>
                 <p class="truncate text-sm font-semibold text-white">{{ $orgName }}</p>
             </div>
