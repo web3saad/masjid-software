@@ -41,10 +41,10 @@
 {{-- ------------------------------------------------------------ Header --}}
 <header class="sticky top-0 z-40 backdrop-blur transition-colors duration-300"
         :class="scrolled ? 'bg-canvas/90 shadow-[0_1px_0_0_var(--color-line)]' : 'bg-[#fdfcf9]/70'">
-    <div class="relative mx-auto flex h-20 max-w-6xl items-center justify-between px-6 sm:px-8">
-        <span class="pointer-events-none absolute inset-x-6 bottom-0 h-px bg-line sm:inset-x-8" aria-hidden="true"></span>
+    <div class="relative mx-auto flex h-16 sm:h-20 max-w-6xl items-center justify-between px-5 sm:px-8">
+        <span class="pointer-events-none absolute inset-x-5 bottom-0 h-px bg-line sm:inset-x-8" aria-hidden="true"></span>
         <a href="{{ route('home') }}" class="flex items-center" aria-label="{{ $name }}">
-            <x-brand.logo class="h-12" />
+            <span class="flex items-center gap-2"><x-brand.logo mark class="h-10 sm:h-11" /><span class="leading-none"><span class="block font-display text-[1.7rem] text-brand-900 sm:text-3xl">Minara</span><span class="mt-0.5 block text-[0.7rem] text-ink-muted">by BNC</span></span></span>
         </a>
 
         <nav class="hidden items-center gap-8 text-sm text-ink-muted md:flex" aria-label="Primary">
@@ -114,8 +114,8 @@
 @endphp
 <section class="relative bg-gradient-to-b from-[#fdfcf9] to-canvas">
     <div class="mx-auto max-w-6xl lg:grid lg:grid-cols-[1fr_1.08fr] lg:items-center lg:gap-14 lg:px-8 lg:pb-16 lg:pt-12">
-        <div class="px-6 pt-7 sm:px-8 sm:pt-12 lg:px-0 lg:pt-0">
-            <p class="reveal inline-flex items-center gap-2.5 rounded-full border border-[#e6d3a6] bg-gradient-to-b from-[#fcf6e8] to-[#f8eed7] whitespace-nowrap px-3.5 py-2 text-[12.5px] font-medium text-ink shadow-[0_6px_14px_-8px_rgb(154_114_55/0.45)] sm:text-sm">
+        <div class="px-5 pt-6 sm:px-8 sm:pt-12 lg:px-0 lg:pt-0">
+            <p class="reveal inline-flex items-center gap-2 rounded-full border border-[#e6d3a6] bg-gradient-to-b from-[#fcf6e8] to-[#f8eed7] whitespace-nowrap px-3 py-2 text-[11px] font-medium text-ink shadow-[0_6px_14px_-8px_rgb(154_114_55/0.45)] sm:text-sm">
                 <x-ui.icon name="sparkle" class="size-4 shrink-0 fill-gold-500 text-gold-500" />{{ __('landing.hero.eyebrow') }}
             </p>
 
@@ -123,27 +123,27 @@
                 {{ __('landing.hero.title') }} <span class="text-gold-500">{{ __('landing.hero.title_accent') }}</span>
             </h1>
 
-            <p class="reveal mt-5 max-w-xl text-[15.5px] leading-[1.6] text-ink-muted sm:text-lg" data-delay="2">
+            <p class="reveal mt-4 max-w-xl text-[13.2px] tracking-normal leading-[1.6] text-ink-muted sm:text-lg" data-delay="2">
                 {{ __('landing.hero.text') }}
             </p>
 
-            <div class="reveal mt-7 grid grid-cols-[1.12fr_1fr] gap-3 sm:flex sm:gap-4" data-delay="3">
-                <a href="{{ $start }}" class="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#0b6a4f] to-brand-900 whitespace-nowrap px-2 py-3.5 text-[13.5px] font-medium text-white shadow-[0_12px_22px_-10px_rgb(6_75_56/0.65)] transition duration-200 hover:brightness-110 active:scale-[0.99] sm:px-7 sm:text-[15px]">
+            <div class="reveal mt-7 grid grid-cols-[1.27fr_1fr] gap-3 sm:flex sm:gap-4" data-delay="3">
+                <a href="{{ $start }}" class="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#0b6a4f] to-brand-900 whitespace-nowrap px-2 py-3 text-[14px] font-medium text-white shadow-[0_12px_22px_-10px_rgb(6_75_56/0.65)] transition duration-200 hover:brightness-110 active:scale-[0.99] sm:px-7 sm:text-[15px]">
                     {{ __('landing.hero.primary') }}
                     <x-ui.icon name="arrow-right" class="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </a>
-                <a href="#how" class="inline-flex items-center justify-center gap-2 rounded-xl border border-line-strong bg-white/70 whitespace-nowrap px-2 py-3.5 text-[13.5px] font-medium text-ink shadow-xs transition duration-200 hover:border-brand-700 active:scale-[0.99] sm:px-7 sm:text-[15px]">
+                <a href="#how" class="inline-flex items-center justify-center gap-2 rounded-xl border border-line-strong bg-white/70 whitespace-nowrap px-2 py-3 text-[14px] font-medium text-ink shadow-xs transition duration-200 hover:border-brand-700 active:scale-[0.99] sm:px-7 sm:text-[15px]">
                     <x-ui.icon name="circle-play" class="size-5 shrink-0 stroke-[1.5]" />{{ __('landing.hero.secondary') }}
                 </a>
             </div>
 
-            <ul class="reveal mt-7 flex items-start justify-between gap-3 text-[12px] leading-snug text-ink sm:justify-start sm:gap-8 sm:text-sm" data-delay="3">
-                <li class="flex items-center gap-2"><x-ui.icon name="calendar-check" class="size-[1.15rem] shrink-0 stroke-[1.5] text-gold-500" />{{ __('landing.hero.trust.free', ['days' => $days]) }}</li>
+            <ul class="reveal mt-7 flex items-center justify-between gap-2 whitespace-nowrap text-[11px] leading-snug text-ink sm:justify-start sm:gap-8 sm:text-sm" data-delay="3">
+                <li class="flex items-center gap-1 sm:gap-2"><x-ui.icon name="calendar-check" class="size-[0.95rem] shrink-0 sm:size-5 stroke-[1.5] text-gold-500" />{{ __('landing.hero.trust.free', ['days' => $days]) }}</li>
                 @if ($price)
-                    <li class="flex items-center gap-2"><x-ui.icon name="credit-card" class="size-[1.15rem] shrink-0 stroke-[1.5] text-gold-500" />{{ __('landing.hero.trust.from', ['price' => $price]) }}</li>
+                    <li class="flex items-center gap-1 sm:gap-2"><x-ui.icon name="credit-card" class="size-[0.95rem] shrink-0 sm:size-5 stroke-[1.5] text-gold-500" />{{ __('landing.hero.trust.from', ['price' => $price]) }}</li>
                 @endif
-                <li class="flex items-center gap-2"><x-ui.icon name="globe" class="size-[1.15rem] shrink-0 stroke-[1.5] text-gold-500" />
-                    <span><span class="block">{{ __('landing.hero.trust.langs_label') }}</span><span class="block text-[11px] sm:text-[13px]">{{ __('landing.hero.trust.langs') }}</span></span>
+                <li class="flex items-center gap-1 sm:gap-2"><x-ui.icon name="globe" class="size-[0.95rem] shrink-0 sm:size-5 stroke-[1.5] text-gold-500" />
+                    <span><span class="block">{{ __('landing.hero.trust.langs_label') }}</span><span class="block text-[8.3px] sm:text-[13px]">{{ __('landing.hero.trust.langs') }}</span></span>
                 </li>
             </ul>
         </div>
