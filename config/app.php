@@ -83,6 +83,9 @@ return [
     // Added to 10-digit mobile numbers for WhatsApp links.
     'phone_country_code' => env('PHONE_COUNTRY_CODE', '91'),
 
+    // Requests a signed-in user may make per minute before getting 429 Too Many Requests.
+    'user_requests_per_minute' => (int) env('USER_REQUESTS_PER_MINUTE', 300),
+
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
     /*

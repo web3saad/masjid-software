@@ -23,6 +23,22 @@ class LocaleController
             $user->forceFill(['locale' => $validated['locale']])->saveQuietly();
         }
 
-        return redirect()->back(fallback: route('home'));
+        return redirect()->to($this->sameSiteUrl($request->headers->get('referer')) ?? route('home'));
+    }
+
+    /** The page the user came from, but only if it is on this site (never an open redirect). */
+    private function sameSiteUrl(?string $referer): ?string
+    {
+        if ($referer === null || $referer === '') {
+            return null;
+        }
+
+        $parts = parse_url($referer);
+
+        if ($parts === false || (isset($parts['host']) && $parts['host'] !== request()->getHost())) {
+            return null;
+        }
+
+        return ($parts['path'] ?? '/').(isset($parts['query']) ? '?'.$parts['query'] : '');
     }
 }

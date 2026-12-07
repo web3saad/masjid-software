@@ -2,6 +2,7 @@
 
 namespace App\Modules\Platform\Http;
 
+use App\Modules\Platform\Enums\Access;
 use App\Modules\Platform\Services\RazorpayGateway;
 use Illuminate\Http\Request;
 
@@ -12,6 +13,10 @@ class SubscriptionController
     {
         $masjid = $request->user()->masjid()->withoutGlobalScopes()->firstOrFail();
         $isAdmin = $request->user()->isAdmin();
+
+        // Billing is the administrator's business. Others only land here when access is paused,
+        // to be told to contact their administrator.
+        abort_unless($isAdmin || $masjid->access() === Access::Blocked, 403);
 
         return view('platform.subscription', [
             'masjid' => $masjid->load('plan'),

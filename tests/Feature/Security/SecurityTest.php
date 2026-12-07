@@ -128,3 +128,35 @@ it('rejects an unsigned Razorpay webhook', function () {
     $this->postJson(route('razorpay.webhook'), ['event' => 'payment.captured', 'payload' => []])
         ->assertStatus(400);
 });
+
+it('sends the language switcher back only to pages on this site', function () {
+    $this->from('https://evil.example/phish')->post(route('locale.update'), ['locale' => 'en'])
+        ->assertRedirect(route('home'));
+
+    $this->from(url('/jamaat/households?search=x'))->post(route('locale.update'), ['locale' => 'en'])
+        ->assertRedirect('/jamaat/households?search=x');
+});
+
+it('sends a Content-Security-Policy that blocks framing and foreign scripts', function () {
+    $csp = $this->get(route('login'))->headers->get('Content-Security-Policy');
+
+    expect($csp)->toContain("frame-ancestors 'none'")
+        ->toContain("object-src 'none'")
+        ->toContain("script-src 'self'")
+        ->not->toContain('script-src *');
+});
+
+it('keeps the billing page for administrators', function () {
+    $this->get(route('subscription'))->assertOk();
+    $this->actingAs(User::factory()->teacher()->create())->get(route('subscription'))->assertForbidden();
+});
+
+it('limits how many requests one signed-in user can make per minute', function () {
+    config(['app.user_requests_per_minute' => 3]);
+
+    foreach (range(1, 3) as $i) {
+        $this->get(route('profile'))->assertOk();
+    }
+
+    $this->get(route('profile'))->assertTooManyRequests();
+});
