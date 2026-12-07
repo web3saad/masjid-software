@@ -22,22 +22,16 @@
         <p class="-mt-3 text-xs text-ink-muted">{{ __('dashboard.jamaat.showing_period', ['range' => $rangeLabel]) }}</p>
 
         {{-- Community --}}
-        <div class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+        <div class="grid grid-cols-2 gap-3 md:grid-cols-2">
             <x-ui.stat :label="__('dashboard.jamaat.households')" :value="num($stats['households'])" :hint="__('dashboard.jamaat.active_count', ['count' => num($stats['active_households'])])" icon="house" />
             <x-ui.stat :label="__('dashboard.jamaat.residents')" :value="num($stats['residents'])" :hint="__('dashboard.jamaat.residents_hint')" icon="users" />
-            <x-ui.stat :label="__('dashboard.jamaat.male')" :value="num($stats['male'])" :hint="__('dashboard.jamaat.active_residents')" icon="user" tone="info" />
-            <x-ui.stat :label="__('dashboard.jamaat.female')" :value="num($stats['female'])" :hint="__('dashboard.jamaat.active_residents')" icon="user" tone="gold" />
-            <x-ui.stat :label="__('dashboard.jamaat.family_members')" :value="num($stats['family_members'])" :hint="__('dashboard.jamaat.family_members_hint')" icon="users-round" tone="neutral" />
-            <x-ui.stat :label="__('dashboard.jamaat.new_registrations')" :value="num($stats['new_registrations'])" :hint="__('dashboard.jamaat.in_period')" icon="user-plus" tone="brand" />
         </div>
 
         {{-- Money + pending --}}
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <x-ui.stat :label="__('dashboard.jamaat.income')" :value="money($stats['income'])" :hint="__('dashboard.jamaat.in_period')" icon="trending-up" />
             <x-ui.stat :label="__('dashboard.jamaat.expenses')" :value="money($stats['expense'])" :hint="__('dashboard.jamaat.in_period')" icon="trending-down" tone="gold" />
             <x-ui.stat :label="__('dashboard.jamaat.balance')" :value="money($stats['balance'])" :hint="__('dashboard.jamaat.all_funds')" icon="landmark" />
-            <x-ui.stat :label="__('dashboard.jamaat.pending_applications')" :value="num($stats['pending_applications'])" :hint="__('dashboard.jamaat.pending_applications_hint')" icon="hourglass" tone="warning" />
-            <x-ui.stat :label="__('dashboard.jamaat.pending_approvals')" :value="num($stats['pending_approvals'])" :hint="__('dashboard.jamaat.pending_approvals_hint')" icon="list-checks" tone="warning" />
         </div>
 
         <div class="grid gap-6 xl:grid-cols-3">
