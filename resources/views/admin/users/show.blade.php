@@ -53,36 +53,6 @@
                 </dl>
             </x-ui.card>
 
-            {{-- Permissions --}}
-            <x-ui.card :title="__('users.sections.permissions')" :description="__('users.sections.permissions_help')">
-                <p class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{{ __('users.permissions.from_role') }}</p>
-                <div class="mt-2 flex flex-wrap gap-1.5">
-                    @forelse ($this->rolePermissions as $permission)
-                        <x-ui.badge>{{ \App\Core\Auth\PermissionCatalogue::label($permission) }}</x-ui.badge>
-                    @empty
-                        <span class="text-ink-muted">—</span>
-                    @endforelse
-                </div>
-
-                @if ($this->grantablePermissions !== [])
-                    <form wire:submit="savePermissions" class="mt-6 border-t border-line pt-5">
-                        <p class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{{ __('users.permissions.extra') }}</p>
-                        <p class="mt-1 text-xs text-ink-muted">{{ __('users.permissions.extra_help') }}</p>
-                        <div class="mt-3 grid gap-1 sm:grid-cols-2">
-                            @foreach ($this->grantablePermissions as $permission)
-                                <x-form.checkbox name="extraPermissions[]" :value="$permission" wire:model="extraPermissions"
-                                    :label="\App\Core\Auth\PermissionCatalogue::label($permission)" />
-                            @endforeach
-                        </div>
-                        <div class="mt-4 flex justify-end">
-                            <x-ui.button type="submit" variant="secondary" icon="shield-check" loading="savePermissions">{{ __('users.actions.save_permissions') }}</x-ui.button>
-                        </div>
-                    </form>
-                @elseif ($user->isAdmin())
-                    <p class="mt-5 border-t border-line pt-4 text-xs text-ink-muted">{{ __('users.permissions.admin_has_all') }}</p>
-                @endif
-            </x-ui.card>
-
             {{-- Login history --}}
             <x-ui.card :title="__('users.sections.login_history')" :padded="false">
                 @if ($this->loginHistory->isEmpty())

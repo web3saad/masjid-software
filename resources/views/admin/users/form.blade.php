@@ -21,7 +21,7 @@
                 </x-form.field>
 
                 @if (! $userId)
-                    <x-form.field :label="__('users.fields.password')" for="password" :hint="__('auth.password_change.rules')" required>
+                    <x-form.field :label="__('users.fields.password')" for="password" required>
                         <x-form.password name="password" wire:model="password" autocomplete="new-password" required />
                     </x-form.field>
 
@@ -33,12 +33,6 @@
                 <x-form.field :label="__('users.fields.locale')" for="locale" required>
                     <x-form.select name="locale" wire:model="locale" :options="config('app.supported_locales')" />
                 </x-form.field>
-
-                @if (! $userId && $role === 'teacher')
-                    <x-form.field :label="__('residents.fields.gender')" for="gender" required>
-                        <x-form.select name="gender" wire:model="gender" :options="\App\Modules\Community\Enums\Gender::options()" />
-                    </x-form.field>
-                @endif
             </div>
 
             @if (! $userId && $role === 'teacher')

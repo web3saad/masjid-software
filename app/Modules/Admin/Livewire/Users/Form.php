@@ -2,7 +2,6 @@
 
 namespace App\Modules\Admin\Livewire\Users;
 
-use App\Core\Auth\PasswordRules;
 use App\Core\Auth\PermissionAssignmentService;
 use App\Core\Auth\Role;
 use App\Core\Auth\UserAccountService;
@@ -11,7 +10,6 @@ use App\Core\Livewire\Concerns\HasToasts;
 use App\Core\Localization\Locales;
 use App\Core\Support\Exceptions\BusinessRuleException;
 use App\Models\User;
-use App\Modules\Community\Enums\Gender;
 use App\Modules\Madrasa\Academics\Models\AcademicYear;
 use App\Modules\Madrasa\Academics\Models\Division;
 use App\Modules\Madrasa\Teachers\Services\TeacherService;
@@ -45,9 +43,6 @@ class Form extends Component
     public string $locale = 'en';
 
     public string $role = 'teacher';
-
-    /** New teachers only: needed to add them to the person register. */
-    public string $gender = 'male';
 
     /** New teachers only: current-year divisions to assign. @var list<int|string> */
     public array $divisionIds = [];
@@ -98,11 +93,10 @@ class Form extends Component
         ];
 
         if ($this->userId === null) {
-            $rules['password'] = PasswordRules::rules($this->username);
+            $rules['password'] = ['required', 'string', 'confirmed'];
         }
 
         if ($this->creatingTeacher()) {
-            $rules['gender'] = ['required', Rule::enum(Gender::class)];
             $rules['divisionIds'] = ['array'];
             $rules['divisionIds.*'] = ['integer', Rule::in(array_keys($this->divisions))];
         }
@@ -137,7 +131,7 @@ class Form extends Component
                     [$user] = $accounts->create($data, $role);
 
                     if ($role === Role::Teacher) {
-                        $teachers->createForUser($user, $data['gender'], array_map('intval', $data['divisionIds'] ?? []));
+                        $teachers->createForUser($user, 'male', array_map('intval', $data['divisionIds'] ?? []));
                     }
 
                     return $user;
