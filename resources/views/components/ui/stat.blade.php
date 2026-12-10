@@ -1,4 +1,4 @@
-@props(['label', 'value', 'hint' => null, 'icon' => null, 'tone' => 'brand', 'href' => null])
+@props(['label', 'value', 'hint' => null, 'icon' => null, 'tone' => 'brand', 'href' => null, 'tinted' => false])
 
 @php
     $iconTones = [
@@ -9,13 +9,25 @@
         'info' => 'bg-info-50 text-info-700',
         'neutral' => 'bg-surface-warm text-ink-muted',
     ];
+    // Optional soft tint for the whole card (used on the dashboards).
+    $cardTints = [
+        'brand' => 'border-brand-200 bg-brand-50',
+        'gold' => 'border-gold-200 bg-gold-50',
+        'danger' => 'border-danger-100 bg-danger-50',
+        'warning' => 'border-warning-100 bg-warning-50',
+        'info' => 'border-info-100 bg-info-50',
+        'neutral' => 'border-line bg-surface-warm',
+    ];
+    $cardClass = $tinted ? ($cardTints[$tone] ?? $cardTints['brand']) : 'border-line bg-surface';
+    $iconBg = $tinted ? 'bg-surface' : ($iconTones[$tone] ?? $iconTones['brand']);
+    $iconText = explode(' ', $iconTones[$tone] ?? $iconTones['brand'])[1] ?? 'text-brand-700';
     $tag = $href ? 'a' : 'div';
 @endphp
 
 <{{ $tag }} @if ($href) href="{{ $href }}" wire:navigate @endif
-    {{ $attributes->merge(['class' => 'flex min-w-0 items-start gap-2 rounded-lg border border-line bg-surface p-3 shadow-xs sm:gap-3 sm:p-4'.($href ? ' transition-colors hover:border-line-strong' : '')]) }}>
+    {{ $attributes->merge(['class' => 'flex min-w-0 items-start gap-2 rounded-lg border '.$cardClass.' p-3 shadow-xs sm:gap-3 sm:p-4'.($href ? ' transition-colors hover:border-line-strong' : '')]) }}>
     @if ($icon)
-        <span class="hidden size-9 shrink-0 place-items-center rounded-md sm:grid {{ $iconTones[$tone] ?? $iconTones['brand'] }}">
+        <span class="hidden size-9 shrink-0 place-items-center rounded-md sm:grid {{ $iconBg }} {{ $iconText }}">
             <x-ui.icon :name="$icon" class="size-[18px]" />
         </span>
     @endif

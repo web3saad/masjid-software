@@ -23,15 +23,15 @@
 
         {{-- Community --}}
         <div class="grid grid-cols-2 gap-3 md:grid-cols-2">
-            <x-ui.stat :label="__('dashboard.jamaat.households')" :value="num($stats['households'])" :hint="__('dashboard.jamaat.active_count', ['count' => num($stats['active_households'])])" icon="house" />
-            <x-ui.stat :label="__('dashboard.jamaat.residents')" :value="num($stats['residents'])" :hint="__('dashboard.jamaat.residents_hint')" icon="users" />
+            <x-ui.stat :label="__('dashboard.jamaat.households')" :value="num($stats['households'])" :hint="__('dashboard.jamaat.active_count', ['count' => num($stats['active_households'])])" icon="house" tinted tone="info" />
+            <x-ui.stat :label="__('dashboard.jamaat.residents')" :value="num($stats['residents'])" :hint="__('dashboard.jamaat.residents_hint')" icon="users" tinted tone="gold" />
         </div>
 
         {{-- Money + pending --}}
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <x-ui.stat :label="__('dashboard.jamaat.income')" :value="money($stats['income'])" :hint="__('dashboard.jamaat.in_period')" icon="trending-up" />
-            <x-ui.stat :label="__('dashboard.jamaat.expenses')" :value="money($stats['expense'])" :hint="__('dashboard.jamaat.in_period')" icon="trending-down" tone="gold" />
-            <x-ui.stat :label="__('dashboard.jamaat.balance')" :value="money($stats['balance'])" :hint="__('dashboard.jamaat.all_funds')" icon="landmark" />
+            <x-ui.stat :label="__('dashboard.jamaat.income')" :value="money($stats['income'])" :hint="__('dashboard.jamaat.in_period')" icon="trending-up" tinted tone="brand" />
+            <x-ui.stat :label="__('dashboard.jamaat.expenses')" :value="money($stats['expense'])" :hint="__('dashboard.jamaat.in_period')" icon="trending-down" tinted tone="danger" />
+            <x-ui.stat :label="__('dashboard.jamaat.balance')" :value="money($stats['balance'])" :hint="__('dashboard.jamaat.all_funds')" icon="landmark" tinted tone="warning" />
         </div>
 
         <div class="grid gap-6 xl:grid-cols-3">

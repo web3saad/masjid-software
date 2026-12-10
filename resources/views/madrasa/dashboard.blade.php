@@ -10,13 +10,13 @@
 
     <div class="space-y-6">
         <div class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-            <x-ui.stat :label="__('dashboard.madrasa.students')" :value="num($stats['students'])" :hint="__('dashboard.madrasa.enrolled_this_year', ['count' => num($stats['enrolled'])])" icon="graduation-cap" />
-            <x-ui.stat :label="__('dashboard.madrasa.teachers')" :value="num($stats['teachers'])" :hint="__('dashboard.madrasa.active')" icon="contact" tone="gold" />
-            <x-ui.stat :label="__('dashboard.madrasa.classes')" :value="num($stats['classes'])" :hint="__('dashboard.madrasa.divisions_count', ['count' => num($stats['divisions'])])" icon="school" tone="info" />
-            <x-ui.stat :label="__('dashboard.madrasa.present_today')" :value="num($stats['present'])" :hint="__('dashboard.madrasa.late_included', ['count' => num($stats['late'])])" icon="user-check" />
-            <x-ui.stat :label="__('dashboard.madrasa.absent_today')" :value="num($stats['absent'])" :hint="__('dashboard.madrasa.on_leave', ['count' => num($stats['leave'])])" icon="user-x" tone="danger" />
+            <x-ui.stat :label="__('dashboard.madrasa.students')" :value="num($stats['students'])" :hint="__('dashboard.madrasa.enrolled_this_year', ['count' => num($stats['enrolled'])])" icon="graduation-cap" tinted tone="brand" />
+            <x-ui.stat :label="__('dashboard.madrasa.teachers')" :value="num($stats['teachers'])" :hint="__('dashboard.madrasa.active')" icon="contact" tinted tone="gold" />
+            <x-ui.stat :label="__('dashboard.madrasa.classes')" :value="num($stats['classes'])" :hint="__('dashboard.madrasa.divisions_count', ['count' => num($stats['divisions'])])" icon="school" tinted tone="info" />
+            <x-ui.stat :label="__('dashboard.madrasa.present_today')" :value="num($stats['present'])" :hint="__('dashboard.madrasa.late_included', ['count' => num($stats['late'])])" icon="user-check" tinted tone="brand" />
+            <x-ui.stat :label="__('dashboard.madrasa.absent_today')" :value="num($stats['absent'])" :hint="__('dashboard.madrasa.on_leave', ['count' => num($stats['leave'])])" icon="user-x" tinted tone="danger" />
             <x-ui.stat :label="__('dashboard.madrasa.attendance_today')" :value="$stats['percentage'] === null ? '—' : $stats['percentage'].'%'"
-                :hint="__('dashboard.madrasa.divisions_marked', ['marked' => num($stats['divisions_marked_today']), 'total' => num($stats['divisions'])])" icon="clipboard-check" tone="neutral" />
+                :hint="__('dashboard.madrasa.divisions_marked', ['marked' => num($stats['divisions_marked_today']), 'total' => num($stats['divisions'])])" icon="clipboard-check" tinted tone="warning" />
         </div>
 
         <div class="grid gap-6 xl:grid-cols-2">
