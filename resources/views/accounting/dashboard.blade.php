@@ -3,7 +3,7 @@
 <div>
     <x-ui.page-header :title="__('accounting.title')" :subtitle="__('accounting.subtitle')">
         @can('accounts.transfer')
-            <x-ui.button variant="secondary" icon="arrow-right-left" :href="route('jamaat.accounts.transfers.create')" wire:navigate class="hidden sm:inline-flex">{{ __('accounting.forms.transfer') }}</x-ui.button>
+            <x-ui.button variant="secondary" icon="arrow-right-left" :href="route('jamaat.accounts.transfers.create')" wire:navigate class="max-sm:hidden">{{ __('accounting.forms.transfer') }}</x-ui.button>
         @endcan
         @can('accounts.record')
             <x-ui.button variant="secondary" icon="trending-down" :href="route('jamaat.accounts.expenses.create')" wire:navigate class="flex-1 justify-center sm:flex-none">{{ __('accounting.forms.expense') }}</x-ui.button>

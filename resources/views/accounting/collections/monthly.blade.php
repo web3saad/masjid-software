@@ -1,6 +1,6 @@
 <div class="min-w-0 overflow-x-clip">
     <x-ui.page-header :title="__('accounting.collections.title')" :subtitle="__('accounting.collections.monthly.subtitle')">
-        <x-ui.button variant="secondary" icon="download" wire:click="export" loading="export" class="hidden sm:inline-flex">{{ __('common.actions.export_csv') }}</x-ui.button>
+        <x-ui.button variant="secondary" icon="download" wire:click="export" loading="export" class="max-sm:hidden">{{ __('common.actions.export_csv') }}</x-ui.button>
         @if ($this->shareLink)
             <x-ui.button variant="secondary" icon="share-2" :href="$this->shareLink" target="_blank" rel="noopener">{{ __('accounting.collections.actions.share') }}</x-ui.button>
         @endif
@@ -43,7 +43,7 @@
                     </select>
                 @endif
                 @can('accounts.record')
-                    <x-ui.button variant="ghost" size="sm" icon="refresh-cw" wire:click="generate" loading="generate" class="hidden sm:ml-auto sm:inline-flex" title="{{ __('accounting.dues.help') }}">{{ __('accounting.collections.monthly.add_missing') }}</x-ui.button>
+                    <x-ui.button variant="ghost" size="sm" icon="refresh-cw" wire:click="generate" loading="generate" class="max-sm:hidden sm:ml-auto" title="{{ __('accounting.dues.help') }}">{{ __('accounting.collections.monthly.add_missing') }}</x-ui.button>
                 @endcan
             </x-ui.filter-bar>
             {{-- Phones: a simple list, name first, amount owed and one big Collect button. Larger screens: the table below. --}}

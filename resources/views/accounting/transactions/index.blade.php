@@ -3,18 +3,14 @@
         <x-slot:breadcrumbs>
             <a href="{{ route('jamaat.accounts.dashboard') }}" wire:navigate class="hover:text-ink">{{ __('accounting.title') }}</a> /
         </x-slot:breadcrumbs>
-        <x-ui.button variant="secondary" icon="download" wire:click="export" loading="export" class="hidden sm:inline-flex">{{ __('common.actions.export_csv') }}</x-ui.button>
+        <x-ui.button variant="secondary" icon="download" wire:click="export" loading="export" class="max-sm:hidden">{{ __('common.actions.export_csv') }}</x-ui.button>
         @can('accounts.record')
             <x-ui.button variant="secondary" icon="trending-down" :href="route('jamaat.accounts.expenses.create')" wire:navigate class="flex-1 justify-center sm:flex-none">{{ __('accounting.forms.expense') }}</x-ui.button>
             <x-ui.button icon="trending-up" :href="route('jamaat.accounts.income.create')" wire:navigate class="flex-1 justify-center sm:flex-none">{{ __('accounting.forms.income') }}</x-ui.button>
         @endcan
     </x-ui.page-header>
 
-    <div class="mb-3 sm:hidden">
-        <p class="text-xs text-ink-muted">{{ __('accounting.totals.net') }}</p>
-        <p class="tabular text-2xl font-semibold leading-tight text-ink">{{ money(bcsub($this->totals['income'], $this->totals['expense'], 2)) }}</p>
-        <p class="mt-0.5 text-xs text-ink-muted">{{ __('accounting.totals.income') }} <span class="text-brand-700">{{ money($this->totals['income']) }}</span> · {{ __('accounting.totals.expense') }} <span class="text-danger-700">{{ money($this->totals['expense']) }}</span></p>
-    </div>
+    <p class="mb-3 text-sm text-ink-muted sm:hidden">{{ __('accounting.totals.income') }} <span class="font-semibold text-brand-700">{{ money($this->totals['income']) }}</span> · {{ __('accounting.totals.expense') }} <span class="font-semibold text-danger-700">{{ money($this->totals['expense']) }}</span></p>
     <div class="mb-4 hidden grid-cols-3 gap-3 sm:grid">
         <x-ui.stat :label="__('accounting.totals.income')" :value="money($this->totals['income'])" icon="trending-up" />
         <x-ui.stat :label="__('accounting.totals.expense')" :value="money($this->totals['expense'])" icon="trending-down" tone="gold" />
@@ -24,16 +20,16 @@
     <x-ui.card :padded="false">
         <x-ui.filter-bar>
             <x-ui.search :placeholder="__('accounting.transactions.search_placeholder')" class="min-w-0 flex-1 sm:min-w-[220px]" />
-            <select wire:model.live="period" class="control w-auto shrink-0" aria-label="{{ __('common.labels.period') }}">
+            <div x-data="{ more: false }" class="contents">
+            <button type="button" class="control flex w-auto shrink-0 items-center gap-1.5 sm:hidden" x-on:click="more = ! more"><x-ui.icon name="sliders-horizontal" class="size-4" />{{ __('common.actions.filters') }}</button>
+            <div :class="more ? 'grid' : 'hidden'" class="w-full grid-cols-2 gap-2 sm:contents">
+            <select wire:model.live="period" class="control w-auto col-span-2 sm:col-span-1" aria-label="{{ __('common.labels.period') }}">
                 @foreach (\App\Core\Support\Period::OPTIONS as $option)<option value="{{ $option }}">{{ __('common.periods.'.$option) }}</option>@endforeach
             </select>
             @if ($period === 'custom')
                 <input type="date" wire:model.live="from" class="control w-auto" aria-label="{{ __('common.labels.from') }}">
                 <input type="date" wire:model.live="to" class="control w-auto" aria-label="{{ __('common.labels.to') }}">
             @endif
-            <div x-data="{ more: false }" class="contents">
-            <button type="button" class="control flex w-auto shrink-0 items-center gap-1.5 sm:hidden" x-on:click="more = ! more"><x-ui.icon name="sliders-horizontal" class="size-4" />{{ __('common.actions.filters') }}</button>
-            <div :class="more ? 'grid' : 'hidden'" class="w-full grid-cols-2 gap-2 sm:contents">
             <select wire:model.live="type" class="control w-auto" aria-label="{{ __('common.labels.type') }}">
                 <option value="">{{ __('accounting.filters.all_types') }}</option>
                 @foreach (\App\Modules\Accounting\Enums\TransactionType::options() as $v => $l)<option value="{{ $v }}">{{ $l }}</option>@endforeach

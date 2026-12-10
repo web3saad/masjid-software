@@ -4,14 +4,14 @@
         <x-slot:breadcrumbs>
             <a href="{{ route('jamaat.collections.index') }}" wire:navigate class="hover:text-ink">{{ __('accounting.collections.special.title') }}</a> /
         </x-slot:breadcrumbs>
-        <x-ui.button variant="secondary" icon="download" wire:click="export" loading="export" class="hidden sm:inline-flex">{{ __('common.actions.export_csv') }}</x-ui.button>
+        <x-ui.button variant="secondary" icon="download" wire:click="export" loading="export" class="max-sm:hidden">{{ __('common.actions.export_csv') }}</x-ui.button>
         @if ($c->isOpen() && $this->shareLink)
             <x-ui.button variant="secondary" icon="share-2" :href="$this->shareLink" target="_blank" rel="noopener">{{ __('accounting.collections.actions.share') }}</x-ui.button>
         @endif
         @can('accounts.record')
             @if ($c->isOpen())
-                <x-ui.button variant="ghost" icon="user-plus" wire:click="addHouseholds" loading="addHouseholds" class="hidden sm:inline-flex">{{ __('accounting.collections.actions.add_households') }}</x-ui.button>
-                <x-ui.button variant="ghost" icon="lock" wire:click="setOpen(false)" wire:confirm="{{ __('accounting.collections.special.close_confirm') }}" class="hidden sm:inline-flex">{{ __('accounting.collections.actions.close') }}</x-ui.button>
+                <x-ui.button variant="ghost" icon="user-plus" wire:click="addHouseholds" loading="addHouseholds" class="max-sm:hidden">{{ __('accounting.collections.actions.add_households') }}</x-ui.button>
+                <x-ui.button variant="ghost" icon="lock" wire:click="setOpen(false)" wire:confirm="{{ __('accounting.collections.special.close_confirm') }}" class="max-sm:hidden">{{ __('accounting.collections.actions.close') }}</x-ui.button>
             @else
                 <x-ui.button variant="ghost" icon="lock-open" wire:click="setOpen(true)">{{ __('accounting.collections.actions.reopen') }}</x-ui.button>
             @endif
