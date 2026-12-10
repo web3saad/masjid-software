@@ -17,9 +17,9 @@ return [
     'reverse_help' => 'A reversal posts an equal and opposite entry. The original stays in the books, marked as cancelled.',
 
     'forms' => [
-        'income' => 'Record income',
-        'expense' => 'Record expense',
-        'transfer' => 'Record transfer',
+        'income' => 'Add income',
+        'expense' => 'Add expense',
+        'transfer' => 'Add transfer',
     ],
 
     'fields' => [
