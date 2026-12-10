@@ -19,7 +19,7 @@
     @enderror
 
     <div wire:loading.class="opacity-60" wire:target="period,from,to" class="space-y-6 transition-opacity">
-        <p class="-mt-3 text-xs text-ink-muted">{{ __('dashboard.jamaat.showing_period', ['range' => $rangeLabel]) }}</p>
+        <p class="-mt-3 text-xs text-ink-muted max-sm:hidden">{{ __('dashboard.jamaat.showing_period', ['range' => $rangeLabel]) }}</p>
 
         {{-- Community --}}
         <div class="grid grid-cols-2 gap-3 md:grid-cols-2">
@@ -28,15 +28,27 @@
         </div>
 
         {{-- Money + pending --}}
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <x-ui.stat :label="__('dashboard.jamaat.balance')" :value="money($stats['balance'])" :hint="__('dashboard.jamaat.all_funds')" icon="landmark" class="col-span-2 sm:order-last sm:col-span-1" />
             <x-ui.stat :label="__('dashboard.jamaat.income')" :value="money($stats['income'])" :hint="__('dashboard.jamaat.in_period')" icon="trending-up" />
             <x-ui.stat :label="__('dashboard.jamaat.expenses')" :value="money($stats['expense'])" :hint="__('dashboard.jamaat.in_period')" icon="trending-down" tone="gold" />
-            <x-ui.stat :label="__('dashboard.jamaat.balance')" :value="money($stats['balance'])" :hint="__('dashboard.jamaat.all_funds')" icon="landmark" />
         </div>
+
+        {{-- Phones: quick actions as simple boxes, right under the figures. --}}
+        @if ($this->quickActions !== [])
+            <div class="grid grid-cols-2 gap-2 md:hidden">
+                @foreach ($this->quickActions as $action)
+                    <a href="{{ route($action['route']) }}" wire:navigate class="flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-2 py-3 text-center active:bg-brand-50">
+                        <x-ui.icon :name="$action['icon']" class="size-6 text-brand-700" />
+                        <span class="text-sm font-medium leading-tight text-ink">{{ __($action['label']) }}</span>
+                    </a>
+                @endforeach
+            </div>
+        @endif
 
         <div class="grid gap-6 xl:grid-cols-3">
             {{-- Chart --}}
-            <x-ui.card :title="__('dashboard.jamaat.chart_title')" class="xl:col-span-2">
+            <x-ui.card :title="__('dashboard.jamaat.chart_title')" class="max-md:hidden xl:col-span-2">
                 <x-slot:actions>
                     <div class="inline-flex rounded-md border border-line-strong p-0.5 text-xs" role="tablist">
                         @foreach (['monthly', 'yearly'] as $mode)
@@ -81,7 +93,18 @@
                 @if ($transactions->isEmpty())
                     <x-ui.empty-state compact icon="wallet" :title="__('dashboard.jamaat.no_transactions')" />
                 @else
-                    <x-ui.table>
+                    <ul class="divide-y divide-line md:hidden">
+                        @foreach ($transactions as $transaction)
+                            <li wire:key="txm-{{ $transaction->id }}" class="flex items-start gap-3 px-4 py-3">
+                                <div class="min-w-0 flex-1">
+                                    <p class="truncate text-base font-medium text-ink">{{ $transaction->categoryName() ?? $transaction->type->label() }}</p>
+                                    <p class="truncate text-xs text-ink-subtle">{{ $transaction->transaction_date->translatedFormat('d M') }}@if ($transaction->status->value !== 'posted') · {{ $transaction->status->label() }}@endif</p>
+                                </div>
+                                <p @class(['tabular shrink-0 text-base font-semibold', 'text-brand-700' => $transaction->type->value === 'income', 'text-danger-700' => $transaction->type->value === 'expense'])>{{ $transaction->type->value === 'expense' ? '−' : '' }}{{ money($transaction->amount) }}</p>
+                            </li>
+                        @endforeach
+                    </ul>
+                    <x-ui.table class="max-md:hidden">
                         <x-slot:head>
                             <x-ui.th>{{ __('common.labels.date') }}</x-ui.th>
                             <x-ui.th>{{ __('dashboard.jamaat.description') }}</x-ui.th>
@@ -108,7 +131,7 @@
             {{-- Quick actions + upcoming events --}}
             <div class="space-y-6">
                 @if ($this->quickActions !== [])
-                    <x-ui.card :title="__('dashboard.quick.title')">
+                    <x-ui.card :title="__('dashboard.quick.title')" class="max-md:hidden">
                         <div class="grid gap-2">
                             @foreach ($this->quickActions as $action)
                                 <x-ui.button variant="secondary" :href="route($action['route'])" :icon="$action['icon']" class="w-full justify-start" wire:navigate>{{ __($action['label']) }}</x-ui.button>
@@ -140,7 +163,7 @@
             </div>
         </div>
 
-        <div class="grid gap-6 xl:grid-cols-2">
+        <div class="grid gap-6 max-md:hidden xl:grid-cols-2">
             {{-- Recent registrations --}}
             <x-ui.card :title="__('dashboard.jamaat.recent_registrations')" :padded="false">
                 @if ($residents->isEmpty())
