@@ -1,22 +1,21 @@
 <div>
-    <x-ui.page-header :title="__('marriages.title')" :subtitle="__('marriages.subtitle')">
+    <x-ui.page-header :title="__('marriages.title')" :subtitle="__('marriages.subtitle')" compact>
         <x-ui.button variant="secondary" icon="download" wire:click="export" loading="export" class="max-sm:hidden">{{ __('common.actions.export_csv') }}</x-ui.button>
         @can('marriage.manage')
             <x-ui.button :href="route('jamaat.marriages.create')" wire:navigate icon="plus">{{ __('marriages.actions.create') }}</x-ui.button>
         @endcan
     </x-ui.page-header>
 
-    <p class="mb-3 text-sm text-ink-muted sm:hidden">{{ __('marriages.stats.open') }} <span class="font-semibold text-ink">{{ num($this->counts['open']) }}</span> · {{ __('marriages.stats.approved') }} <span class="font-semibold text-ink">{{ num($this->counts['approved']) }}</span></p>
-    <div class="mb-6 hidden gap-4 sm:grid sm:grid-cols-3">
-        <x-ui.stat :label="__('marriages.stats.open')" :value="num($this->counts['open'])" icon="hourglass" tone="warning" />
-        <x-ui.stat :label="__('marriages.stats.approved')" :value="num($this->counts['approved'])" icon="circle-check" />
-        <x-ui.stat :label="__('marriages.stats.completed_year')" :value="num($this->counts['completed_year'])" icon="heart-handshake" />
+    <div class="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4">
+        <x-ui.stat :label="__('marriages.stats.open')" :value="num($this->counts['open'])" icon="hourglass" tone="warning" tinted />
+        <x-ui.stat :label="__('marriages.stats.approved')" :value="num($this->counts['approved'])" icon="circle-check" tone="brand" tinted />
+        <x-ui.stat :label="__('marriages.stats.completed_year')" :value="num($this->counts['completed_year'])" icon="heart-handshake" tone="info" tinted class="max-sm:hidden" />
     </div>
 
     <x-ui.card :padded="false">
         <x-ui.filter-bar class="max-sm:grid max-sm:grid-cols-2">
             <x-ui.search :placeholder="__('marriages.search_placeholder')" class="min-w-0 max-sm:col-span-2" />
-            <select wire:model.live="status" class="control w-auto" aria-label="{{ __('common.labels.status') }}">
+            <select wire:model.live="status" class="control w-auto max-sm:col-span-2" aria-label="{{ __('common.labels.status') }}">
                 <option value="">{{ __('common.labels.all_statuses') }}</option>
                 <option value="open">{{ __('marriages.filters.open') }}</option>
                 @foreach (\App\Modules\Marriage\Enums\MarriageStatus::options() as $value => $label)
