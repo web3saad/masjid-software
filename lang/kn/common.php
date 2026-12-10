@@ -13,6 +13,8 @@ return [
         'search' => 'ಹುಡುಕಿ',
         'clear_filters' => 'ಫಿಲ್ಟರ್ ತೆರವುಗೊಳಿಸಿ',
         'filters' => 'Filters',
+        'show_more' => 'More details',
+        'show_less' => 'Show less',
         'copy' => 'ನಕಲಿಸಿ',
         'show_password' => 'ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ',
         'hide_password' => 'ಪಾಸ್‌ವರ್ಡ್ ಮರೆಮಾಡಿ',

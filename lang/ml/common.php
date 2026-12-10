@@ -13,6 +13,8 @@ return [
         'search' => 'തിരയുക',
         'clear_filters' => 'ഫിൽട്ടറുകൾ നീക്കുക',
         'filters' => 'Filters',
+        'show_more' => 'More details',
+        'show_less' => 'Show less',
         'copy' => 'പകർത്തുക',
         'show_password' => 'പാസ്‌വേഡ് കാണിക്കുക',
         'hide_password' => 'പാസ്‌വേഡ് മറയ്ക്കുക',

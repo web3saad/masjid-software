@@ -12,6 +12,8 @@ return [
         'search' => 'Search',
         'clear_filters' => 'Clear filters',
         'filters' => 'Filters',
+        'show_more' => 'More details',
+        'show_less' => 'Show less',
         'copy' => 'Copy',
         'show_password' => 'Show password',
         'hide_password' => 'Hide password',
