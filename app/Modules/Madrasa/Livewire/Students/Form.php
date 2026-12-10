@@ -20,29 +20,18 @@ class Form extends Component
 {
     use HasToasts;
 
-    public const FIELDS = ['admission_date', 'guardian_name', 'guardian_relation', 'guardian_mobile', 'previous_institution', 'notes'];
+    public const FIELDS = ['admission_date'];
 
-    public const PERSON_FIELDS = ['full_name', 'full_name_local', 'gender', 'date_of_birth', 'father_name', 'mobile', 'address'];
+    public const PERSON_FIELDS = ['full_name', 'gender', 'date_of_birth', 'father_name', 'mobile'];
 
     #[Locked]
     public ?int $studentId = null;
 
     public array $person = [
-        'full_name' => '', 'full_name_local' => '', 'gender' => 'male', 'date_of_birth' => '',
-        'father_name' => '', 'mobile' => '', 'address' => '',
+        'full_name' => '', 'gender' => 'male', 'date_of_birth' => '', 'father_name' => '', 'mobile' => '',
     ];
 
     public string $admission_date = '';
-
-    public string $guardian_name = '';
-
-    public string $guardian_relation = '';
-
-    public string $guardian_mobile = '';
-
-    public string $previous_institution = '';
-
-    public string $notes = '';
 
     public ?int $division_id = null;
 
@@ -78,18 +67,11 @@ class Form extends Component
     {
         $rules = [
             'person.full_name' => ['required', 'string', 'max:150'],
-            'person.full_name_local' => ['nullable', 'string', 'max:150'],
             'person.gender' => ['required', Rule::enum(Gender::class)],
             'person.date_of_birth' => ['nullable', 'date', 'before:today'],
             'person.father_name' => ['nullable', 'string', 'max:150'],
             'person.mobile' => ['nullable', 'regex:/^[6-9]\d{9}$/'],
-            'person.address' => ['nullable', 'string', 'max:255'],
             'admission_date' => ['required', 'date', 'before_or_equal:today'],
-            'guardian_name' => ['nullable', 'string', 'max:150'],
-            'guardian_relation' => ['nullable', 'string', 'max:40'],
-            'guardian_mobile' => ['nullable', 'regex:/^[6-9]\d{9}$/'],
-            'previous_institution' => ['nullable', 'string', 'max:150'],
-            'notes' => ['nullable', 'string', 'max:2000'],
         ];
 
         return $this->studentId ? $rules : $rules + ['division_id' => ['nullable', 'integer', 'exists:divisions,id']];
@@ -100,7 +82,6 @@ class Form extends Component
         return [
             'person.full_name' => __('residents.fields.full_name'),
             'person.mobile' => __('residents.fields.mobile'),
-            'guardian_mobile' => __('madrasa.students.guardian_mobile'),
         ];
     }
 
@@ -119,6 +100,9 @@ class Form extends Component
 
             return $this->redirectRoute('madrasa.students.show', $student, navigate: true);
         }
+
+        // Reports and ID cards read the guardian fields; for a new student the father and the mobile serve as the contact.
+        $data += ['guardian_name' => $person['father_name'], 'guardian_relation' => $person['father_name'] ? 'father' : null, 'guardian_mobile' => $person['mobile']];
 
         try {
             $student = $service->admit($person, $data, $this->division_id ? Division::findOrFail($this->division_id) : null);

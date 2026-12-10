@@ -121,13 +121,15 @@ it('admits a student straight from the admission form without touching the perso
         ->set('person.full_name', 'Yusuf Ali')
         ->set('person.gender', 'male')
         ->set('person.father_name', 'Ali')
+        ->set('person.mobile', '9876543210')
         ->set('division_id', $this->m['division']->id)
-        ->set('guardian_name', 'Father')
         ->call('save')
         ->assertHasNoErrors();
 
     $student = Student::sole();
     expect($student->full_name)->toBe('Yusuf Ali')
+        ->and($student->guardian_name)->toBe('Ali')
+        ->and($student->guardian_mobile)->toBe('9876543210')
         ->and($student->resident_id)->toBeNull()
         ->and(Resident::count())->toBe(0)
         ->and($student->enrollments()->value('division_id'))->toBe($this->m['division']->id);
