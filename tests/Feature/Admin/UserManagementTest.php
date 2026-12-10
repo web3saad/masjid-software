@@ -5,6 +5,12 @@ use App\Models\User;
 use App\Modules\Admin\Livewire\Users\Form;
 use App\Modules\Admin\Livewire\Users\Index;
 use App\Modules\Admin\Livewire\Users\Show;
+use App\Modules\Madrasa\Academics\Models\Subject;
+use App\Modules\Madrasa\Academics\Services\AcademicService;
+use App\Modules\Madrasa\Teachers\Models\TeacherClassAssignment;
+use App\Modules\Madrasa\Teachers\Models\TeacherSubjectAssignment;
+use App\Modules\Madrasa\Teachers\Services\TeacherService;
+use Database\Seeders\ReferenceDataSeeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
@@ -14,29 +20,56 @@ beforeEach(function () {
     $this->actingAs($this->admin);
 });
 
-it('creates a teacher account with a one-time temporary password', function () {
-    $component = Livewire::test(Form::class)
+it('creates a teacher account with the password the admin chose, no forced change', function () {
+    Livewire::test(Form::class)
         ->set('name', 'Ustad Ahmed')
         ->set('username', '  Ahmed.Ustad ')
-        ->set('email', '')
         ->set('role', 'teacher')
+        ->set('password', 'Madrasa2026x')
+        ->set('password_confirmation', 'Madrasa2026x')
         ->set('locale', 'ml')
         ->call('save')
-        ->assertHasNoErrors();
+        ->assertHasNoErrors()
+        ->assertRedirect();
 
     $user = User::where('username', 'ahmed.ustad')->firstOrFail();
-    $temporary = $component->get('temporaryPassword');
 
-    expect($temporary)->toHaveLength(12)
-        ->and(Hash::check($temporary, $user->password))->toBeTrue()
-        ->and($user->must_change_password)->toBeTrue()
+    expect(Hash::check('Madrasa2026x', $user->password))->toBeTrue()
+        ->and($user->must_change_password)->toBeFalse()
         ->and($user->isTeacher())->toBeTrue()
+        ->and($user->teacher)->not->toBeNull()
+        ->and($user->teacher->resident->full_name)->toBe('Ustad Ahmed')
         ->and($user->locale)->toBe('ml')
         ->and($user->email)->toBeNull();
 
-    $component->assertSee($temporary);
     expect(AuditLog::where('event', 'created')->where('auditable_type', 'user')->where('auditable_id', $user->id)->value('new_values'))
-        ->not->toHaveKey('password', $temporary);
+        ->not->toHaveKey('password', 'Madrasa2026x');
+});
+
+it('assigns the chosen classes to a new teacher, keeping other teachers\' assignments', function () {
+    $m = madrasaSetup();
+    (new ReferenceDataSeeder)->run();
+    $subjects = Subject::query()->orderBy('sort_order')->limit(2)->get();
+    foreach ($subjects as $i => $s) {
+        app(AcademicService::class)->setClassSubject($m['year']->id, $m['class']->id, $s->id, '100', '35', $i);
+    }
+    $service = app(TeacherService::class);
+    $existing = $service->create(['full_name' => 'Old Teacher', 'gender' => 'male'], ['joining_date' => now()->toDateString()]);
+    $service->assignClass($existing, $m['division'], true);
+    $service->assignSubject($existing, $m['division'], $subjects[0]->id);
+
+    Livewire::test(Form::class)
+        ->set('name', 'Ustad Bilal')->set('username', 'bilal')->set('role', 'teacher')
+        ->set('password', 'Madrasa2026x')->set('password_confirmation', 'Madrasa2026x')
+        ->set('divisionIds', [(string) $m['division']->id])
+        ->call('save')->assertHasNoErrors();
+
+    $teacher = User::where('username', 'bilal')->sole()->teacher;
+
+    expect($teacher->assignedDivisionIds($m['year']))->toBe([$m['division']->id])
+        ->and(TeacherClassAssignment::where('teacher_id', $teacher->id)->value('is_class_teacher'))->toBeFalse()
+        ->and(TeacherSubjectAssignment::where('division_id', $m['division']->id)->where('subject_id', $subjects[0]->id)->value('teacher_id'))->toBe($existing->id)
+        ->and(TeacherSubjectAssignment::where('division_id', $m['division']->id)->where('subject_id', $subjects[1]->id)->value('teacher_id'))->toBe($teacher->id);
 });
 
 it('validates new accounts', function () {
@@ -45,15 +78,24 @@ it('validates new accounts', function () {
     Livewire::test(Form::class)
         ->set('name', '')
         ->set('username', 'taken')
-        ->set('email', 'not-an-email')
+        ->set('password', 'short')
+        ->set('password_confirmation', 'different')
         ->call('save')
-        ->assertHasErrors(['name' => 'required', 'username' => 'unique', 'email' => 'email']);
+        ->assertHasErrors(['name' => 'required', 'username' => 'unique', 'password']);
 
     Livewire::test(Form::class)
         ->set('name', 'X')
         ->set('username', 'bad name!')
         ->call('save')
-        ->assertHasErrors(['username' => 'regex']);
+        ->assertHasErrors(['username' => 'regex', 'password' => 'required']);
+});
+
+it('keeps an existing email when an account is edited', function () {
+    $teacher = User::factory()->teacher()->create(['email' => 'kept@example.com']);
+
+    Livewire::test(Form::class, ['user' => $teacher])->set('name', 'Renamed')->call('save')->assertHasNoErrors();
+
+    expect($teacher->fresh()->email)->toBe('kept@example.com')->and($teacher->fresh()->name)->toBe('Renamed');
 });
 
 it('lists, searches and filters users', function () {
@@ -114,14 +156,13 @@ it('refuses to deactivate the last admin (yourself)', function () {
     expect($this->admin->fresh()->is_active)->toBeTrue();
 });
 
-it('saves grantable extra permissions and rejects tampered ones', function () {
+it('gives teachers the head-teacher permissions through the role and refuses extra ones', function () {
     $teacher = User::factory()->teacher()->create();
     $this->confirmPassword();
 
-    Livewire::test(Show::class, ['user' => $teacher])
-        ->set('extraPermissions', ['results.publish', 'marks.unlock'])
-        ->call('savePermissions');
-    expect($teacher->fresh()->can('marks.unlock'))->toBeTrue();
+    foreach (['attendance.correct', 'marks.unlock', 'results.publish', 'results.principal_remarks'] as $permission) {
+        expect($teacher->can($permission))->toBeTrue();
+    }
 
     // A forged request trying to slip in a Jamaat permission is refused.
     Livewire::test(Show::class, ['user' => $teacher])

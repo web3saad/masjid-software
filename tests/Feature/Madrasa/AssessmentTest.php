@@ -85,17 +85,15 @@ it('keeps teachers out of other divisions and future dates', function () {
     $this->actingAs($teacher)->get(route('madrasa.attendance.sheet', ['division' => $other, 'date' => now()->toDateString()]))->assertForbidden();
 });
 
-it('closes the edit window for teachers and requires a reason for admin corrections', function () {
+it('lets teachers correct past attendance in their own divisions only, and requires a reason for corrections', function () {
     [$id] = enrolled($this->m, 1);
     $teacher = teacherFor($this->m['division']);
     $service = app(AttendanceService::class);
     $yesterday = CarbonImmutable::yesterday();
+    $other = Division::create(['academic_year_id' => $this->m['year']->id, 'class_id' => $this->m['class']->id, 'name' => 'Z']);
 
-    expect($service->access($teacher, $this->m['division'], $yesterday))->toBe('window');
-
-    app(Settings::class)->set('madrasa.attendance_edit_days', 1);
-    expect($service->access($teacher, $this->m['division'], $yesterday))->toBe('ok');
-    app(Settings::class)->set('madrasa.attendance_edit_days', 0);
+    expect($service->access($teacher, $this->m['division'], $yesterday))->toBe('ok')
+        ->and($service->access($teacher, $other, $yesterday))->toBe('not_assigned');
 
     $service->save($this->admin, $this->m['division'], CarbonImmutable::today()->subDays(3), 1, [$id => 'present']);
 
@@ -170,9 +168,10 @@ it('lets only the subject teacher enter marks, within range, and locks them on s
 
     expect($marks->status($es, $this->m['division']))->toBe('submitted')
         ->and(fn () => $marks->save($teacher, $es, $this->m['division'], [$ids[0] => ['marks' => '60'], $ids[1] => ['absent' => true]]))->toThrow(BusinessRuleException::class)
-        ->and(fn () => $marks->unlock($teacher, $es, $this->m['division'], 'typo'))->toThrow(BusinessRuleException::class);
+        ->and(fn () => $marks->unlock($teacher, $es, $this->m['division'], ''))->toThrow(BusinessRuleException::class)
+        ->and(fn () => $marks->unlock($teacher, $otherEs, $this->m['division'], 'Not my subject'))->toThrow(BusinessRuleException::class);
 
-    $marks->unlock($this->admin, $es, $this->m['division'], 'Typo in roll 1');
+    $marks->unlock($teacher, $es, $this->m['division'], 'Typo in roll 1');
     expect($marks->status($es, $this->m['division']))->toBe('draft');
 
     $this->get(route('madrasa.marks.entry', ['exam' => $x['exam'], 'division' => $this->m['division'], 'subject' => $otherEs->subject_id]))->assertForbidden();

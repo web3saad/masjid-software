@@ -31,7 +31,7 @@ class Picker extends Component
     #[Computed]
     public function divisions(): Collection
     {
-        $scope = TeacherScope::divisionIds(auth()->user(), 'attendance.correct');
+        $scope = TeacherScope::divisionIds(auth()->user(), 'students.view');
 
         return Division::query()->with('madrasaClass')
             ->where('academic_year_id', AcademicYear::current()?->id)

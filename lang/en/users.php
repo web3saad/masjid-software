@@ -15,6 +15,9 @@ return [
         'locale' => 'Preferred language',
         'last_login' => 'Last sign-in',
         'temporary_password' => 'Temporary password',
+        'password' => 'Password',
+        'password_confirmation' => 'Confirm password',
+        'classes' => 'Classes',
         'password_status' => 'Password',
     ],
 
@@ -24,6 +27,9 @@ return [
         'teacher_role' => 'Teachers can only see their assigned Madrasa classes, students, attendance and marks. They can never see Jamaat finance, households, marriage or welfare records.',
         'admin_role' => 'Jamaat administrators have full access to Jamaat and Madrasa administration, user management and settings.',
         'temporary_password' => 'A temporary password is generated. The user must change it at first sign-in.',
+        'password_share' => 'Share the username and password with the user. They sign in with it directly and can change it later from their profile.',
+        'classes' => 'The teacher is assigned to these classes. They become class teacher where there is none yet, and take the subjects that have no teacher yet.',
+        'no_classes' => 'No classes in the current academic year yet. Classes can be assigned later from the division page.',
     ],
 
     'filters' => [

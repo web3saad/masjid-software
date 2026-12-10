@@ -41,7 +41,7 @@ class AttendanceService
             return 'closed_year';
         }
 
-        if (! TeacherScope::allowsDivision($user, 'attendance.correct', $division->id)) {
+        if (! TeacherScope::allowsDivision($user, 'students.view', $division->id)) {
             return 'not_assigned';
         }
 

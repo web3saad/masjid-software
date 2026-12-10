@@ -40,14 +40,14 @@ it('never lets a teacher receive a Jamaat or system permission', function (strin
     expect($teacher->fresh()->can($permission))->toBeFalse();
 })->with(['accounts.approve', 'households.view', 'welfare.confidential', 'users.manage', 'settings.manage']);
 
-it('lets an admin grant a teacher a grantable Madrasa permission, and audits it', function () {
-    $admin = User::factory()->admin()->create();
+it('gives every teacher the Madrasa head-teacher permissions through the role', function () {
     $teacher = User::factory()->teacher()->create();
 
-    app(PermissionAssignmentService::class)->syncExtraPermissions($teacher, ['results.publish'], $admin);
+    foreach (['attendance.correct', 'marks.unlock', 'results.publish', 'results.principal_remarks'] as $permission) {
+        expect($teacher->can($permission))->toBeTrue();
+    }
 
-    expect($teacher->fresh()->can('results.publish'))->toBeTrue()
-        ->and(AuditLog::where('event', 'permissions_changed')->where('auditable_id', $teacher->id)->exists())->toBeTrue();
+    expect($teacher->getDirectPermissions())->toBeEmpty();
 });
 
 it('protects the last active administrator', function () {
@@ -72,7 +72,7 @@ it('does not let users deactivate themselves or change their own role', function
 it('clears extra permissions when a role changes', function () {
     $admin = User::factory()->admin()->create();
     $teacher = User::factory()->teacher()->create();
-    app(PermissionAssignmentService::class)->syncExtraPermissions($teacher, ['marks.unlock'], $admin);
+    $teacher->givePermissionTo('marks.unlock'); // a direct grant left over from before
 
     app(PermissionAssignmentService::class)->changeRole($teacher, Role::JamaatAdmin, $admin);
 

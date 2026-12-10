@@ -19,23 +19,26 @@ class UserAccountService
     ) {}
 
     /**
-     * Create an account with a one-time temporary password.
+     * Create an account. With a password chosen by the admin, the user signs in with it directly;
+     * without one, a one-time temporary password is generated and must be changed at first sign-in.
      *
-     * @param  array{name: string, username: string, email?: ?string, locale?: string}  $data
-     * @return array{0: User, 1: string} the user and the temporary password (shown once)
+     * @param  array{name: string, username: string, email?: ?string, locale?: string, password?: ?string}  $data
+     * @return array{0: User, 1: string} the user and the password
      */
     public function create(array $data, Role $role): array
     {
-        $temporary = $this->temporaryPassword();
+        $chosen = filled($data['password'] ?? null);
+        $password = $chosen ? $data['password'] : $this->temporaryPassword();
 
-        $user = DB::transaction(function () use ($data, $role, $temporary): User {
+        $user = DB::transaction(function () use ($data, $role, $password, $chosen): User {
             $user = User::create([
                 'name' => $data['name'],
                 'username' => $data['username'],
                 'email' => $data['email'] ?? null,
                 'locale' => $data['locale'] ?? config('app.locale'),
-                'password' => $temporary,
-                'must_change_password' => true,
+                'password' => $password,
+                'must_change_password' => ! $chosen,
+                'password_changed_at' => $chosen ? now() : null,
                 'is_active' => true,
             ]);
 
@@ -45,10 +48,12 @@ class UserAccountService
             return $user;
         });
 
-        return [$user, $temporary];
+        return [$user, $password];
     }
 
     /**
+     * An email is only changed when one is passed; the admin user form no longer asks for it.
+     *
      * @param  array{name: string, username: string, email?: ?string, locale: string}  $data
      */
     public function update(User $user, array $data): User
@@ -56,9 +61,8 @@ class UserAccountService
         $user->fill([
             'name' => $data['name'],
             'username' => $data['username'],
-            'email' => $data['email'] ?? null,
             'locale' => $data['locale'],
-        ])->save();
+        ] + (array_key_exists('email', $data) ? ['email' => $data['email']] : []))->save();
 
         return $user;
     }

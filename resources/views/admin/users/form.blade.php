@@ -5,81 +5,74 @@
         </x-slot:breadcrumbs>
     </x-ui.page-header>
 
-    @if ($temporaryPassword)
-        {{-- Shown exactly once, right after the account is created. --}}
-        <x-ui.card>
-            <div class="flex gap-4">
-                <span class="grid size-10 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700">
-                    <x-ui.icon name="circle-check" class="size-5" />
-                </span>
-                <div class="min-w-0 flex-1">
-                    <h2 class="text-[15px] font-semibold text-ink">{{ __('users.created.title', ['name' => $name]) }}</h2>
-                    <p class="mt-1 text-ink-muted">{{ __('users.created.text') }}</p>
+    <x-ui.card>
+        <form wire:submit="save" class="space-y-5" x-data="dirtyForm" novalidate>
+            <div class="grid gap-5 sm:grid-cols-2">
+                <x-form.field :label="__('users.fields.name')" for="name" required class="sm:col-span-2">
+                    <x-form.input name="name" wire:model="name" autocomplete="off" required />
+                </x-form.field>
 
-                    <dl class="mt-4 grid gap-3 rounded-lg border border-line bg-surface-warm p-4 sm:grid-cols-2">
-                        <div>
-                            <dt class="text-xs text-ink-muted">{{ __('users.fields.username') }}</dt>
-                            <dd class="mt-0.5 font-mono text-sm font-semibold text-ink">{{ $username }}</dd>
-                        </div>
-                        <div x-data="copyable(@js($temporaryPassword))">
-                            <dt class="text-xs text-ink-muted">{{ __('users.fields.temporary_password') }}</dt>
-                            <dd class="mt-0.5 flex items-center gap-2">
-                                <span class="font-mono text-sm font-semibold tracking-wider text-ink">{{ $temporaryPassword }}</span>
-                                <button type="button" @click="copy()" class="rounded p-1 text-ink-subtle hover:text-ink" aria-label="{{ __('common.actions.copy') }}">
-                                    <x-ui.icon name="copy" class="size-4" x-show="!copied" />
-                                    <x-ui.icon name="check" class="size-4 text-brand-700" x-show="copied" x-cloak />
-                                </button>
-                            </dd>
-                        </div>
-                    </dl>
+                <x-form.field :label="__('users.fields.username')" for="username" :hint="__('users.hints.username')" required>
+                    <x-form.input name="username" wire:model.blur="username" autocomplete="off" autocapitalize="none" spellcheck="false" required />
+                </x-form.field>
 
-                    <x-ui.alert tone="warning" class="mt-4">{{ __('users.created.warning') }}</x-ui.alert>
-
-                    <div class="mt-5 flex flex-wrap gap-2">
-                        <x-ui.button :href="route('admin.users.show', $createdUserId)" wire:navigate>{{ __('users.actions.view_account') }}</x-ui.button>
-                        <x-ui.button variant="secondary" :href="route('admin.users.create')">{{ __('users.actions.create_another') }}</x-ui.button>
-                    </div>
-                </div>
-            </div>
-        </x-ui.card>
-    @else
-        <x-ui.card>
-            <form wire:submit="save" class="space-y-5" x-data="dirtyForm" novalidate>
-                <div class="grid gap-5 sm:grid-cols-2">
-                    <x-form.field :label="__('users.fields.name')" for="name" required class="sm:col-span-2">
-                        <x-form.input name="name" wire:model="name" autocomplete="off" required />
-                    </x-form.field>
-
-                    <x-form.field :label="__('users.fields.username')" for="username" :hint="__('users.hints.username')" required>
-                        <x-form.input name="username" wire:model.blur="username" autocomplete="off" autocapitalize="none" spellcheck="false" required />
-                    </x-form.field>
-
-                    <x-form.field :label="__('users.fields.email')" for="email" :hint="__('users.hints.email')">
-                        <x-form.input name="email" type="email" wire:model="email" autocomplete="off" />
-                    </x-form.field>
-
-                    <x-form.field :label="__('users.fields.role')" for="role" required>
-                        <x-form.select name="role" wire:model="role" :options="\App\Core\Auth\Role::options()" />
-                    </x-form.field>
-
-                    <x-form.field :label="__('users.fields.locale')" for="locale" required>
-                        <x-form.select name="locale" wire:model="locale" :options="config('app.supported_locales')" />
-                    </x-form.field>
-                </div>
-
-                <x-ui.alert tone="info">
-                    {{ $role === 'teacher' ? __('users.hints.teacher_role') : __('users.hints.admin_role') }}
-                </x-ui.alert>
+                <x-form.field :label="__('users.fields.role')" for="role" required>
+                    <x-form.select name="role" wire:model.live="role" :options="\App\Core\Auth\Role::options()" />
+                </x-form.field>
 
                 @if (! $userId)
-                    <p class="text-xs text-ink-muted">{{ __('users.hints.temporary_password') }}</p>
+                    <x-form.field :label="__('users.fields.password')" for="password" :hint="__('auth.password_change.rules')" required>
+                        <x-form.password name="password" wire:model="password" autocomplete="new-password" required />
+                    </x-form.field>
+
+                    <x-form.field :label="__('users.fields.password_confirmation')" for="password_confirmation" required>
+                        <x-form.password name="password_confirmation" wire:model="password_confirmation" autocomplete="new-password" required />
+                    </x-form.field>
                 @endif
 
-                <div class="flex flex-wrap justify-end gap-2 border-t border-line pt-4">
-                    <x-ui.button variant="secondary" :href="$userId ? route('admin.users.show', $userId) : route('admin.users.index')" wire:navigate>{{ __('common.actions.cancel') }}</x-ui.button>
-                    <x-ui.button type="submit" loading="save">{{ $userId ? __('common.actions.save') : __('users.actions.create') }}</x-ui.button>
+                <x-form.field :label="__('users.fields.locale')" for="locale" required>
+                    <x-form.select name="locale" wire:model="locale" :options="config('app.supported_locales')" />
+                </x-form.field>
+
+                @if (! $userId && $role === 'teacher')
+                    <x-form.field :label="__('residents.fields.gender')" for="gender" required>
+                        <x-form.select name="gender" wire:model="gender" :options="\App\Modules\Community\Enums\Gender::options()" />
+                    </x-form.field>
+                @endif
+            </div>
+
+            @if (! $userId && $role === 'teacher')
+                <div>
+                    <p class="text-sm font-medium text-ink">{{ __('users.fields.classes') }}</p>
+                    <p class="mt-0.5 text-xs text-ink-muted">{{ __('users.hints.classes') }}</p>
+                    @if ($this->divisions === [])
+                        <p class="mt-2 text-xs text-ink-subtle">{{ __('users.hints.no_classes') }}</p>
+                    @else
+                        <div class="mt-2 grid gap-2 sm:grid-cols-3">
+                            @foreach ($this->divisions as $id => $label)
+                                <label class="flex items-center gap-2 rounded-md border border-line px-3 py-2 text-sm" wire:key="div-{{ $id }}">
+                                    <input type="checkbox" wire:model="divisionIds" value="{{ $id }}" class="accent-brand-700">
+                                    <span>{{ $label }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                    @endif
+                    @error('divisionIds')<p class="mt-2 text-xs text-danger-700">{{ $message }}</p>@enderror
                 </div>
-            </form>
-        </x-ui.card>
-    @endif
+            @endif
+
+            <x-ui.alert tone="info">
+                {{ $role === 'teacher' ? __('users.hints.teacher_role') : __('users.hints.admin_role') }}
+            </x-ui.alert>
+
+            @if (! $userId)
+                <p class="text-xs text-ink-muted">{{ __('users.hints.password_share') }}</p>
+            @endif
+
+            <div class="flex flex-wrap justify-end gap-2 border-t border-line pt-4">
+                <x-ui.button variant="secondary" :href="$userId ? route('admin.users.show', $userId) : route('admin.users.index')" wire:navigate>{{ __('common.actions.cancel') }}</x-ui.button>
+                <x-ui.button type="submit" loading="save">{{ $userId ? __('common.actions.save') : __('users.actions.create') }}</x-ui.button>
+            </div>
+        </form>
+    </x-ui.card>
 </div>

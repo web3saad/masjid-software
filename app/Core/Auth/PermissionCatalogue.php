@@ -73,17 +73,16 @@ final class PermissionCatalogue
     public const TEACHER_DEFAULTS = [
         'madrasa.teach',
         'attendance.mark',
-        'marks.enter',
-        'madrasa.reports',
-    ];
-
-    /** May be granted to an individual teacher by an admin (e.g. a head teacher). */
-    public const TEACHER_GRANTABLE = [
         'attendance.correct',
+        'marks.enter',
         'marks.unlock',
         'results.publish',
         'results.principal_remarks',
+        'madrasa.reports',
     ];
+
+    /** May be granted to an individual teacher by an admin. Empty: every teacher permission comes with the role. */
+    public const TEACHER_GRANTABLE = [];
 
     /** Admin-role permissions: everything except the teacher's own workspace. */
     public static function adminPermissions(): array

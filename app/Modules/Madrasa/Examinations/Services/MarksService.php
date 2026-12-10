@@ -131,6 +131,11 @@ class MarksService
 
         $es->loadMissing('examination');
 
+        // Teachers reopen only the subjects they teach; exam managers may reopen any.
+        if (! $this->mayEnter($user, $es, $division)) {
+            throw BusinessRuleException::because('madrasa.marks.errors.cannot_unlock');
+        }
+
         if (in_array($es->examination->status, [ExamStatus::Published, ExamStatus::Archived], true)) {
             throw BusinessRuleException::because('madrasa.marks.errors.published');
         }

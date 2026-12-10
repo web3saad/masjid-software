@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Modules\Community\Enums\ResidentHistoryEvent;
 use App\Modules\Community\Models\Resident;
 use App\Modules\Community\Services\ResidentService;
+use App\Modules\Madrasa\Academics\Models\ClassSubject;
 use App\Modules\Madrasa\Academics\Models\Division;
 use App\Modules\Madrasa\Teachers\Enums\TeacherStatus;
 use App\Modules\Madrasa\Teachers\Models\Teacher;
@@ -76,6 +77,37 @@ class TeacherService
             $teacher->update(['user_id' => $user->id]);
 
             return $password;
+        });
+    }
+
+    /**
+     * For a teacher login made on the user screen: adds the person to the register (non-member),
+     * creates the teacher record linked to the login, and assigns the chosen divisions.
+     * In each division the teacher becomes class teacher if there is none yet, and takes the
+     * subjects that have no teacher yet; existing assignments of other teachers are kept.
+     *
+     * @param  list<int>  $divisionIds
+     */
+    public function createForUser(User $user, string $gender, array $divisionIds): Teacher
+    {
+        return DB::transaction(function () use ($user, $gender, $divisionIds): Teacher {
+            $teacher = $this->create(['full_name' => $user->name, 'gender' => $gender], ['joining_date' => now()->toDateString()]);
+            $teacher->update(['user_id' => $user->id]);
+
+            foreach (Division::query()->whereIn('id', $divisionIds)->get() as $division) {
+                $hasClassTeacher = TeacherClassAssignment::query()->where('division_id', $division->id)->where('is_class_teacher', true)->exists();
+                $this->assignClass($teacher, $division, ! $hasClassTeacher);
+
+                $taken = TeacherSubjectAssignment::query()->where('division_id', $division->id)->pluck('subject_id')->all();
+                $subjectIds = ClassSubject::query()->where('academic_year_id', $division->academic_year_id)
+                    ->where('class_id', $division->class_id)->whereNotIn('subject_id', $taken)->pluck('subject_id');
+
+                foreach ($subjectIds as $subjectId) {
+                    $this->assignSubject($teacher, $division, (int) $subjectId);
+                }
+            }
+
+            return $teacher;
         });
     }
 
