@@ -1,6 +1,6 @@
-<div>
+<div class="min-w-0 overflow-x-clip">
     <x-ui.page-header :title="__('accounting.collections.title')" :subtitle="__('accounting.collections.monthly.subtitle')">
-        <x-ui.button variant="secondary" icon="download" wire:click="export" loading="export">{{ __('common.actions.export_csv') }}</x-ui.button>
+        <x-ui.button variant="secondary" icon="download" wire:click="export" loading="export" class="hidden sm:inline-flex">{{ __('common.actions.export_csv') }}</x-ui.button>
         @if ($this->shareLink)
             <x-ui.button variant="secondary" icon="share-2" :href="$this->shareLink" target="_blank" rel="noopener">{{ __('accounting.collections.actions.share') }}</x-ui.button>
         @endif
@@ -13,7 +13,7 @@
             <x-ui.icon name="calendar" class="size-4 shrink-0 text-ink-muted" />
             <input type="month" wire:model.live="month" class="control w-full sm:w-auto" aria-label="{{ __('accounting.dues.month') }}">
         </label>
-        <p class="text-xs text-ink-muted sm:text-sm">{{ __('accounting.collections.monthly.help') }}</p>
+        <p class="hidden text-sm text-ink-muted sm:block">{{ __('accounting.collections.monthly.help') }}</p>
     </div>
 
     @include('accounting.collections.partials.receipt-banner')
@@ -32,51 +32,37 @@
 
         <x-ui.card :padded="false">
             <x-ui.filter-bar>
-                <x-ui.search :placeholder="__('households.search_placeholder')" class="w-full min-w-0 sm:min-w-[220px]" />
-                <select wire:model.live="status" class="control w-auto min-w-0 flex-1 sm:flex-none" aria-label="{{ __('common.labels.status') }}">
+                <x-ui.search :placeholder="__('households.search_placeholder')" class="min-w-0 flex-1 sm:min-w-[220px]" />
+                <select wire:model.live="status" class="control w-auto min-w-0 shrink-0" aria-label="{{ __('common.labels.status') }}">
                     @foreach (['pending', 'paid', 'waived', 'all'] as $s)<option value="{{ $s }}">{{ __('accounting.collections.filters.'.$s) }}</option>@endforeach
                 </select>
                 @if ($this->areas)
-                    <select wire:model.live="area" class="control w-auto min-w-0 flex-1 sm:flex-none" aria-label="{{ __('households.fields.area') }}">
+                    <select wire:model.live="area" class="control hidden w-auto min-w-0 sm:block" aria-label="{{ __('households.fields.area') }}">
                         <option value="">{{ __('households.filters.all_areas') }}</option>
                         @foreach ($this->areas as $id => $name)<option value="{{ $id }}">{{ $name }}</option>@endforeach
                     </select>
                 @endif
                 @can('accounts.record')
-                    <x-ui.button variant="ghost" size="sm" icon="refresh-cw" wire:click="generate" loading="generate" class="w-full justify-center sm:ml-auto sm:w-auto" title="{{ __('accounting.dues.help') }}">{{ __('accounting.collections.monthly.add_missing') }}</x-ui.button>
+                    <x-ui.button variant="ghost" size="sm" icon="refresh-cw" wire:click="generate" loading="generate" class="hidden sm:ml-auto sm:inline-flex" title="{{ __('accounting.dues.help') }}">{{ __('accounting.collections.monthly.add_missing') }}</x-ui.button>
                 @endcan
             </x-ui.filter-bar>
-            {{-- Phones: one compact card per household. Larger screens: the table below. --}}
+            {{-- Phones: a simple list, name first, amount owed and one big Collect button. Larger screens: the table below. --}}
             <ul class="divide-y divide-line md:hidden" wire:loading.class="opacity-60">
                 @forelse ($this->dues as $due)
                     @php($older = $this->arrears[$due->household_id] ?? null)
                     @php($open = in_array($due->status->value, ['due', 'partial']) || $older)
-                    <li wire:key="mc-{{ $due->id }}" class="space-y-2 px-4 py-3">
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="min-w-0">
-                                <a href="{{ route('jamaat.households.show', $due->household_id) }}" wire:navigate class="font-mono text-xs text-brand-700 hover:underline">{{ $due->household->code }}</a>
-                                <p class="truncate text-sm font-medium text-ink">{{ $due->household->head?->displayName() ?? $due->household->house_name }}</p>
-                                <p class="truncate text-xs text-ink-subtle">{{ collect([$due->household->mobile ?: $due->household->head?->mobile, $due->household->area?->name])->filter()->implode(' · ') }}</p>
-                            </div>
-                            <x-ui.badge :enum="$due->status" class="shrink-0" />
-                        </div>
-                        <div class="flex gap-6 text-sm">
-                            <p><span class="block text-xs text-ink-muted">{{ __('accounting.dues.amount_due') }}</span><span class="tabular font-medium">{{ money($due->amount_due) }}</span></p>
-                            <p><span class="block text-xs text-ink-muted">{{ __('accounting.dues.amount_paid') }}</span><span class="tabular font-medium">{{ money($due->amount_paid) }}</span></p>
-                        </div>
-                        @if ($older)
-                            <p class="text-xs font-medium text-danger-700">{{ trans_choice('accounting.collections.older', count($older['months']), ['amount' => money($older['amount']), 'count' => count($older['months'])]) }}</p>
-                        @endif
-                        @if ($due->waived_reason)<p class="text-xs text-ink-muted">{{ $due->waived_reason }}</p>@endif
-                        @if ($due->last_reminded_at && $open)
-                            <p class="flex items-center gap-1 text-xs text-ink-subtle"><x-ui.icon name="message-circle" class="size-3" />{{ __('accounting.collections.reminded', ['time' => $due->last_reminded_at->diffForHumans()]) }}</p>
-                        @endif
-                        @if ($open || in_array($due->status->value, ['due', 'partial']))
-                            <x-collections.row-actions :target="$due->household_id" :household="$due->household" :link="$open ? $this->reminderLink($due) : null" :open="$open" :start="true">
-                                @if (in_array($due->status->value, ['due', 'partial']))
-                                    @can('accounts.approve')<x-ui.button size="sm" variant="ghost" wire:click="askWaive({{ $due->id }})">{{ __('accounting.collections.actions.waive') }}</x-ui.button>@endcan
-                                @endif
-                            </x-collections.row-actions>
+                    <li wire:key="mc-{{ $due->id }}" class="flex items-center gap-3 px-4 py-3">
+                        <a href="{{ route('jamaat.households.show', $due->household_id) }}" wire:navigate class="min-w-0 flex-1">
+                            <p class="truncate text-base font-medium text-ink">{{ $due->household->head?->displayName() ?? $due->household->house_name }}</p>
+                            <p class="truncate text-xs text-ink-subtle">{{ collect([$due->household->code, $due->household->area?->name])->filter()->implode(' · ') }}</p>
+                            @if ($open)
+                                <p class="tabular mt-1 text-sm font-semibold text-danger-700">{{ money($this->owed($due)) }} <span class="text-xs font-normal text-ink-muted">{{ __('accounting.collections.summary.pending') }}</span></p>
+                            @else
+                                <x-ui.badge :enum="$due->status" class="mt-1" />
+                            @endif
+                        </a>
+                        @if ($open)
+                            <x-collections.row-actions :target="$due->household_id" :household="$due->household" :link="$this->reminderLink($due)" :open="true" class="shrink-0 flex-nowrap" />
                         @endif
                     </li>
                 @empty
