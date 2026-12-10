@@ -3,10 +3,10 @@
 
     @include('madrasa.academics.tabs')
 
-    <div class="grid gap-6 lg:grid-cols-3">
+    <div class="grid gap-4 lg:grid-cols-3 lg:gap-6">
         <x-ui.card :padded="false" class="lg:col-span-2">
             <x-ui.filter-bar>
-                <select wire:model.live="scaleId" class="control w-auto" aria-label="{{ __('madrasa.grades.scale') }}">
+                <select wire:model.live="scaleId" class="control w-full sm:w-auto" aria-label="{{ __('madrasa.grades.scale') }}">
                     @foreach ($this->scales as $id => $name)<option value="{{ $id }}">{{ $name }}</option>@endforeach
                 </select>
                 @if ($this->scale?->is_default)
@@ -18,7 +18,23 @@
             </x-ui.filter-bar>
 
             <form wire:submit="save">
-                <x-ui.table>
+                {{-- Phones: each grade as a small card. Larger screens: the table below. --}}
+                <div class="divide-y divide-line md:hidden">
+                    @foreach ($bands as $i => $band)
+                        <div wire:key="bandm-{{ $i }}" class="space-y-2 px-4 py-3">
+                            <div class="grid grid-cols-3 gap-2">
+                                <label class="text-xs text-ink-muted">{{ __('madrasa.grades.grade') }}<input type="text" maxlength="5" wire:model="bands.{{ $i }}.grade" @disabled($this->scale?->is_locked) class="control mt-1"></label>
+                                <label class="text-xs text-ink-muted">{{ __('madrasa.grades.from') }} %<input type="number" step="0.01" inputmode="decimal" wire:model="bands.{{ $i }}.min_percentage" @disabled($this->scale?->is_locked) class="control mt-1"></label>
+                                <label class="text-xs text-ink-muted">{{ __('madrasa.grades.to') }} %<input type="number" step="0.01" inputmode="decimal" wire:model="bands.{{ $i }}.max_percentage" @disabled($this->scale?->is_locked) class="control mt-1"></label>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <label class="flex items-center gap-2 text-sm text-ink"><input type="checkbox" wire:model="bands.{{ $i }}.is_passing" class="accent-brand-700" @disabled($this->scale?->is_locked)>{{ __('madrasa.grades.passing') }}</label>
+                                @unless ($this->scale?->is_locked)<x-ui.button size="sm" variant="ghost" icon="x" wire:click="removeBand({{ $i }})">{{ __('common.actions.remove') }}</x-ui.button>@endunless
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+                <x-ui.table class="max-md:hidden">
                     <x-slot:head>
                         <x-ui.th class="w-24">{{ __('madrasa.grades.grade') }}</x-ui.th>
                         <x-ui.th>{{ __('madrasa.grades.from') }} %</x-ui.th>
@@ -37,7 +53,7 @@
                     @endforeach
                 </x-ui.table>
                 @unless ($this->scale?->is_locked)
-                    <div class="flex items-center gap-2 border-t border-line px-5 py-3">
+                    <div class="flex flex-wrap items-center gap-2 border-t border-line px-4 py-3 sm:px-5">
                         <x-ui.button size="sm" variant="ghost" icon="plus" wire:click="addBand">{{ __('madrasa.grades.add_band') }}</x-ui.button>
                         <span class="flex-1"></span>
                         <x-ui.button type="submit" size="sm" loading="save">{{ __('common.actions.save') }}</x-ui.button>
