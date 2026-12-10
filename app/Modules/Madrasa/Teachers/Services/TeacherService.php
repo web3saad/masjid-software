@@ -65,6 +65,29 @@ class TeacherService
     }
 
     /**
+     * Makes sure every active user with the teacher role has a teacher record, so everyone added
+     * in user management shows in the teachers list (also covers accounts made before teachers
+     * were created together with the user, and users whose role was changed to teacher).
+     *
+     * @return int how many records were created
+     */
+    public function syncFromUsers(): int
+    {
+        $created = 0;
+
+        User::role(Role::Teacher->value)->where('is_active', true)
+            ->whereDoesntHave('teacher', fn ($q) => $q->withTrashed())
+            ->get()
+            ->each(function (User $user) use (&$created): void {
+                $teacher = $this->create(['full_name' => $user->name], ['joining_date' => ($user->created_at ?? now())->toDateString()]);
+                $teacher->update(['user_id' => $user->id]);
+                $created++;
+            });
+
+        return $created;
+    }
+
+    /**
      * For a teacher login made on the user screen: creates the teacher record linked to the login
      * and assigns the chosen divisions.
      * In each division the teacher becomes class teacher if there is none yet, and takes the

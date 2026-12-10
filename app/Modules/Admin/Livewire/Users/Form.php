@@ -156,11 +156,15 @@ class Form extends Component
         }
 
         try {
-            DB::transaction(function () use ($accounts, $permissions, $user, $data, $role, $roleChanges): void {
+            DB::transaction(function () use ($accounts, $permissions, $teachers, $user, $data, $role, $roleChanges): void {
                 $accounts->update($user, $data);
 
                 if ($roleChanges) {
                     $permissions->changeRole($user, $role, auth()->user());
+
+                    if ($role === Role::Teacher) {
+                        $teachers->syncFromUsers(); // someone made a teacher shows in the teachers list
+                    }
                 }
             });
         } catch (BusinessRuleException $e) {

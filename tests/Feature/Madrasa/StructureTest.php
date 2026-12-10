@@ -224,3 +224,24 @@ it('adds subjects to a class by name, reusing an existing subject and creating a
 
     $page()->set('classId', $class->id)->set('newName', '')->call('add')->assertHasErrors('newName');
 });
+
+it('shows every teacher-role user in the teachers list, even accounts that had no teacher record', function () {
+    $user = User::factory()->teacher()->create(['name' => 'Older Teacher Account']);
+    $inactive = User::factory()->teacher()->inactive()->create(['name' => 'Switched Off']);
+    expect(Teacher::count())->toBe(0);
+
+    Livewire::test(TeacherIndex::class)->assertSee('Older Teacher Account')->assertDontSee('Switched Off');
+
+    $teacher = Teacher::sole();
+    expect($teacher->user_id)->toBe($user->id)->and($teacher->full_name)->toBe('Older Teacher Account');
+
+    // Opening the list again does not add a second record.
+    Livewire::test(TeacherIndex::class)->assertSee('Older Teacher Account');
+    expect(Teacher::count())->toBe(1);
+
+    // Changing an admin to teacher gives them a teacher record too.
+    $admin = User::factory()->admin()->create(['name' => 'Now A Teacher']);
+    $this->confirmPassword();
+    Livewire::test(UserForm::class, ['user' => $admin])->set('role', 'teacher')->call('save')->assertHasNoErrors();
+    expect(Teacher::where('user_id', $admin->id)->exists())->toBeTrue();
+});

@@ -5,6 +5,7 @@ namespace App\Modules\Madrasa\Livewire\Teachers;
 use App\Modules\Madrasa\Academics\Models\AcademicYear;
 use App\Modules\Madrasa\Teachers\Enums\TeacherStatus;
 use App\Modules\Madrasa\Teachers\Models\Teacher;
+use App\Modules\Madrasa\Teachers\Services\TeacherService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Gate;
@@ -23,9 +24,10 @@ class Index extends Component
     #[Url(except: 'active')]
     public string $status = 'active';
 
-    public function mount(): void
+    public function mount(TeacherService $teachers): void
     {
         Gate::authorize('teachers.manage');
+        $teachers->syncFromUsers();
     }
 
     public function updated(): void
