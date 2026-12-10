@@ -16,10 +16,10 @@
     </div>
 
     <div class="mb-6 grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-4">
-        <x-ui.stat :label="__('accounting.stats.income_month')" :value="money($d['income'])" icon="trending-up" />
-        <x-ui.stat :label="__('accounting.stats.expense_month')" :value="money($d['expense'])" icon="trending-down" tone="gold" />
-        <x-ui.stat :label="__('accounting.stats.pending')" :value="num($d['pending'])" icon="hourglass" tone="warning" :href="auth()->user()->can('accounts.approve') ? route('jamaat.accounts.approvals') : null" />
-        <x-ui.stat :label="__('accounting.stats.outstanding')" :value="money($d['outstanding'])" icon="calendar-clock" tone="danger" :href="route('jamaat.collections.monthly')" />
+        <x-ui.stat :label="__('accounting.stats.income_month')" :value="money($d['income'])" icon="trending-up" tone="brand" tinted />
+        <x-ui.stat :label="__('accounting.stats.expense_month')" :value="money($d['expense'])" icon="trending-down" tone="danger" tinted />
+        <x-ui.stat :label="__('accounting.stats.pending')" :value="num($d['pending'])" icon="hourglass" tone="warning" tinted :href="auth()->user()->can('accounts.approve') ? route('jamaat.accounts.approvals') : null" />
+        <x-ui.stat :label="__('accounting.stats.outstanding')" :value="money($d['outstanding'])" icon="calendar-clock" tone="gold" tinted :href="route('jamaat.collections.monthly')" />
     </div>
 
     <x-ui.card :title="__('accounting.balances.title')" :description="__('accounting.balances.subtitle')" :padded="false" class="mb-6">
@@ -34,7 +34,8 @@
                     <li class="px-4 py-3">
                         <div class="flex items-baseline justify-between gap-3">
                             <p class="min-w-0 truncate text-base font-medium text-ink">{{ $account->name }}</p>
-                            <p class="tabular shrink-0 text-base font-semibold text-ink">{{ money($d['matrix']->where('financial_account_id', $account->id)->sum('balance')) }}</p>
+                            @php($accTotal = $d['matrix']->where('financial_account_id', $account->id)->sum('balance'))
+                            <p @class(['tabular shrink-0 text-base font-semibold', 'text-danger-700' => $accTotal < 0, 'text-brand-700' => $accTotal >= 0])>{{ money($accTotal) }}</p>
                         </div>
                         <dl class="mt-1 space-y-0.5 text-xs text-ink-muted">
                             @foreach ($d['funds'] as $fund)
