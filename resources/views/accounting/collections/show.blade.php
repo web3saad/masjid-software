@@ -1,12 +1,12 @@
 @php($c = $this->collection)
 <div class="min-w-0 overflow-x-clip">
-    <x-ui.page-header :title="$c->name" :subtitle="$c->description">
+    <x-ui.page-header :title="$c->name" :subtitle="$c->description" compact>
         <x-slot:breadcrumbs>
             <a href="{{ route('jamaat.collections.index') }}" wire:navigate class="hover:text-ink">{{ __('accounting.collections.special.title') }}</a> /
         </x-slot:breadcrumbs>
         <x-ui.button variant="secondary" icon="download" wire:click="export" loading="export" class="max-sm:hidden">{{ __('common.actions.export_csv') }}</x-ui.button>
         @if ($c->isOpen() && $this->shareLink)
-            <x-ui.button variant="secondary" icon="share-2" :href="$this->shareLink" target="_blank" rel="noopener">{{ __('accounting.collections.actions.share') }}</x-ui.button>
+            <x-ui.button variant="secondary" icon="share-2" :href="$this->shareLink" target="_blank" rel="noopener" aria-label="{{ __('accounting.collections.actions.share') }}"><span class="max-sm:sr-only">{{ __('accounting.collections.actions.share') }}</span></x-ui.button>
         @endif
         @can('accounts.record')
             @if ($c->isOpen())

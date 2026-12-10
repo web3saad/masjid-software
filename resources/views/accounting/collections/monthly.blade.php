@@ -1,8 +1,8 @@
 <div class="min-w-0 overflow-x-clip">
-    <x-ui.page-header :title="__('accounting.collections.title')" :subtitle="__('accounting.collections.monthly.subtitle')">
+    <x-ui.page-header :title="__('accounting.collections.title')" :subtitle="__('accounting.collections.monthly.subtitle')" compact>
         <x-ui.button variant="secondary" icon="download" wire:click="export" loading="export" class="max-sm:hidden">{{ __('common.actions.export_csv') }}</x-ui.button>
         @if ($this->shareLink)
-            <x-ui.button variant="secondary" icon="share-2" :href="$this->shareLink" target="_blank" rel="noopener">{{ __('accounting.collections.actions.share') }}</x-ui.button>
+            <x-ui.button variant="secondary" icon="share-2" :href="$this->shareLink" target="_blank" rel="noopener" aria-label="{{ __('accounting.collections.actions.share') }}"><span class="max-sm:sr-only">{{ __('accounting.collections.actions.share') }}</span></x-ui.button>
         @endif
     </x-ui.page-header>
 

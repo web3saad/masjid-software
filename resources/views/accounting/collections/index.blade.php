@@ -1,5 +1,5 @@
 <div>
-    <x-ui.page-header :title="__('accounting.collections.title')" :subtitle="__('accounting.collections.special.subtitle')">
+    <x-ui.page-header :title="__('accounting.collections.title')" :subtitle="__('accounting.collections.special.subtitle')" compact>
         @can('accounts.record')
             <x-ui.button icon="plus" wire:click="create">{{ __('accounting.collections.actions.new') }}</x-ui.button>
         @endcan
