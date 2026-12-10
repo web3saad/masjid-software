@@ -108,61 +108,6 @@
                 @endif
             </x-ui.card>
 
-            <x-ui.card :title="__('residents.sections.history')" :padded="false">
-                @if ($this->history->isEmpty())
-                    <x-ui.empty-state compact icon="history" :title="__('residents.no_history')" />
-                @else
-                    <ul class="divide-y divide-line">
-                        @foreach ($this->history as $entry)
-                            <li class="flex items-start gap-3 px-5 py-3">
-                                <x-ui.badge :enum="$entry->event" class="mt-0.5" />
-                                <div class="min-w-0 flex-1 text-sm">
-                                    @if ($entry->fromHousehold || $entry->toHousehold)
-                                        <p>{{ $entry->fromHousehold?->code ?? '—' }} → {{ $entry->toHousehold?->code ?? '—' }}</p>
-                                    @endif
-                                    @if ($entry->from_status || $entry->to_status)
-                                        <p>{{ $entry->from_status ? __('enums.resident_status.'.$entry->from_status) : '—' }} → {{ $entry->to_status ? __('enums.resident_status.'.$entry->to_status) : '—' }}</p>
-                                    @endif
-                                    @if ($entry->reason)<p class="text-ink-muted">{{ $entry->reason }}</p>@endif
-                                    <p class="text-xs text-ink-subtle">{{ $entry->effective_date->translatedFormat('d M Y') }} · {{ $entry->creator?->name ?? __('audit.system') }}</p>
-                                </div>
-                            </li>
-                        @endforeach
-                    </ul>
-                @endif
-            </x-ui.card>
-
-            @can('residents.documents')
-                <x-ui.card :title="__('residents.sections.documents')" :padded="false">
-                    <form wire:submit="uploadDocument" class="flex flex-wrap items-end gap-3 border-b border-line px-5 py-3">
-                        <select wire:model="documentType" class="control w-auto" aria-label="{{ __('residents.documents.type') }}">
-                            @foreach (\App\Modules\Community\Livewire\Residents\Show::DOCUMENT_TYPES as $type)
-                                <option value="{{ $type }}">{{ __('residents.documents.types.'.$type) }}</option>
-                            @endforeach
-                        </select>
-                        <input type="file" wire:model="document" accept=".pdf,image/*" class="text-xs text-ink-muted file:mr-3 file:rounded-md file:border-0 file:bg-surface-warm file:px-3 file:py-2 file:text-sm">
-                        <x-ui.button type="submit" size="sm" icon="upload" loading="uploadDocument">{{ __('residents.documents.upload') }}</x-ui.button>
-                        @error('document')<p class="w-full text-xs text-danger-700">{{ $message }}</p>@enderror
-                    </form>
-                    @if ($this->documents->isEmpty())
-                        <x-ui.empty-state compact icon="file" :title="__('residents.documents.empty')" />
-                    @else
-                        <ul class="divide-y divide-line">
-                            @foreach ($this->documents as $file)
-                                <li class="flex items-center gap-3 px-5 py-3" wire:key="doc-{{ $file->id }}">
-                                    <x-ui.icon :name="$file->isImage() ? 'image' : 'file-text'" class="size-4 text-ink-subtle" />
-                                    <div class="min-w-0 flex-1">
-                                        <a href="{{ route('files.show', $file) }}" target="_blank" class="block truncate font-medium text-ink hover:text-brand-700">{{ $file->original_name }}</a>
-                                        <p class="text-xs text-ink-muted">{{ __('residents.documents.types.'.$file->document_type) }} · {{ $file->created_at->translatedFormat('d M Y') }} · {{ $file->uploader?->name }}</p>
-                                    </div>
-                                    <x-ui.button size="sm" variant="ghost" icon="download" :href="route('files.download', $file)">{{ __('common.actions.download') }}</x-ui.button>
-                                    <x-ui.confirm action="deleteDocument" :params="[$file->id]" button-variant="danger-ghost" size="sm" icon="trash-2" :title="__('residents.documents.delete_title')" :message="__('residents.documents.delete_text')">{{ __('common.actions.delete') }}</x-ui.confirm>
-                                </li>
-                            @endforeach
-                        </ul>
-                    @endif
-                </x-ui.card>
-            @endcan
         </div>
 
         <div class="min-w-0 space-y-4 lg:space-y-6">
