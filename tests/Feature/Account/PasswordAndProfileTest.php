@@ -84,3 +84,16 @@ it('saves profile details and language', function () {
 
     expect($user->fresh()->name)->toBe('New Name')->and($user->fresh()->locale)->toBe('kn');
 });
+
+it('confirms the password on the confirm-password screen', function () {
+    $user = User::factory()->teacher()->create(['username' => 'confirmer']);
+    $this->actingAs($user);
+
+    $this->post(route('password.confirm.store'), ['password' => 'wrong-password'])
+        ->assertSessionHasErrors('password');
+    expect(session('auth.password_confirmed_at'))->toBeNull();
+
+    $this->post(route('password.confirm.store'), ['password' => 'password123'])
+        ->assertSessionHasNoErrors()->assertRedirect();
+    expect(session('auth.password_confirmed_at'))->not->toBeNull();
+});

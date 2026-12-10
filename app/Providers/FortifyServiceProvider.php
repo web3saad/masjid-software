@@ -25,6 +25,12 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::loginView(fn () => view('auth.login'));
         Fortify::confirmPasswordView(fn () => view('auth.confirm-password'));
 
+        // Fortify's default confirmation looks the user up by config('fortify.username'),
+        // but 'login' is only a form field, not a column. Check the signed-in user directly.
+        Fortify::confirmPasswordsUsing(
+            fn (User $user, ?string $password): bool => is_string($password) && Hash::check($password, $user->password)
+        );
+
         // Login with username OR email. Inactive accounts and accounts without a role
         // fail with the same generic message, so account state is never revealed.
         Fortify::authenticateUsing(function (Request $request): ?User {
