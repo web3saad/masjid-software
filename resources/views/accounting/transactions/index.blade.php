@@ -5,12 +5,17 @@
         </x-slot:breadcrumbs>
         <x-ui.button variant="secondary" icon="download" wire:click="export" loading="export" class="hidden sm:inline-flex">{{ __('common.actions.export_csv') }}</x-ui.button>
         @can('accounts.record')
-            <x-ui.button variant="secondary" icon="trending-down" :href="route('jamaat.accounts.expenses.create')" wire:navigate>{{ __('accounting.forms.expense') }}</x-ui.button>
-            <x-ui.button icon="trending-up" :href="route('jamaat.accounts.income.create')" wire:navigate>{{ __('accounting.forms.income') }}</x-ui.button>
+            <x-ui.button variant="secondary" icon="trending-down" :href="route('jamaat.accounts.expenses.create')" wire:navigate class="flex-1 justify-center sm:flex-none">{{ __('accounting.forms.expense') }}</x-ui.button>
+            <x-ui.button icon="trending-up" :href="route('jamaat.accounts.income.create')" wire:navigate class="flex-1 justify-center sm:flex-none">{{ __('accounting.forms.income') }}</x-ui.button>
         @endcan
     </x-ui.page-header>
 
-    <div class="mb-4 grid grid-cols-3 gap-2 sm:gap-3">
+    <div class="mb-3 sm:hidden">
+        <p class="text-xs text-ink-muted">{{ __('accounting.totals.net') }}</p>
+        <p class="tabular text-2xl font-semibold leading-tight text-ink">{{ money(bcsub($this->totals['income'], $this->totals['expense'], 2)) }}</p>
+        <p class="mt-0.5 text-xs text-ink-muted">{{ __('accounting.totals.income') }} <span class="text-brand-700">{{ money($this->totals['income']) }}</span> · {{ __('accounting.totals.expense') }} <span class="text-danger-700">{{ money($this->totals['expense']) }}</span></p>
+    </div>
+    <div class="mb-4 hidden grid-cols-3 gap-3 sm:grid">
         <x-ui.stat :label="__('accounting.totals.income')" :value="money($this->totals['income'])" icon="trending-up" />
         <x-ui.stat :label="__('accounting.totals.expense')" :value="money($this->totals['expense'])" icon="trending-down" tone="gold" />
         <x-ui.stat :label="__('accounting.totals.net')" :value="money(bcsub($this->totals['income'], $this->totals['expense'], 2))" icon="scale" tone="neutral" />
@@ -45,28 +50,35 @@
                 <option value="">{{ __('accounting.filters.all_accounts') }}</option>
                 @foreach ($this->filterOptions['accounts'] as $id => $name)<option value="{{ $id }}">{{ $name }}</option>@endforeach
             </select>
+            <x-ui.button variant="ghost" size="sm" wire:click="clearFilters" icon="x" class="col-span-2 justify-center sm:col-span-1">{{ __('common.actions.clear_filters') }}</x-ui.button>
             </div>
             </div>
-            <x-ui.button variant="ghost" size="sm" wire:click="clearFilters" icon="x">{{ __('common.actions.clear_filters') }}</x-ui.button>
         </x-ui.filter-bar>
 
-        {{-- Phones: one simple row per transaction. Larger screens: the table below. --}}
-        <ul class="divide-y divide-line md:hidden" wire:loading.class="opacity-60">
-            @forelse ($this->transactions as $t)
-                <li wire:key="tc-{{ $t->id }}">
-                    <a href="{{ route('jamaat.accounts.transactions.show', $t) }}" wire:navigate class="flex items-start gap-3 px-4 py-3">
-                        <div class="min-w-0 flex-1">
-                            <p class="truncate text-base font-medium text-ink">{{ $t->categoryName() ?? $t->type->label() }}</p>
-                            <p class="truncate text-xs text-ink-subtle">{{ collect([$t->transaction_date->translatedFormat('d M Y'), $t->voucher_no, $t->household?->code, $t->party_name])->filter()->implode(' · ') }}</p>
-                            @if ($t->status->value !== 'posted')<x-ui.badge :enum="$t->status" class="mt-1" />@endif
-                        </div>
-                        <p @class(['tabular shrink-0 text-base font-semibold', 'text-brand-700' => $t->type->value === 'income', 'text-danger-700' => $t->type->value === 'expense'])>{{ $t->type->value === 'expense' ? '−' : '' }}{{ money($t->amount) }}</p>
-                    </a>
-                </li>
+        {{-- Phones: transactions grouped by day, one simple row each. Larger screens: the table below. --}}
+        <div class="md:hidden" wire:loading.class="opacity-60">
+            @forelse ($this->transactions->getCollection()->groupBy(fn ($t) => $t->transaction_date->toDateString()) as $day => $rows)
+                <p class="border-y border-line bg-surface-warm px-4 py-1.5 text-xs font-medium text-ink-muted first:border-t-0">{{ \Illuminate\Support\Carbon::parse($day)->translatedFormat('D, d M Y') }}</p>
+                <ul class="divide-y divide-line">
+                    @foreach ($rows as $t)
+                        <li wire:key="tc-{{ $t->id }}">
+                            <a href="{{ route('jamaat.accounts.transactions.show', $t) }}" wire:navigate class="flex items-start gap-3 px-4 py-3">
+                                <div class="min-w-0 flex-1">
+                                    <p class="truncate text-base font-medium text-ink">{{ $t->categoryName() ?? $t->type->label() }}</p>
+                                    @if ($detail = collect([$t->household?->code, $t->party_name, $t->description])->filter()->implode(' · '))
+                                        <p class="truncate text-xs text-ink-subtle">{{ $detail }}</p>
+                                    @endif
+                                    @if ($t->status->value !== 'posted')<x-ui.badge :enum="$t->status" class="mt-1" />@endif
+                                </div>
+                                <p @class(['tabular shrink-0 text-base font-semibold', 'text-brand-700' => $t->type->value === 'income', 'text-danger-700' => $t->type->value === 'expense'])>{{ $t->type->value === 'expense' ? '−' : '' }}{{ money($t->amount) }}</p>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
             @empty
-                <li><x-ui.empty-state icon="wallet" :title="__('accounting.transactions.empty')" /></li>
+                <x-ui.empty-state icon="wallet" :title="__('accounting.transactions.empty')" />
             @endforelse
-        </ul>
+        </div>
         <x-ui.table class="hidden md:block" wire:loading.class="opacity-60">
             <x-slot:head>
                 <x-ui.th>{{ __('common.labels.date') }}</x-ui.th>
