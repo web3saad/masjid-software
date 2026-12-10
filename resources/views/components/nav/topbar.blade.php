@@ -6,6 +6,14 @@
             <x-ui.icon name="menu" class="size-5" />
         </button>
 
+        @unless (request()->routeIs('home', '*dashboard'))
+            {{-- Back: returns to the previous page (or home when there is none). --}}
+            <button type="button" x-data x-on:click="history.length > 1 ? history.back() : Livewire.navigate('{{ route('home') }}')"
+                    class="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface text-ink shadow-xs hover:bg-surface-warm" aria-label="{{ __('common.actions.back') }}">
+                <x-ui.icon name="arrow-left" class="size-[18px]" />
+            </button>
+        @endunless
+
         <p class="min-w-0 flex-1 truncate text-sm font-medium text-ink-muted">{{ $title }}</p>
 
         <div class="flex items-center gap-1 sm:gap-2">

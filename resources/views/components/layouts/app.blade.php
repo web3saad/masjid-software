@@ -24,12 +24,6 @@
 
             <main id="main" class="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
                 <x-platform.subscription-banner />
-                @unless (request()->routeIs('home', '*dashboard'))
-                    <button type="button" x-data x-on:click="history.length > 1 ? history.back() : Livewire.navigate('{{ route('home') }}')"
-                            class="no-print -ml-1 mb-3 inline-flex min-h-9 items-center gap-1 rounded-md px-1 text-sm font-medium text-ink-muted hover:text-ink">
-                        <x-ui.icon name="arrow-left" class="size-4" />{{ __('common.actions.back') }}
-                    </button>
-                @endunless
                 {{ $slot }}
             </main>
 
