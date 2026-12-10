@@ -12,6 +12,7 @@ return [
         'close' => 'ಮುಚ್ಚಿ',
         'search' => 'ಹುಡುಕಿ',
         'clear_filters' => 'ಫಿಲ್ಟರ್ ತೆರವುಗೊಳಿಸಿ',
+        'filters' => 'Filters',
         'copy' => 'ನಕಲಿಸಿ',
         'show_password' => 'ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ',
         'hide_password' => 'ಪಾಸ್‌ವರ್ಡ್ ಮರೆಮಾಡಿ',

@@ -11,7 +11,21 @@
     @if ($tab === 'accounts')
         <x-ui.card :padded="false">
             <x-slot:actions><x-ui.button size="sm" icon="plus" wire:click="edit('account')">{{ __('common.actions.add') }}</x-ui.button></x-slot:actions>
-            <x-ui.table>
+            <ul class="divide-y divide-line md:hidden">
+                @forelse ($r['accounts'] as $a)
+                    <li wire:key="ac-{{ $a->id }}" class="flex items-center gap-3 px-4 py-3">
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-base font-medium text-ink">{{ $a->name }}</p>
+                            <p class="truncate text-xs text-ink-subtle">{{ collect([$a->type->label(), $a->bank_name, $a->account_number_last4 ? '••'.$a->account_number_last4 : null])->filter()->implode(' · ') }}</p>
+                            @unless ($a->is_active)<x-ui.badge tone="neutral" class="mt-1">{{ __('common.labels.inactive') }}</x-ui.badge>@endunless
+                        </div>
+                        <x-ui.button size="sm" variant="secondary" wire:click="edit('account', {{ $a->id }})">{{ __('common.actions.edit') }}</x-ui.button>
+                    </li>
+                @empty
+                    <li><x-ui.empty-state compact icon="landmark" :title="__('accounting.no_accounts')" /></li>
+                @endforelse
+            </ul>
+            <x-ui.table class="hidden md:block">
                 <x-slot:head>
                     <x-ui.th>{{ __('common.labels.name') }}</x-ui.th><x-ui.th>{{ __('common.labels.type') }}</x-ui.th><x-ui.th>{{ __('accounting.fields.bank') }}</x-ui.th><x-ui.th>{{ __('common.labels.status') }}</x-ui.th><x-ui.th />
                 </x-slot:head>
@@ -31,7 +45,18 @@
     @elseif ($tab === 'funds')
         <x-ui.card :padded="false">
             <x-slot:actions><x-ui.button size="sm" icon="plus" wire:click="edit('fund')">{{ __('common.actions.add') }}</x-ui.button></x-slot:actions>
-            <x-ui.table>
+            <ul class="divide-y divide-line md:hidden">
+                @foreach ($r['funds'] as $f)
+                    <li wire:key="fc-{{ $f->id }}" class="flex items-center gap-3 px-4 py-3">
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-base font-medium text-ink">{{ $f->name }}</p>
+                            <div class="mt-1 flex flex-wrap items-center gap-1.5"><x-ui.badge :enum="$f->type" />@unless ($f->is_active)<x-ui.badge tone="neutral">{{ __('common.labels.inactive') }}</x-ui.badge>@endunless</div>
+                        </div>
+                        <x-ui.button size="sm" variant="secondary" wire:click="edit('fund', {{ $f->id }})">{{ __('common.actions.edit') }}</x-ui.button>
+                    </li>
+                @endforeach
+            </ul>
+            <x-ui.table class="hidden md:block">
                 <x-slot:head><x-ui.th>{{ __('common.labels.name') }}</x-ui.th><x-ui.th>{{ __('common.labels.type') }}</x-ui.th><x-ui.th>{{ __('accounting.setup.may_pay') }}</x-ui.th><x-ui.th>{{ __('common.labels.status') }}</x-ui.th><x-ui.th /></x-slot:head>
                 @foreach ($r['funds'] as $f)
                     <tr wire:key="f-{{ $f->id }}">
@@ -47,7 +72,22 @@
     @elseif ($tab === 'income' || $tab === 'expense')
         <x-ui.card :padded="false">
             <x-slot:actions><x-ui.button size="sm" icon="plus" wire:click="edit('{{ $tab }}')">{{ __('common.actions.add') }}</x-ui.button></x-slot:actions>
-            <x-ui.table>
+            <ul class="divide-y divide-line md:hidden">
+                @foreach ($r[$tab] as $c)
+                    <li wire:key="cc-{{ $tab }}-{{ $c->id }}" class="flex items-center gap-3 px-4 py-3">
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-base font-medium text-ink">{{ $c->name }}</p>
+                            <div class="mt-1 flex flex-wrap items-center gap-1.5">
+                                @if ($tab === 'income' && $c->is_contribution)<x-ui.badge tone="accent">{{ __('accounting.setup.contribution') }}</x-ui.badge>@endif
+                                @if ($tab === 'expense' && $c->requires_approval)<x-ui.badge tone="warning">{{ __('accounting.setup.requires_approval') }}</x-ui.badge>@endif
+                                @unless ($c->is_active)<x-ui.badge tone="neutral">{{ __('common.labels.inactive') }}</x-ui.badge>@endunless
+                            </div>
+                        </div>
+                        <x-ui.button size="sm" variant="secondary" wire:click="edit('{{ $tab }}', {{ $c->id }})">{{ __('common.actions.edit') }}</x-ui.button>
+                    </li>
+                @endforeach
+            </ul>
+            <x-ui.table class="hidden md:block">
                 <x-slot:head>
                     <x-ui.th>{{ __('common.labels.name') }}</x-ui.th><x-ui.th>{{ __('common.labels.code') }}</x-ui.th>
                     <x-ui.th>{{ $tab === 'income' ? __('accounting.setup.default_fund') : __('accounting.setup.requires_approval') }}</x-ui.th>

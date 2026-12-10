@@ -6,7 +6,29 @@
     </x-ui.page-header>
 
     <x-ui.card :padded="false">
-        <x-ui.table>
+        <ul class="divide-y divide-line md:hidden">
+            @foreach ($this->years as $year)
+                <li wire:key="yc-{{ $year->id }}" class="space-y-2 px-4 py-3">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-base font-semibold text-ink">{{ $year->label }}</p>
+                            <p class="text-xs text-ink-subtle">{{ $year->starts_on->translatedFormat('d M Y') }} – {{ $year->ends_on->translatedFormat('d M Y') }}</p>
+                        </div>
+                        <x-ui.badge :enum="$year->status" class="shrink-0" />
+                    </div>
+                    <div class="flex gap-6 text-sm">
+                        <p><span class="block text-xs text-ink-muted">{{ __('accounting.totals.income') }}</span><span class="tabular font-medium text-brand-700">{{ money($year->income) }}</span></p>
+                        <p><span class="block text-xs text-ink-muted">{{ __('accounting.totals.expense') }}</span><span class="tabular font-medium text-danger-700">{{ money($year->expense) }}</span></p>
+                    </div>
+                    @if ($year->isOpen())
+                        <x-ui.confirm action="close" :params="[$year->id]" size="sm" icon="lock" :title="__('accounting.years.close_title', ['year' => $year->label])" :message="__('accounting.years.close_text')">{{ __('accounting.years.close') }}</x-ui.confirm>
+                    @else
+                        <x-ui.confirm action="reopen" :params="[$year->id]" size="sm" tone="warning" icon="lock-open" :title="__('accounting.years.reopen_title', ['year' => $year->label])" :message="__('accounting.years.reopen_text')">{{ __('accounting.years.reopen') }}</x-ui.confirm>
+                    @endif
+                </li>
+            @endforeach
+        </ul>
+        <x-ui.table class="hidden md:block">
             <x-slot:head>
                 <x-ui.th>{{ __('accounting.years.year') }}</x-ui.th>
                 <x-ui.th>{{ __('common.labels.period') }}</x-ui.th>

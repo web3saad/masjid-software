@@ -6,7 +6,21 @@
     </x-ui.page-header>
 
     <x-ui.card :padded="false">
-        <x-ui.table>
+        <ul class="divide-y divide-line md:hidden">
+            @forelse ($this->pending as $t)
+                <li wire:key="pc-{{ $t->id }}" class="flex items-center gap-3 px-4 py-3">
+                    <div class="min-w-0 flex-1">
+                        <p class="truncate text-base font-medium text-ink">{{ $t->categoryName() ?? $t->type->label() }}</p>
+                        <p class="truncate text-xs text-ink-subtle">{{ collect([$t->transaction_date->translatedFormat('d M Y'), $t->creator?->name])->filter()->implode(' · ') }}</p>
+                        <p class="tabular mt-1 text-sm font-semibold text-ink">{{ money($t->amount) }}</p>
+                    </div>
+                    <x-ui.button size="sm" :href="route('jamaat.accounts.transactions.show', $t)" wire:navigate>{{ __('accounting.approvals.review') }}</x-ui.button>
+                </li>
+            @empty
+                <li><x-ui.empty-state icon="list-checks" :title="__('accounting.approvals.empty')" /></li>
+            @endforelse
+        </ul>
+        <x-ui.table class="hidden md:block">
             <x-slot:head>
                 <x-ui.th>{{ __('accounting.fields.submitted') }}</x-ui.th>
                 <x-ui.th>{{ __('common.labels.details') }}</x-ui.th>

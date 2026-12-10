@@ -12,6 +12,7 @@ return [
         'close' => 'അടയ്ക്കുക',
         'search' => 'തിരയുക',
         'clear_filters' => 'ഫിൽട്ടറുകൾ നീക്കുക',
+        'filters' => 'Filters',
         'copy' => 'പകർത്തുക',
         'show_password' => 'പാസ്‌വേഡ് കാണിക്കുക',
         'hide_password' => 'പാസ്‌വേഡ് മറയ്ക്കുക',

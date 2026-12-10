@@ -1,6 +1,6 @@
 @props(['pending' => 0])
-{{-- Accounts section navigation: large icon buttons, two per row on phones. --}}
-<nav class="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5 max-sm:[&>a:last-child:nth-child(odd)]:col-span-2" aria-label="{{ __('accounting.title') }}">
+{{-- Accounts section navigation: simple icon + label rows, two per row on phones. --}}
+<nav class="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5 max-sm:[&>a:last-child:nth-child(odd)]:col-span-2" aria-label="{{ __('accounting.title') }}">
     @php
         $items = [
             ['route' => 'jamaat.accounts.transactions.index', 'match' => 'jamaat.accounts.transactions.*', 'icon' => 'receipt-text', 'label' => __('accounting.transactions.title'), 'can' => null],
@@ -15,17 +15,14 @@
         @php($active = request()->routeIs($item['match']))
         <a href="{{ route($item['route']) }}" wire:navigate @if ($active) aria-current="page" @endif
            @class([
-               'relative flex min-h-24 flex-col items-center justify-center gap-2 rounded-lg border px-2 py-3 text-center transition-colors',
+               'flex min-h-14 items-center gap-3 rounded-lg border px-3 py-2 transition-colors',
                'border-brand-700 bg-brand-50 text-brand-800' => $active,
-               'border-line bg-surface text-ink-muted hover:bg-surface-warm hover:text-ink' => ! $active,
+               'border-line bg-surface text-ink hover:bg-surface-warm' => ! $active,
            ])>
-            <x-ui.icon :name="$item['icon']" class="size-8 shrink-0" />
-            <span class="text-sm font-semibold leading-tight">{{ $item['label'] }}</span>
+            <x-ui.icon :name="$item['icon']" class="size-6 shrink-0 text-brand-700" />
+            <span class="min-w-0 flex-1 text-sm font-medium leading-tight">{{ $item['label'] }}</span>
             @if (! empty($item['badge']))
-                <span class="absolute right-2 top-2 min-w-5 rounded-full bg-brand-700 px-1.5 py-0.5 text-center text-xs font-semibold leading-none text-white">{{ $item['badge'] }}</span>
-            @endif
-            @if ($active)
-                <span class="absolute inset-x-4 bottom-0 h-0.5 rounded-full bg-brand-700" aria-hidden="true"></span>
+                <span class="min-w-5 rounded-full bg-brand-700 px-1.5 py-0.5 text-center text-xs font-semibold leading-none text-white">{{ $item['badge'] }}</span>
             @endif
         </a>
     @endforeach
