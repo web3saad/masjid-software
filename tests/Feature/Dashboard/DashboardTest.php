@@ -52,7 +52,7 @@ it('computes Jamaat figures from real records', function () {
         ->assertSeeInOrder([__('dashboard.jamaat.households'), '1'])
         ->assertSee('₹12,500.00')
         ->assertSee('General Fund')
-        ->assertSee('Donation');
+        ->assertDontSee(__('dashboard.jamaat.recent_transactions'));
 });
 
 it('shows the Madrasa overview with a warning when no academic year exists', function () {
