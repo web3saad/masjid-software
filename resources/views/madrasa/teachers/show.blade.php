@@ -1,6 +1,6 @@
 @php($t = $this->teacher)
 <div>
-    <x-ui.page-header :title="$t->resident->full_name" :subtitle="$t->code.($t->qualification ? ' · '.$t->qualification : '')">
+    <x-ui.page-header :title="$t->full_name" :subtitle="$t->code.($t->qualification ? ' · '.$t->qualification : '')">
         <x-slot:breadcrumbs>
             <a href="{{ route('madrasa.teachers.index') }}" wire:navigate class="hover:text-ink">{{ __('madrasa.teachers.title') }}</a> /
         </x-slot:breadcrumbs>
@@ -27,14 +27,7 @@
         <x-ui.card :title="__('common.labels.details')" class="lg:col-span-1">
             <dl class="grid gap-x-6">
                 <x-ui.description :label="__('common.labels.status')"><x-ui.badge :enum="$t->status" /></x-ui.description>
-                <x-ui.description :label="__('madrasa.person.resident')">
-                    @can('residents.view')
-                        <a href="{{ route('jamaat.residents.show', $t->resident) }}" wire:navigate class="text-brand-700 hover:underline">{{ $t->resident->code }}</a>
-                    @else
-                        {{ $t->resident->code }}
-                    @endcan
-                </x-ui.description>
-                <x-ui.description :label="__('residents.fields.mobile')">{{ $t->resident->mobile ?: '—' }}</x-ui.description>
+                <x-ui.description :label="__('residents.fields.mobile')">{{ $t->mobile ?: '—' }}</x-ui.description>
                 <x-ui.description :label="__('madrasa.teachers.joining_date')">{{ $t->joining_date->translatedFormat('d M Y') }}</x-ui.description>
                 @if ($t->leaving_date)
                     <x-ui.description :label="__('madrasa.teachers.leaving_date')">{{ $t->leaving_date->translatedFormat('d M Y') }}</x-ui.description>

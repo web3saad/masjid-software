@@ -442,17 +442,16 @@ class DevelopmentSeeder extends Seeder
             }
         }
 
-        // Teachers: personal details in residents (non-members), logins in users.
+        // Teachers: their own details, logins in users.
         $teacherUser = $this->user('Ustad Abdul Rahman', $this->teacherUsername, 'Teacher@12345', Role::Teacher);
         $secondUser = $this->user('Ustad Yusuf Ali', $this->secondTeacherUsername, 'Teacher@12345', Role::Teacher);
         $teachers = [];
         foreach ([[$teacherUser, 'Abdul Rahman Saqafi'], [$secondUser, 'Yusuf Ali Faizy']] as $i => [$user, $fullName]) {
-            $person = Resident::create([
-                'code' => sprintf('RES-T%05d', $i + 1), 'is_member' => false, 'full_name' => $fullName, 'gender' => Gender::Male,
+            $teachers[] = Teacher::create([
+                'code' => sprintf('TCH-%03d', $i + 1), 'full_name' => $fullName, 'gender' => Gender::Male,
                 'date_of_birth' => $today->subYears(38 + $i * 7), 'mobile' => '98'.$this->digits(8),
-                'registration_date' => $year->starts_on, 'status' => 'active',
+                'user_id' => $user->id, 'joining_date' => $today->subYears(3 + $i),
             ]);
-            $teachers[] = Teacher::create(['code' => sprintf('TCH-%03d', $i + 1), 'resident_id' => $person->id, 'user_id' => $user->id, 'joining_date' => $today->subYears(3 + $i)]);
         }
 
         // Teacher 1: class teacher of Class 1-A and 1-B, teaches Quran + Arabic there. Teacher 2: Classes 2 and 3.

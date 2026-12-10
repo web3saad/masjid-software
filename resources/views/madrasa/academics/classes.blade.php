@@ -32,7 +32,7 @@
                         <li class="flex items-center gap-3 px-5 py-2.5 text-sm" wire:key="d-{{ $d->id }}">
                             <a href="{{ route('madrasa.classes.show', $d) }}" wire:navigate class="font-medium text-brand-700 hover:underline">{{ __('madrasa.classes.division') }} {{ $d->name }}</a>
                             <span class="text-xs text-ink-muted">{{ $d->students_count }}@if ($d->capacity)/{{ $d->capacity }}@endif {{ __('madrasa.classes.students_short') }}</span>
-                            <span class="min-w-0 flex-1 truncate text-xs text-ink-muted">{{ $d->classAssignments->first()?->teacher?->resident?->full_name }}</span>
+                            <span class="min-w-0 flex-1 truncate text-xs text-ink-muted">{{ $d->classAssignments->first()?->teacher?->full_name }}</span>
                             <x-ui.button size="sm" variant="ghost" wire:click="editDivision({{ $class->id }}, {{ $d->id }})">{{ __('common.actions.edit') }}</x-ui.button>
                             <x-ui.confirm action="deleteDivision" :params="[$d->id]" button-variant="ghost" size="sm" icon="trash-2" :title="__('madrasa.classes.delete_division')" :message="__('madrasa.classes.delete_division_text')"><span class="sr-only">{{ __('common.actions.delete') }}</span></x-ui.confirm>
                         </li>

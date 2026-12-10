@@ -113,6 +113,7 @@ return [
         'edit' => 'Edit teacher',
         'created' => 'Teacher :code added.',
         'updated' => 'Teacher updated.',
+        'personal' => 'Personal details',
         'details' => 'Teacher details',
         'code' => 'Code',
         'qualification' => 'Qualification',

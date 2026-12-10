@@ -38,7 +38,7 @@ it('creates a teacher account with the password the admin chose, no forced chang
         ->and($user->must_change_password)->toBeFalse()
         ->and($user->isTeacher())->toBeTrue()
         ->and($user->teacher)->not->toBeNull()
-        ->and($user->teacher->resident->full_name)->toBe('Ustad Ahmed')
+        ->and($user->teacher->full_name)->toBe('Ustad Ahmed')
         ->and($user->locale)->toBe('ml')
         ->and($user->email)->toBeNull();
 

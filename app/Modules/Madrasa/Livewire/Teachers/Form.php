@@ -3,9 +3,8 @@
 namespace App\Modules\Madrasa\Livewire\Teachers;
 
 use App\Core\Livewire\Concerns\HasToasts;
-use App\Core\Livewire\Concerns\LooksUpRecords;
 use App\Core\Support\Exceptions\BusinessRuleException;
-use App\Modules\Madrasa\Livewire\Concerns\PicksPerson;
+use App\Modules\Community\Enums\Gender;
 use App\Modules\Madrasa\Teachers\Models\Teacher;
 use App\Modules\Madrasa\Teachers\Services\TeacherService;
 use Illuminate\Support\Facades\Gate;
@@ -13,12 +12,20 @@ use Illuminate\Validation\Rule;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
+/** Add a teacher (optionally with a login), or edit one. Teacher details belong to the madrasa, not to the Jamaat person register. */
 class Form extends Component
 {
-    use HasToasts, LooksUpRecords, PicksPerson;
+    use HasToasts;
+
+    public const PERSON_FIELDS = ['full_name', 'full_name_local', 'gender', 'date_of_birth', 'father_name', 'mobile', 'address'];
 
     #[Locked]
     public ?int $teacherId = null;
+
+    public array $person = [
+        'full_name' => '', 'full_name_local' => '', 'gender' => 'male', 'date_of_birth' => '',
+        'father_name' => '', 'mobile' => '', 'address' => '',
+    ];
 
     public string $qualification = '';
 
@@ -42,12 +49,24 @@ class Form extends Component
             $this->qualification = (string) $teacher->qualification;
             $this->joining_date = $teacher->joining_date->toDateString();
             $this->notes = (string) $teacher->notes;
+
+            foreach (self::PERSON_FIELDS as $field) {
+                $value = $teacher->{$field};
+                $this->person[$field] = $value instanceof \BackedEnum ? $value->value : ($value instanceof \DateTimeInterface ? $value->format('Y-m-d') : (string) $value);
+            }
         }
     }
 
     protected function rules(): array
     {
         $rules = [
+            'person.full_name' => ['required', 'string', 'max:150'],
+            'person.full_name_local' => ['nullable', 'string', 'max:150'],
+            'person.gender' => ['required', Rule::enum(Gender::class)],
+            'person.date_of_birth' => ['nullable', 'date', 'before:today'],
+            'person.father_name' => ['nullable', 'string', 'max:150'],
+            'person.mobile' => ['nullable', 'regex:/^[6-9]\d{9}$/'],
+            'person.address' => ['nullable', 'string', 'max:255'],
             'qualification' => ['nullable', 'string', 'max:150'],
             'joining_date' => ['required', 'date', 'before_or_equal:today'],
             'notes' => ['nullable', 'string', 'max:2000'],
@@ -57,7 +76,7 @@ class Form extends Component
             return $rules;
         }
 
-        return $rules + $this->personRules() + [
+        return $rules + [
             'username' => [Rule::requiredIf($this->createLogin), 'nullable', 'string', 'min:3', 'max:60', 'regex:/^[a-z0-9._-]+$/', Rule::unique('users', 'username')],
             'email' => ['nullable', 'email', 'max:190', Rule::unique('users', 'email')],
         ];
@@ -65,13 +84,19 @@ class Form extends Component
 
     protected function validationAttributes(): array
     {
-        return $this->personAttributes() + ['username' => __('users.fields.username')];
+        return [
+            'person.full_name' => __('residents.fields.full_name'),
+            'person.mobile' => __('residents.fields.mobile'),
+            'username' => __('users.fields.username'),
+        ];
     }
 
     public function save(TeacherService $service)
     {
         Gate::authorize('teachers.manage');
         $v = $this->validate();
+        $blank = fn ($x) => $x === '' ? null : $x;
+        $person = array_map($blank, $v['person']);
         $data = [
             'qualification' => $v['qualification'] ?: null,
             'joining_date' => $v['joining_date'],
@@ -80,21 +105,21 @@ class Form extends Component
 
         if ($this->teacherId) {
             $teacher = Teacher::findOrFail($this->teacherId);
-            $teacher->update($data);
+            $teacher->update($data + $person);
             $this->flashToast(__('madrasa.teachers.updated'));
 
             return $this->redirectRoute('madrasa.teachers.show', $teacher, navigate: true);
         }
 
         try {
-            $teacher = $service->create($this->personPayload(), $data);
+            $teacher = $service->create($person, $data);
 
             if ($this->createLogin) {
                 // Shown once on the teacher's page, never stored in plain text.
                 session()->flash('teacher_password', ['username' => $v['username'], 'password' => $service->createLogin($teacher, $v['username'], $v['email'] ?: null)]);
             }
         } catch (BusinessRuleException $e) {
-            $this->addError($this->personMode === 'existing' ? 'resident_id' : 'person.full_name', $e->getMessage());
+            $this->addError('person.full_name', $e->getMessage());
 
             return null;
         }

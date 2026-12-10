@@ -67,8 +67,8 @@ class DivisionShow extends Component
     #[Computed]
     public function teachers(): array
     {
-        return Teacher::query()->where('status', TeacherStatus::Active)->with('resident:id,full_name')->get()
-            ->sortBy('resident.full_name')->mapWithKeys(fn (Teacher $t) => [$t->id => $t->resident->full_name.' ('.$t->code.')'])->all();
+        return Teacher::query()->where('status', TeacherStatus::Active)->get()
+            ->sortBy('full_name')->mapWithKeys(fn (Teacher $t) => [$t->id => $t->full_name.' ('.$t->code.')'])->all();
     }
 
     public function saveTeachers(TeacherService $service): void

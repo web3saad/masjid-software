@@ -40,14 +40,14 @@ class Index extends Component
         $yearId = AcademicYear::current()?->id;
 
         return Teacher::query()
-            ->with(['resident:id,full_name,mobile', 'user:id,username,is_active'])
+            ->with(['user:id,username,is_active'])
             ->withCount([
                 'classAssignments as classes_count' => fn ($q) => $q->whereHas('division', fn ($d) => $d->where('academic_year_id', $yearId)),
                 'subjectAssignments as subjects_count' => fn ($q) => $q->whereHas('division', fn ($d) => $d->where('academic_year_id', $yearId)),
             ])
             ->when($term !== '', function (Builder $q) use ($term) {
                 $like = '%'.addcslashes($term, '\\%_').'%';
-                $q->where(fn ($w) => $w->where('code', 'like', $like)->orWhereHas('resident', fn ($r) => $r->where('full_name', 'like', $like)->orWhere('mobile', 'like', $like)));
+                $q->where(fn ($w) => $w->where('code', 'like', $like)->orWhere('full_name', 'like', $like)->orWhere('mobile', 'like', $like));
             })
             ->when(TeacherStatus::tryFrom($this->status), fn ($q, $s) => $q->where('status', $s))
             ->orderBy('code')

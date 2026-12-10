@@ -50,7 +50,7 @@ class Classes extends Component
             ->orderBy('level')
             ->with(['divisions' => fn ($q) => $q->where('academic_year_id', $this->yearId)->orderBy('name')
                 ->withCount(['enrollments as students_count' => fn ($e) => $e->where('status', EnrollmentStatus::Active)])
-                ->with(['classAssignments' => fn ($a) => $a->where('is_class_teacher', true)->with('teacher.resident:id,full_name')])])
+                ->with(['classAssignments' => fn ($a) => $a->where('is_class_teacher', true)->with('teacher')])])
             ->get();
     }
 

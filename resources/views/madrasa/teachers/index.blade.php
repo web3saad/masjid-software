@@ -25,8 +25,8 @@
                 <tr wire:key="t-{{ $t->id }}" class="hover:bg-surface-warm/60">
                     <x-ui.td><a href="{{ route('madrasa.teachers.show', $t) }}" wire:navigate class="font-mono font-medium text-brand-700 hover:underline">{{ $t->code }}</a></x-ui.td>
                     <x-ui.td>
-                        <p class="font-medium text-ink">{{ $t->resident->full_name }}</p>
-                        <p class="text-xs text-ink-muted">{{ $t->resident->mobile }}</p>
+                        <p class="font-medium text-ink">{{ $t->full_name }}</p>
+                        <p class="text-xs text-ink-muted">{{ $t->mobile }}</p>
                     </x-ui.td>
                     <x-ui.td class="hidden text-ink-muted md:table-cell">{{ __('madrasa.teachers.assignment_counts', ['classes' => $t->classes_count, 'subjects' => $t->subjects_count]) }}</x-ui.td>
                     <x-ui.td class="hidden md:table-cell">

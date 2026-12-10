@@ -12,10 +12,14 @@ use App\Modules\Community\Models\Resident;
 use App\Modules\Madrasa\Academics\Models\AcademicYear;
 use App\Modules\Madrasa\Academics\Models\Division;
 use App\Modules\Madrasa\Academics\Models\MadrasaClass;
+use App\Modules\Madrasa\Attendance\Models\Attendance;
+use App\Modules\Madrasa\Attendance\Models\AttendanceSheet;
 use App\Modules\Madrasa\Students\Models\Student;
 use App\Modules\Madrasa\Students\Models\StudentEnrollment;
 use App\Modules\Madrasa\Teachers\Models\Teacher;
 use App\Modules\Madrasa\Teachers\Models\TeacherClassAssignment;
+use App\Modules\Madrasa\Teaching\Queries\TeacherDashboardQuery;
+use Carbon\CarbonImmutable;
 
 it('shows honest empty states on a fresh system', function () {
     $this->actingAs(User::factory()->admin()->create())
@@ -73,7 +77,7 @@ it('shows a teacher only their own assigned classes', function () {
     $notMine = Division::create(['academic_year_id' => $year->id, 'class_id' => $class2->id, 'name' => 'B']);
 
     $user = User::factory()->teacher()->create();
-    $teacher = Teacher::create(['code' => 'T1', 'resident_id' => Resident::factory()->nonMember()->create()->id, 'user_id' => $user->id, 'joining_date' => now()]);
+    $teacher = Teacher::create(['code' => 'T1', 'full_name' => 'Teacher One', 'gender' => 'male', 'user_id' => $user->id, 'joining_date' => now()]);
     TeacherClassAssignment::create(['teacher_id' => $teacher->id, 'division_id' => $mine->id, 'is_class_teacher' => true]);
 
     $student = Student::create(['code' => 'S1', 'admission_no' => 'A1', 'full_name' => 'Student One', 'gender' => 'male', 'admission_date' => now()]);
@@ -85,4 +89,27 @@ it('shows a teacher only their own assigned classes', function () {
         ->assertDontSee('Class Two – B')
         ->assertSee(__('dashboard.teacher.class_teacher'))
         ->assertSee(__('dashboard.teacher.attendance_pending'));
+});
+
+it('lists low-attendance students on the teacher dashboard by their own name', function () {
+    $year = AcademicYear::create(['name' => '2026-2027', 'starts_on' => now()->subMonths(5), 'ends_on' => now()->addMonths(7), 'is_current' => true, 'status' => 'active']);
+    $class = MadrasaClass::create(['name' => ['en' => 'Class One'], 'level' => 1]);
+    $division = Division::create(['academic_year_id' => $year->id, 'class_id' => $class->id, 'name' => 'A']);
+
+    $user = User::factory()->teacher()->create();
+    $teacher = Teacher::create(['code' => 'T1', 'full_name' => 'Teacher One', 'gender' => 'male', 'user_id' => $user->id, 'joining_date' => now()]);
+    TeacherClassAssignment::create(['teacher_id' => $teacher->id, 'division_id' => $division->id, 'is_class_teacher' => true]);
+
+    $student = Student::create(['code' => 'S1', 'admission_no' => 'A1', 'full_name' => 'Often Absent', 'gender' => 'male', 'admission_date' => now()]);
+    $enrollment = StudentEnrollment::create(['student_id' => $student->id, 'academic_year_id' => $year->id, 'division_id' => $division->id, 'enrolled_on' => now()]);
+
+    foreach (range(1, 4) as $day) {
+        $date = now()->subDays($day)->toDateString();
+        $sheet = AttendanceSheet::create(['division_id' => $division->id, 'attendance_date' => $date, 'session' => 1, 'marked_by' => $user->id]);
+        Attendance::create(['attendance_sheet_id' => $sheet->id, 'student_enrollment_id' => $enrollment->id, 'attendance_date' => $date, 'status' => 'absent']);
+    }
+
+    $rows = (new TeacherDashboardQuery($teacher, $year, CarbonImmutable::today()))->lowAttendance();
+
+    expect($rows)->toHaveCount(1)->and($rows[0]['name'])->toBe('Often Absent');
 });

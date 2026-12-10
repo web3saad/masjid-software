@@ -62,9 +62,8 @@ it('rejects pass marks above max marks', function () {
         ->toThrow(BusinessRuleException::class);
 });
 
-it('creates a teacher from a new person with a login', function () {
+it('creates a teacher with a login, without touching the person register', function () {
     Livewire::test(TeacherForm::class)
-        ->set('personMode', 'new')
         ->set('person.full_name', 'Ustad Ahmed')
         ->set('person.gender', 'male')
         ->set('person.mobile', '9876543210')
@@ -74,26 +73,16 @@ it('creates a teacher from a new person with a login', function () {
         ->assertHasNoErrors()
         ->assertRedirect();
 
-    $teacher = Teacher::with(['resident', 'user'])->sole();
+    $teacher = Teacher::with('user')->sole();
 
     expect($teacher->code)->toBe('TCH-0001')
-        ->and($teacher->resident->full_name)->toBe('Ustad Ahmed')
-        ->and($teacher->resident->is_member)->toBeFalse()
+        ->and($teacher->full_name)->toBe('Ustad Ahmed')
+        ->and($teacher->resident_id)->toBeNull()
+        ->and(Resident::count())->toBe(0)
         ->and($teacher->user->username)->toBe('ustad.ahmed')
         ->and($teacher->user->hasRole('teacher'))->toBeTrue()
         ->and($teacher->user->must_change_password)->toBeTrue()
         ->and(session('teacher_password.password'))->not->toBeEmpty();
-});
-
-it('will not make the same person a teacher twice', function () {
-    $resident = Resident::factory()->create();
-    app(TeacherService::class)->create($resident->id, ['joining_date' => now()->toDateString()]);
-
-    Livewire::test(TeacherForm::class)
-        ->set('resident_id', $resident->id)
-        ->set('createLogin', false)
-        ->call('save')
-        ->assertHasErrors('resident_id');
 });
 
 it('allows one class teacher per division and clears assignments on deactivation', function () {

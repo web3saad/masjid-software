@@ -131,7 +131,7 @@ class Form extends Component
                     [$user] = $accounts->create($data, $role);
 
                     if ($role === Role::Teacher) {
-                        $teachers->createForUser($user, 'male', array_map('intval', $data['divisionIds'] ?? []));
+                        $teachers->createForUser($user, array_map('intval', $data['divisionIds'] ?? []));
                     }
 
                     return $user;

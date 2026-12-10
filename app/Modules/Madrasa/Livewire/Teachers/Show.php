@@ -40,7 +40,7 @@ class Show extends Component
     #[Computed]
     public function teacher(): Teacher
     {
-        return Teacher::with(['resident.household:id,code', 'user'])->findOrFail($this->teacherId);
+        return Teacher::with(['user'])->findOrFail($this->teacherId);
     }
 
     /** Current-year assignments: division label => [class teacher?, subjects]. */
@@ -113,6 +113,6 @@ class Show extends Component
     public function render()
     {
         return view('madrasa.teachers.show', ['active' => $this->teacher->status === TeacherStatus::Active])
-            ->title($this->teacher->resident->full_name);
+            ->title($this->teacher->full_name);
     }
 }

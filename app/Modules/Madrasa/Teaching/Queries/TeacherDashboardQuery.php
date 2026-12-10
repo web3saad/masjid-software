@@ -195,7 +195,7 @@ final class TeacherDashboardQuery
         }
 
         $enrollments = StudentEnrollment::query()
-            ->with(['student.resident', 'division.madrasaClass'])
+            ->with(['student', 'division.madrasaClass'])
             ->whereIn('id', $rows->pluck('enrollment_id'))
             ->get()
             ->keyBy('id');
@@ -204,7 +204,7 @@ final class TeacherDashboardQuery
             $enrollment = $enrollments[$row->enrollment_id];
 
             return [
-                'name' => $enrollment->student->resident->displayName(),
+                'name' => $enrollment->student->displayName(),
                 'division' => $enrollment->division->label(),
                 'percentage' => round($row->attended / $row->total * 100, 1),
                 'attended' => (int) $row->attended,

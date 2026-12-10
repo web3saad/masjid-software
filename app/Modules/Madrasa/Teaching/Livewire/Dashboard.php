@@ -18,7 +18,7 @@ class Dashboard extends Component
 
     public function render()
     {
-        $teacher = auth()->user()->teacher()->with('resident')->first();
+        $teacher = auth()->user()->teacher;
         $year = AcademicYear::current();
         $data = ['teacher' => $teacher, 'year' => $year];
 
