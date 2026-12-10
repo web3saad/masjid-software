@@ -7,34 +7,28 @@
     </x-ui.page-header>
 
     <x-ui.card :padded="false">
-        <x-ui.filter-bar>
-            <x-ui.search :placeholder="__('residents.search_placeholder')" />
-            <select wire:model.live="area" class="control w-auto" aria-label="{{ __('households.fields.area') }}">
-                <option value="">{{ __('households.filters.all_areas') }}</option>
-                @foreach ($this->areas as $id => $name)<option value="{{ $id }}">{{ $name }}</option>@endforeach
-            </select>
-            <select wire:model.live="gender" class="control w-auto" aria-label="{{ __('residents.fields.gender') }}">
-                <option value="">{{ __('residents.filters.all_genders') }}</option>
-                @foreach (\App\Modules\Community\Enums\Gender::options() as $value => $label)<option value="{{ $value }}">{{ $label }}</option>@endforeach
-            </select>
-            <select wire:model.live="status" class="control w-auto" aria-label="{{ __('common.labels.status') }}">
-                <option value="">{{ __('common.labels.all_statuses') }}</option>
-                @foreach (\App\Modules\Community\Enums\ResidentStatus::options() as $value => $label)<option value="{{ $value }}">{{ $label }}</option>@endforeach
-            </select>
-            <select wire:model.live="member" class="control w-auto" aria-label="{{ __('residents.fields.is_member') }}">
-                <option value="">{{ __('residents.filters.members_and_others') }}</option>
-                <option value="yes">{{ __('residents.filters.members_only') }}</option>
-                <option value="no">{{ __('residents.filters.non_members') }}</option>
-            </select>
-            <div class="flex items-center gap-1">
-                <input type="number" min="0" max="120" wire:model.live.debounce.500ms="ageMin" class="control w-20" placeholder="{{ __('residents.filters.age_min') }}" aria-label="{{ __('residents.filters.age_min') }}">
-                <span class="text-ink-subtle">–</span>
-                <input type="number" min="0" max="120" wire:model.live.debounce.500ms="ageMax" class="control w-20" placeholder="{{ __('residents.filters.age_max') }}" aria-label="{{ __('residents.filters.age_max') }}">
+        {{-- Search on its own line, then three short filters side by side (they stay in one row on a phone). --}}
+        <div class="space-y-2 border-b border-line px-4 py-3">
+            <x-ui.search :placeholder="__('residents.search_placeholder')" class="min-w-0" />
+            <div class="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center">
+                <select wire:model.live="area" class="control w-full min-w-0 sm:w-auto" aria-label="{{ __('households.fields.area') }}">
+                    <option value="">{{ __('households.filters.all_areas') }}</option>
+                    @foreach ($this->areas as $id => $name)<option value="{{ $id }}">{{ $name }}</option>@endforeach
+                </select>
+                <select wire:model.live="status" class="control w-full min-w-0 sm:w-auto" aria-label="{{ __('common.labels.status') }}">
+                    <option value="">{{ __('common.labels.all_statuses') }}</option>
+                    @foreach (\App\Modules\Community\Enums\ResidentStatus::options() as $value => $label)<option value="{{ $value }}">{{ $label }}</option>@endforeach
+                </select>
+                <select wire:model.live="member" class="control w-full min-w-0 sm:w-auto" aria-label="{{ __('residents.fields.is_member') }}">
+                    <option value="">{{ __('residents.filters.type_all') }}</option>
+                    <option value="yes">{{ __('residents.filters.type_members') }}</option>
+                    <option value="no">{{ __('residents.filters.type_others') }}</option>
+                </select>
+                @if ($search !== '' || $area !== '' || $gender !== '' || $status !== 'active' || $member !== '' || $ageMin !== '' || $ageMax !== '')
+                    <x-ui.button variant="ghost" size="sm" wire:click="clearFilters" icon="x" class="col-span-3 justify-self-start">{{ __('common.actions.clear_filters') }}</x-ui.button>
+                @endif
             </div>
-            @if ($search !== '' || $area !== '' || $gender !== '' || $status !== 'active' || $member !== '' || $ageMin !== '' || $ageMax !== '')
-                <x-ui.button variant="ghost" size="sm" wire:click="clearFilters" icon="x">{{ __('common.actions.clear_filters') }}</x-ui.button>
-            @endif
-        </x-ui.filter-bar>
+        </div>
 
         <x-ui.table wire:loading.class="opacity-60">
             <x-slot:head>

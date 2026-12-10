@@ -62,6 +62,9 @@ return [
     'filters' => [
         'all_genders' => 'ಎಲ್ಲಾ ಲಿಂಗಗಳು',
         'members_and_others' => 'ಸದಸ್ಯರು ಮತ್ತು ಇತರರು',
+        'type_all' => 'ಎಲ್ಲರೂ',
+        'type_members' => 'ಸದಸ್ಯರು',
+        'type_others' => 'ಸದಸ್ಯರಲ್ಲದವರು',
         'members_only' => 'ಸದಸ್ಯರು ಮಾತ್ರ',
         'non_members' => 'ಸದಸ್ಯರಲ್ಲದವರು ಮಾತ್ರ',
         'age_min' => 'ವಯಸ್ಸು ಇಂದ',

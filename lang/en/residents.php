@@ -61,6 +61,9 @@ return [
     'filters' => [
         'all_genders' => 'All genders',
         'members_and_others' => 'Members and non-members',
+        'type_all' => 'Everyone',
+        'type_members' => 'Members',
+        'type_others' => 'Non-members',
         'members_only' => 'Members only',
         'non_members' => 'Non-members only',
         'age_min' => 'Age from',

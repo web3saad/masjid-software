@@ -62,6 +62,9 @@ return [
     'filters' => [
         'all_genders' => 'എല്ലാ ലിംഗങ്ങളും',
         'members_and_others' => 'അംഗങ്ങളും അല്ലാത്തവരും',
+        'type_all' => 'എല്ലാവരും',
+        'type_members' => 'അംഗങ്ങൾ',
+        'type_others' => 'അംഗമല്ലാത്തവർ',
         'members_only' => 'അംഗങ്ങൾ മാത്രം',
         'non_members' => 'അംഗമല്ലാത്തവർ മാത്രം',
         'age_min' => 'വയസ്സ് മുതൽ',
