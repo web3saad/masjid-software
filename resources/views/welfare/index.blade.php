@@ -1,14 +1,14 @@
 <div>
     <x-ui.page-header :title="__('welfare.title')" :subtitle="__('welfare.subtitle')">
-        <x-ui.button variant="secondary" icon="download" wire:click="export" loading="export">{{ __('common.actions.export_csv') }}</x-ui.button>
+        <x-ui.button variant="secondary" icon="download" wire:click="export" loading="export" class="max-sm:hidden">{{ __('common.actions.export_csv') }}</x-ui.button>
         @can('welfare.manage')
             <x-ui.button :href="route('jamaat.welfare.create')" wire:navigate icon="plus">{{ __('welfare.actions.create') }}</x-ui.button>
         @endcan
     </x-ui.page-header>
 
     <x-ui.card :padded="false">
-        <x-ui.filter-bar>
-            <x-ui.search :placeholder="__('welfare.search_placeholder')" />
+        <x-ui.filter-bar class="max-sm:grid max-sm:grid-cols-2">
+            <x-ui.search :placeholder="__('welfare.search_placeholder')" class="min-w-0 max-sm:col-span-2" />
             <select wire:model.live="status" class="control w-auto" aria-label="{{ __('common.labels.status') }}">
                 <option value="">{{ __('common.labels.all_statuses') }}</option>
                 <option value="open">{{ __('welfare.filters.open') }}</option>
@@ -16,7 +16,7 @@
                     <option value="{{ $value }}">{{ $label }}</option>
                 @endforeach
             </select>
-            <select wire:model.live="category" class="control w-auto" aria-label="{{ __('common.labels.category') }}">
+            <select wire:model.live="category" class="control w-auto max-sm:hidden" aria-label="{{ __('common.labels.category') }}">
                 <option value="">{{ __('welfare.filters.all_categories') }}</option>
                 @foreach (\App\Modules\Welfare\Enums\WelfareCategory::options() as $value => $label)
                     <option value="{{ $value }}">{{ $label }}</option>
@@ -27,7 +27,24 @@
             @endif
         </x-ui.filter-bar>
 
-        <x-ui.table wire:loading.class="opacity-60">
+        {{-- Phones: one simple row per request. Larger screens: the table below. --}}
+        <ul class="divide-y divide-line md:hidden" wire:loading.class="opacity-60">
+            @forelse ($this->requests as $r)
+                <li wire:key="wm-{{ $r->id }}">
+                    <a href="{{ route('jamaat.welfare.show', $r) }}" wire:navigate class="flex items-start gap-3 px-4 py-3">
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-base font-medium text-ink">@if ($r->is_confidential)<x-ui.icon name="lock" class="mr-1 inline size-3.5 text-warning-700" />@endif{{ $r->applicant?->full_name }}</p>
+                            <p class="truncate text-xs text-ink-subtle">{{ collect([$r->category->label(), $r->household?->code])->filter()->implode(' · ') }}</p>
+                            <x-ui.badge :enum="$r->status" class="mt-1" />
+                        </div>
+                        <p class="tabular shrink-0 text-base font-semibold text-ink">{{ money($r->requested_amount) }}</p>
+                    </a>
+                </li>
+            @empty
+                <li><x-ui.empty-state icon="hand-heart" :title="__('welfare.empty')" /></li>
+            @endforelse
+        </ul>
+        <x-ui.table class="max-md:hidden" wire:loading.class="opacity-60">
             <x-slot:head>
                 <x-ui.th>{{ __('welfare.fields.request_no') }}</x-ui.th>
                 <x-ui.th>{{ __('welfare.fields.applicant') }}</x-ui.th>
