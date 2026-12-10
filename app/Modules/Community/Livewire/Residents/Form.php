@@ -8,6 +8,7 @@ use App\Core\Livewire\Concerns\LooksUpRecords;
 use App\Modules\Community\Enums\Gender;
 use App\Modules\Community\Enums\MaritalStatus;
 use App\Modules\Community\Enums\RelationToHead;
+use App\Modules\Community\Enums\Residence;
 use App\Modules\Community\Models\Household;
 use App\Modules\Community\Models\Resident;
 use App\Modules\Community\Services\DuplicateResidentDetector;
@@ -64,6 +65,8 @@ class Form extends Component
 
     public string $education = '';
 
+    public string $residence = 'india';
+
     public string $registration_date = '';
 
     public string $notes = '';
@@ -89,6 +92,7 @@ class Form extends Component
             $this->relation_to_head = (string) $resident->relation_to_head?->value;
             $this->gender = $resident->gender->value;
             $this->marital_status = (string) $resident->marital_status?->value;
+            $this->residence = $resident->residence?->value ?? Residence::India->value;
             $this->date_of_birth = (string) $resident->date_of_birth?->toDateString();
             $this->dob_is_approximate = $resident->dob_is_approximate;
             $this->registration_date = $resident->registration_date->toDateString();
@@ -122,6 +126,7 @@ class Form extends Component
             'address' => ['nullable', 'string', 'max:255'],
             'occupation' => ['nullable', 'string', 'max:120'],
             'education' => ['nullable', 'string', 'max:120'],
+            'residence' => ['required', Rule::enum(Residence::class)],
             'registration_date' => ['required', 'date', 'before_or_equal:today'],
             'notes' => ['nullable', 'string', 'max:2000'],
             'photo' => ['nullable', 'image', 'mimes:'.FileStorage::IMAGE_MIMES, 'max:5120'],

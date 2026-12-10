@@ -42,6 +42,7 @@
                         <x-ui.description :label="__('residents.fields.mobile')">{{ collect([$r->mobile, $r->alt_mobile])->filter()->implode(', ') ?: '—' }}</x-ui.description>
                         <x-ui.description :label="__('residents.fields.email')">{{ $r->email ?? '—' }}</x-ui.description>
                         <x-ui.description :label="__('residents.fields.occupation')">{{ $r->occupation ?? '—' }}</x-ui.description>
+                        <x-ui.description :label="__('residents.fields.residence')">{{ $r->residence?->label() ?? '—' }}</x-ui.description>
                         <x-ui.description :label="__('residents.fields.education')">{{ $r->education ?? '—' }}</x-ui.description>
                         <x-ui.description :label="__('residents.fields.registration_date')">{{ $r->registration_date->translatedFormat('d M Y') }}</x-ui.description>
                     </dl>

@@ -167,6 +167,7 @@ residents                               the person register
   address              varchar(255) null        only if different from household address
   occupation           varchar(120) null
   education            varchar(120) null
+  residence            varchar(10) IX           india|nri (default india)
   registration_date    date
   status               varchar(20) IX           active|inactive|relocated|deceased
   status_changed_on    date null

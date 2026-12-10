@@ -15,6 +15,7 @@ return [
     'household_status' => ['active' => 'സജീവം', 'inactive' => 'നിഷ്ക്രിയം', 'archived' => 'ആർക്കൈവ്'],
     'resident_status' => ['active' => 'സജീവം', 'inactive' => 'നിഷ്ക്രിയം', 'relocated' => 'താമസം മാറി', 'deceased' => 'മരണപ്പെട്ടു'],
     'gender' => ['male' => 'പുരുഷൻ', 'female' => 'സ്ത്രീ'],
+    'residence' => ['india' => 'ഇന്ത്യയിൽ താമസം', 'nri' => 'എൻആർഐ (വിദേശത്ത് താമസം)'],
     'relation_to_head' => [
         'head' => 'കുടുംബനാഥൻ', 'spouse' => 'ജീവിതപങ്കാളി', 'son' => 'മകൻ', 'daughter' => 'മകൾ', 'father' => 'പിതാവ്',
         'mother' => 'മാതാവ്', 'sibling' => 'സഹോദരൻ/സഹോദരി', 'grandchild' => 'പേരക്കുട്ടി', 'in_law' => 'ബന്ധു (മരുമകൻ/മരുമകൾ)', 'other' => 'മറ്റുള്ളവ',

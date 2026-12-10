@@ -15,6 +15,7 @@ return [
     'household_status' => ['active' => 'ಸಕ್ರಿಯ', 'inactive' => 'ನಿಷ್ಕ್ರಿಯ', 'archived' => 'ಆರ್ಕೈವ್'],
     'resident_status' => ['active' => 'ಸಕ್ರಿಯ', 'inactive' => 'ನಿಷ್ಕ್ರಿಯ', 'relocated' => 'ಸ್ಥಳಾಂತರಗೊಂಡ', 'deceased' => 'ಮರಣ ಹೊಂದಿದ'],
     'gender' => ['male' => 'ಪುರುಷ', 'female' => 'ಮಹಿಳೆ'],
+    'residence' => ['india' => 'ಭಾರತದಲ್ಲಿ ವಾಸ', 'nri' => 'ಎನ್‌ಆರ್‌ಐ (ವಿದೇಶದಲ್ಲಿ ವಾಸ)'],
     'relation_to_head' => [
         'head' => 'ಕುಟುಂಬದ ಮುಖ್ಯಸ್ಥ', 'spouse' => 'ಸಂಗಾತಿ', 'son' => 'ಮಗ', 'daughter' => 'ಮಗಳು', 'father' => 'ತಂದೆ',
         'mother' => 'ತಾಯಿ', 'sibling' => 'ಸಹೋದರ/ಸಹೋದರಿ', 'grandchild' => 'ಮೊಮ್ಮಗು', 'in_law' => 'ಸಂಬಂಧಿ (ಅಳಿಯ/ಸೊಸೆ)', 'other' => 'ಇತರ',

@@ -14,6 +14,7 @@ return [
     'household_status' => ['active' => 'Active', 'inactive' => 'Inactive', 'archived' => 'Archived'],
     'resident_status' => ['active' => 'Active', 'inactive' => 'Inactive', 'relocated' => 'Relocated', 'deceased' => 'Deceased'],
     'gender' => ['male' => 'Male', 'female' => 'Female'],
+    'residence' => ['india' => 'Lives in India', 'nri' => 'NRI (lives abroad)'],
     'relation_to_head' => [
         'head' => 'Head of family', 'spouse' => 'Spouse', 'son' => 'Son', 'daughter' => 'Daughter', 'father' => 'Father',
         'mother' => 'Mother', 'sibling' => 'Brother/Sister', 'grandchild' => 'Grandchild', 'in_law' => 'In-law', 'other' => 'Other',

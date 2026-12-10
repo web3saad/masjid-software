@@ -10,6 +10,7 @@ use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Community\Enums\Gender;
 use App\Modules\Community\Enums\MaritalStatus;
 use App\Modules\Community\Enums\RelationToHead;
+use App\Modules\Community\Enums\Residence;
 use App\Modules\Community\Enums\ResidentStatus;
 use App\Modules\Madrasa\Students\Models\Student;
 use App\Modules\Madrasa\Teachers\Models\Teacher;
@@ -37,7 +38,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
     'code', 'household_id', 'relation_to_head', 'is_member', 'full_name', 'full_name_local', 'gender',
     'date_of_birth', 'dob_is_approximate', 'father_name', 'mother_name', 'spouse_name', 'father_id',
     'mother_id', 'spouse_id', 'marital_status', 'mobile', 'alt_mobile', 'email', 'address', 'occupation',
-    'education', 'registration_date', 'status', 'status_changed_on', 'photo_file_id', 'notes',
+    'education', 'residence', 'registration_date', 'status', 'status_changed_on', 'photo_file_id', 'notes',
 ])]
 class Resident extends Model
 {
@@ -59,6 +60,7 @@ class Resident extends Model
             'gender' => Gender::class,
             'relation_to_head' => RelationToHead::class,
             'marital_status' => MaritalStatus::class,
+            'residence' => Residence::class,
             'status' => ResidentStatus::class,
             'date_of_birth' => 'date',
             'dob_is_approximate' => 'boolean',

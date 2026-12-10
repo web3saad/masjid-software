@@ -33,6 +33,7 @@ return [
         'email' => 'ഇമെയിൽ',
         'address' => 'വിലാസം',
         'occupation' => 'തൊഴിൽ',
+        'residence' => 'താമസം',
         'education' => 'വിദ്യാഭ്യാസം',
         'registration_date' => 'രജിസ്റ്റർ ചെയ്ത തീയതി',
         'photo' => 'ഫോട്ടോ',

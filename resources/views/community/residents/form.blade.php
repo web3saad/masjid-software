@@ -67,6 +67,12 @@
                 <x-form.field :label="__('residents.fields.mobile')" for="mobile" :hint="__('common.hints.mobile')">
                     <x-form.input name="mobile" wire:model.blur="mobile" inputmode="tel" maxlength="10" />
                 </x-form.field>
+                <x-form.field :label="__('residents.fields.occupation')" for="occupation">
+                    <x-form.input name="occupation" wire:model="occupation" maxlength="120" />
+                </x-form.field>
+                <x-form.field :label="__('residents.fields.residence')" for="residence" required>
+                    <x-form.select name="residence" wire:model="residence" :options="\App\Modules\Community\Enums\Residence::options()" />
+                </x-form.field>
             </div>
         </x-ui.card>
 
