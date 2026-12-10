@@ -11,12 +11,15 @@ use App\Modules\Madrasa\Academics\Services\AcademicService;
 use App\Modules\Madrasa\Examinations\Models\ExaminationSubject;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Validation\Rule;
+use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
-/** The subject list, and which subjects each class studies this year. Max and pass marks are set per examination. */
+/**
+ * The subjects each class studies this year. Type a name to add a subject to the selected class;
+ * a name that already exists is reused, a new one is created. Max and pass marks are set per examination.
+ */
 class Subjects extends Component
 {
     use HasToasts;
@@ -27,11 +30,11 @@ class Subjects extends Component
     #[Url(as: 'class')]
     public ?int $classId = null;
 
-    public ?int $addSubjectId = null;
+    public string $newName = '';
 
-    public bool $editing = false;
+    public bool $renaming = false;
 
-    public ?int $editingId = null;
+    public ?int $renamingId = null;
 
     public array $form = [];
 
@@ -49,10 +52,11 @@ class Subjects extends Component
         }
     }
 
+    /** Every subject name already in use, offered as suggestions while typing. */
     #[Computed]
-    public function subjects(): Collection
+    public function suggestions(): array
     {
-        return Subject::query()->orderBy('sort_order')->orderBy('code')->get();
+        return Subject::query()->where('is_active', true)->orderBy('sort_order')->get()->map(fn (Subject $s) => $s->name)->unique()->values()->all();
     }
 
     #[Computed]
@@ -72,30 +76,23 @@ class Subjects extends Component
             ->orderBy('sort_order')->get();
     }
 
-    public function addToClass(AcademicService $service): void
+    public function add(AcademicService $service): void
     {
         Gate::authorize('academics.manage');
-        $this->validate(['addSubjectId' => ['required', 'integer', Rule::exists('subjects', 'id')]]);
+        $this->validate(['newName' => ['required', 'string', 'max:80']], [], ['newName' => __('madrasa.subjects.name')]);
         abort_unless($this->yearId && $this->classId, 404);
 
-        $service->setClassSubject($this->yearId, $this->classId, $this->addSubjectId, '100', '40', $this->classSubjects->count());
-        $this->addSubjectId = null;
-        $this->refreshClass();
-    }
+        $name = trim(preg_replace('/\s+/u', ' ', $this->newName));
+        $subject = $this->findByName($name) ?? $this->createSubject($name);
 
-    /** Adds every default subject not yet in the class (100 marks, pass 40). */
-    public function addDefaults(AcademicService $service): void
-    {
-        Gate::authorize('academics.manage');
-        abort_unless($this->yearId && $this->classId, 404);
+        if ($this->classSubjects->contains('subject_id', $subject->id)) {
+            $this->toast(__('madrasa.subjects.already_in_class', ['name' => $subject->name]), 'danger');
 
-        $existing = $this->classSubjects->pluck('subject_id')->all();
-        foreach (Subject::query()->where('is_default', true)->where('is_active', true)->orderBy('sort_order')->get() as $i => $subject) {
-            if (! in_array($subject->id, $existing, true)) {
-                $service->setClassSubject($this->yearId, $this->classId, $subject->id, '100', '40', count($existing) + $i);
-            }
+            return;
         }
 
+        $service->setClassSubject($this->yearId, $this->classId, $subject->id, '100', '40', $this->classSubjects->count());
+        $this->newName = '';
         $this->refreshClass();
     }
 
@@ -115,53 +112,75 @@ class Subjects extends Component
         $this->refreshClass();
     }
 
-    public function editSubject(?int $id = null): void
+    public function rename(int $subjectId): void
     {
-        $s = $id ? Subject::findOrFail($id) : null;
-        $this->editingId = $s?->id;
+        Gate::authorize('academics.manage');
+        $s = Subject::findOrFail($subjectId);
+        $this->renamingId = $s->id;
         $this->form = [
-            'code' => $s?->code ?? '',
-            'name_en' => $s?->getTranslation('name', 'en', false) ?? '',
-            'name_kn' => $s?->getTranslation('name', 'kn', false) ?? '',
-            'name_ml' => $s?->getTranslation('name', 'ml', false) ?? '',
-            'is_default' => $s?->is_default ?? false,
-            'is_active' => $s?->is_active ?? true,
-            'sort_order' => (string) ($s?->sort_order ?? $this->subjects->count()),
+            'name_en' => $s->getTranslation('name', 'en', false) ?? '',
+            'name_kn' => $s->getTranslation('name', 'kn', false) ?? '',
+            'name_ml' => $s->getTranslation('name', 'ml', false) ?? '',
         ];
         $this->resetValidation();
-        $this->editing = true;
+        $this->renaming = true;
     }
 
-    public function saveSubject(): void
+    public function saveRename(): void
     {
         Gate::authorize('academics.manage');
         $v = $this->validate([
-            'form.code' => ['required', 'string', 'max:20', 'alpha_dash', Rule::unique('subjects', 'code')->ignore($this->editingId)],
             'form.name_en' => ['required', 'string', 'max:80'],
             'form.name_kn' => ['nullable', 'string', 'max:80'],
             'form.name_ml' => ['nullable', 'string', 'max:80'],
-            'form.is_default' => ['boolean'],
-            'form.is_active' => ['boolean'],
-            'form.sort_order' => ['required', 'integer', 'min:0', 'max:999'],
-        ], [], ['form.code' => __('madrasa.subjects.code'), 'form.name_en' => __('madrasa.subjects.name')])['form'];
+        ], [], ['form.name_en' => __('madrasa.subjects.name')])['form'];
 
-        $data = [
-            'code' => strtoupper($v['code']),
+        Subject::findOrFail($this->renamingId)->update([
             'name' => array_filter(['en' => $v['name_en'], 'kn' => $v['name_kn'], 'ml' => $v['name_ml']]),
-            'is_default' => (bool) $v['is_default'],
-            'is_active' => (bool) $v['is_active'],
-            'sort_order' => (int) $v['sort_order'],
-        ];
+        ]);
 
-        $this->editingId ? Subject::findOrFail($this->editingId)->update($data) : Subject::create($data);
-        $this->editing = false;
-        unset($this->subjects);
+        $this->renaming = false;
+        unset($this->classSubjects, $this->suggestions);
         $this->toast(__('accounting.setup.saved'));
+    }
+
+    /** An existing subject whose name (in any language) matches, ignoring case. */
+    private function findByName(string $name): ?Subject
+    {
+        $key = mb_strtolower($name);
+
+        return Subject::query()->get()->first(fn (Subject $s) => collect($s->getTranslations('name'))
+            ->contains(fn ($translated) => mb_strtolower(trim((string) $translated)) === $key));
+    }
+
+    private function createSubject(string $name): Subject
+    {
+        $locale = app()->getLocale();
+
+        return Subject::create([
+            'code' => $this->uniqueCode($name),
+            'name' => array_filter(['en' => $name, $locale => $name]),
+            'is_default' => false,
+            'is_active' => true,
+            'sort_order' => Subject::withTrashed()->count(),
+        ]);
+    }
+
+    private function uniqueCode(string $name): string
+    {
+        $base = Str::upper(Str::limit(Str::slug($name, '_'), 14, '')) ?: 'SUBJECT';
+        $code = $base;
+
+        for ($i = 2; Subject::withTrashed()->where('code', $code)->exists(); $i++) {
+            $code = $base.'_'.$i;
+        }
+
+        return $code;
     }
 
     private function refreshClass(): void
     {
-        unset($this->classSubjects);
+        unset($this->classSubjects, $this->suggestions);
     }
 
     public function render()

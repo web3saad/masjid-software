@@ -5,8 +5,10 @@ use App\Models\User;
 use App\Modules\Community\Models\Resident;
 use App\Modules\Madrasa\Academics\Models\AcademicYear;
 use App\Modules\Madrasa\Academics\Models\Division;
+use App\Modules\Madrasa\Academics\Models\ClassSubject;
 use App\Modules\Madrasa\Academics\Models\Subject;
 use App\Modules\Madrasa\Academics\Services\AcademicService;
+use App\Modules\Madrasa\Livewire\Academics\Subjects as SubjectsPage;
 use App\Modules\Madrasa\Livewire\Students\Form as StudentForm;
 use App\Modules\Madrasa\Livewire\Students\Promotions;
 use App\Modules\Madrasa\Livewire\Teachers\Form as TeacherForm;
@@ -194,4 +196,27 @@ it('prints ID cards for a division', function () {
 
     $this->get(route('madrasa.students.id-cards', ['division' => $this->m['division']->id]))
         ->assertOk()->assertSee('Card Holder')->assertSee('STU-00001');
+});
+
+it('adds subjects to a class by name, reusing an existing subject and creating a new one', function () {
+    $this->actingAs($this->admin);
+    $class = $this->m['class'];
+    $other = $this->m['nextDivision']->madrasaClass;
+    $page = fn () => Livewire::test(SubjectsPage::class)
+        ->set('yearId', $this->m['year']->id);
+
+    $page()->set('classId', $class->id)->set('newName', 'Quran Recitation')->call('add')->assertHasNoErrors();
+    $subject = Subject::where('code', 'like', 'QURAN%')->sole();
+
+    // The same name, in any case, in another class reuses the subject rather than creating a duplicate.
+    $page()->set('classId', $other->id)->set('newName', '  quran   recitation ')->call('add')->assertHasNoErrors();
+    expect(Subject::where('code', 'like', 'QURAN%')->count())->toBe(1)
+        ->and(ClassSubject::where('subject_id', $subject->id)->count())->toBe(2)
+        ->and((float) ClassSubject::where('class_id', $class->id)->value('max_marks'))->toBe(100.0);
+
+    // Adding it twice to the same class does nothing.
+    $page()->set('classId', $class->id)->set('newName', 'Quran Recitation')->call('add')->assertDispatched('toast', type: 'danger');
+    expect(ClassSubject::where('class_id', $class->id)->count())->toBe(1);
+
+    $page()->set('classId', $class->id)->set('newName', '')->call('add')->assertHasErrors('newName');
 });
