@@ -30,23 +30,19 @@
             </x-ui.filter-bar>
 
             @if ($yearId && $classId)
-                <form wire:submit="saveMarks">
+                <div>
                     <x-ui.table>
                         <x-slot:head>
                             <x-ui.th>{{ __('madrasa.subjects.name') }}</x-ui.th>
-                            <x-ui.th class="w-28">{{ __('madrasa.subjects.max_marks') }}</x-ui.th>
-                            <x-ui.th class="w-28">{{ __('madrasa.subjects.pass_marks') }}</x-ui.th>
                             <x-ui.th class="w-10"></x-ui.th>
                         </x-slot:head>
                         @forelse ($this->classSubjects as $cs)
                             <tr wire:key="cs-{{ $cs->id }}">
                                 <x-ui.td>{{ $cs->subject->name }}</x-ui.td>
-                                <x-ui.td><x-form.input name="marks.{{ $cs->id }}.max_marks" type="number" step="0.5" min="1" wire:model="marks.{{ $cs->id }}.max_marks" class="tabular" /></x-ui.td>
-                                <x-ui.td><x-form.input name="marks.{{ $cs->id }}.pass_marks" type="number" step="0.5" min="0" wire:model="marks.{{ $cs->id }}.pass_marks" class="tabular" /></x-ui.td>
                                 <x-ui.td><x-ui.button size="sm" variant="ghost" icon="x" wire:click="removeFromClass({{ $cs->id }})"><span class="sr-only">{{ __('common.actions.remove') }}</span></x-ui.button></x-ui.td>
                             </tr>
                         @empty
-                            <tr><td colspan="4"><x-ui.empty-state compact icon="book-open" :title="__('madrasa.subjects.none_for_class')" /></td></tr>
+                            <tr><td colspan="2"><x-ui.empty-state compact icon="book-open" :title="__('madrasa.subjects.none_for_class')" /></td></tr>
                         @endforelse
                     </x-ui.table>
                     <div class="flex flex-wrap items-center gap-2 border-t border-line px-5 py-3">
@@ -58,12 +54,8 @@
                         </select>
                         <x-ui.button size="sm" variant="secondary" icon="plus" wire:click="addToClass">{{ __('common.actions.add') }}</x-ui.button>
                         <x-ui.button size="sm" variant="ghost" wire:click="addDefaults">{{ __('madrasa.subjects.add_defaults') }}</x-ui.button>
-                        <span class="flex-1"></span>
-                        @if ($this->classSubjects->isNotEmpty())
-                            <x-ui.button type="submit" size="sm" loading="saveMarks">{{ __('common.actions.save') }}</x-ui.button>
-                        @endif
                     </div>
-                </form>
+                </div>
             @else
                 <x-ui.empty-state compact icon="school" :title="__('madrasa.subjects.pick_class')" />
             @endif

@@ -3,7 +3,6 @@
 namespace App\Modules\Madrasa\Livewire\Academics;
 
 use App\Core\Livewire\Concerns\HasToasts;
-use App\Core\Support\Exceptions\BusinessRuleException;
 use App\Modules\Madrasa\Academics\Models\AcademicYear;
 use App\Modules\Madrasa\Academics\Models\ClassSubject;
 use App\Modules\Madrasa\Academics\Models\MadrasaClass;
@@ -17,7 +16,7 @@ use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
-/** The subject list, and which subjects each class studies this year (with marks). */
+/** The subject list, and which subjects each class studies this year. Max and pass marks are set per examination. */
 class Subjects extends Component
 {
     use HasToasts;
@@ -27,9 +26,6 @@ class Subjects extends Component
 
     #[Url(as: 'class')]
     public ?int $classId = null;
-
-    /** class_subject id => ['max_marks' => …, 'pass_marks' => …] */
-    public array $marks = [];
 
     public ?int $addSubjectId = null;
 
@@ -44,14 +40,12 @@ class Subjects extends Component
         Gate::authorize('academics.manage');
         $this->yearId ??= AcademicYear::current()?->id ?? AcademicYear::query()->orderByDesc('starts_on')->value('id');
         $this->classId ??= MadrasaClass::query()->where('is_active', true)->orderBy('level')->value('id');
-        $this->loadMarks();
     }
 
     public function updated(string $property): void
     {
         if (in_array($property, ['yearId', 'classId'], true)) {
             unset($this->classSubjects);
-            $this->loadMarks();
         }
     }
 
@@ -100,29 +94,6 @@ class Subjects extends Component
             if (! in_array($subject->id, $existing, true)) {
                 $service->setClassSubject($this->yearId, $this->classId, $subject->id, '100', '40', count($existing) + $i);
             }
-        }
-
-        $this->refreshClass();
-    }
-
-    public function saveMarks(AcademicService $service): void
-    {
-        Gate::authorize('academics.manage');
-        $this->validate([
-            'marks.*.max_marks' => ['required', 'numeric', 'min:1', 'max:999'],
-            'marks.*.pass_marks' => ['required', 'numeric', 'min:0', 'max:999'],
-        ]);
-
-        try {
-            foreach ($this->classSubjects as $cs) {
-                $m = $this->marks[$cs->id] ?? null;
-                if ($m) {
-                    $service->setClassSubject($cs->academic_year_id, $cs->class_id, $cs->subject_id, (string) $m['max_marks'], (string) $m['pass_marks'], $cs->sort_order);
-                }
-            }
-            $this->toast(__('accounting.setup.saved'));
-        } catch (BusinessRuleException $e) {
-            $this->toast($e->getMessage(), 'danger');
         }
 
         $this->refreshClass();
@@ -188,17 +159,9 @@ class Subjects extends Component
         $this->toast(__('accounting.setup.saved'));
     }
 
-    private function loadMarks(): void
-    {
-        $this->marks = $this->classSubjects->mapWithKeys(fn (ClassSubject $cs) => [
-            $cs->id => ['max_marks' => (float) $cs->max_marks, 'pass_marks' => (float) $cs->pass_marks],
-        ])->all();
-    }
-
     private function refreshClass(): void
     {
         unset($this->classSubjects);
-        $this->loadMarks();
     }
 
     public function render()

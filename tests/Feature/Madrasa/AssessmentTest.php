@@ -17,6 +17,7 @@ use App\Modules\Madrasa\Examinations\Services\ExaminationService;
 use App\Modules\Madrasa\Examinations\Services\MarksService;
 use App\Modules\Madrasa\Examinations\Services\ResultService;
 use App\Modules\Madrasa\Livewire\Attendance\Sheet;
+use App\Modules\Madrasa\Livewire\Exams\Form as ExamForm;
 use App\Modules\Madrasa\Livewire\Exams\Show;
 use App\Modules\Madrasa\Livewire\Marks\EntryGrid;
 use App\Modules\Madrasa\Students\Models\Student;
@@ -123,6 +124,29 @@ it('copies class subjects into a new exam and follows the status flow', function
     expect($x->status)->toBe(ExamStatus::MarksEntry)
         ->and($x->examinationSubjects()->count())->toBe(2)
         ->and(fn () => app(ExaminationService::class)->transition($x, ExamStatus::Published))->toThrow(BusinessRuleException::class);
+});
+
+it('sets max and pass marks per exam from the exam form', function () {
+    $x = madrasaExamWithResults($this->admin, $this->m, compute: false);
+    $key = $this->m['class']->id.'_'.$x['subject']->id;
+
+    $this->actingAs($this->admin);
+    Livewire::test(ExamForm::class)
+        ->set('academic_year_id', $this->m['year']->id)
+        ->set('name', 'Half-yearly')->set('type', 'half_yearly')
+        ->set('starts_on', now()->toDateString())->set('ends_on', now()->toDateString())
+        ->set('classIds', [(string) $this->m['class']->id])
+        ->assertSet("marks.{$key}.max_marks", 100.0)
+        ->set("marks.{$key}.max_marks", 50)->set("marks.{$key}.pass_marks", 60)
+        ->call('save')->assertHasErrors("marks.{$key}.pass_marks")
+        ->set("marks.{$key}.pass_marks", 20)
+        ->call('save')->assertHasNoErrors();
+
+    $half = ExaminationSubject::where('subject_id', $x['subject']->id)->where('examination_id', '!=', $x['exam']->id)->sole();
+    $quarterly = ExaminationSubject::where('subject_id', $x['subject']->id)->where('examination_id', $x['exam']->id)->sole();
+
+    expect((float) $half->max_marks)->toBe(50.0)->and((float) $half->pass_marks)->toBe(20.0)
+        ->and((float) $quarterly->max_marks)->toBe(100.0)->and((float) $quarterly->pass_marks)->toBe(35.0);
 });
 
 it('lets only the subject teacher enter marks, within range, and locks them on submit', function () {

@@ -34,7 +34,7 @@
             <div class="grid gap-2 sm:grid-cols-3">
                 @foreach ($this->options['classes'] as $c)
                     <label class="flex items-center gap-2 rounded-md border border-line px-3 py-2 text-sm {{ $c['ready'] ? '' : 'opacity-60' }}">
-                        <input type="checkbox" wire:model="classIds" value="{{ $c['id'] }}" class="accent-brand-700" @disabled(! $c['ready'])>
+                        <input type="checkbox" wire:model.live="classIds" value="{{ $c['id'] }}" class="accent-brand-700" @disabled(! $c['ready'])>
                         <span>{{ $c['name'] }}</span>
                         @unless ($c['ready'])<span class="text-[11px] text-ink-subtle">({{ __('madrasa.exams.no_subjects') }})</span>@endunless
                     </label>
@@ -42,6 +42,30 @@
             </div>
             @error('classIds')<p class="mt-2 text-xs text-danger-700">{{ $message }}</p>@enderror
         </x-ui.card>
+
+        @if ($this->markRows !== [])
+            <x-ui.card :title="__('madrasa.exams.marks')" :description="__('madrasa.exams.marks_help')" :padded="false">
+                <x-ui.table>
+                    <x-slot:head>
+                        <x-ui.th>{{ __('madrasa.subjects.name') }}</x-ui.th>
+                        <x-ui.th class="w-32">{{ __('madrasa.subjects.max_marks') }}</x-ui.th>
+                        <x-ui.th class="w-32">{{ __('madrasa.subjects.pass_marks') }}</x-ui.th>
+                    </x-slot:head>
+                    @foreach ($this->markRows as $group)
+                        <tr wire:key="mc-{{ $loop->index }}-{{ $group['class'] }}" class="bg-surface-muted">
+                            <td colspan="3" class="px-5 py-2 text-xs font-semibold uppercase tracking-wide text-ink-muted">{{ $group['class'] }}</td>
+                        </tr>
+                        @foreach ($group['subjects'] as $s)
+                            <tr wire:key="m-{{ $s['key'] }}">
+                                <x-ui.td>{{ $s['name'] }}</x-ui.td>
+                                <x-ui.td><x-form.input name="marks.{{ $s['key'] }}.max_marks" type="number" step="0.5" min="1" wire:model="marks.{{ $s['key'] }}.max_marks" class="tabular" /></x-ui.td>
+                                <x-ui.td><x-form.input name="marks.{{ $s['key'] }}.pass_marks" type="number" step="0.5" min="0" wire:model="marks.{{ $s['key'] }}.pass_marks" class="tabular" /></x-ui.td>
+                            </tr>
+                        @endforeach
+                    @endforeach
+                </x-ui.table>
+            </x-ui.card>
+        @endif
 
         <div class="flex justify-end gap-2">
             <x-ui.button variant="secondary" :href="$examId ? route('madrasa.exams.show', $examId) : route('madrasa.exams.index')" wire:navigate>{{ __('common.actions.cancel') }}</x-ui.button>

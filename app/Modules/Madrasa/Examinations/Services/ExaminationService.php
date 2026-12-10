@@ -28,37 +28,52 @@ class ExaminationService
         'archived' => [],
     ];
 
+    /** Marks a new exam subject starts with until the exam form sets them. */
+    public const DEFAULT_MAX = '100';
+
+    public const DEFAULT_PASS = '40';
+
     public function __construct(private readonly AuditLogger $audit) {}
 
     /**
      * @param  array<string, mixed>  $data  academic_year_id, name, type, grade_scale_id, starts_on, ends_on
-     * @param  list<int>  $classIds  classes sitting the exam; their class subjects and marks are copied
+     * @param  list<int>  $classIds  classes sitting the exam; their class subjects are copied
+     * @param  array<string, array{max_marks: numeric, pass_marks: numeric}>  $marks  "{classId}_{subjectId}" => this exam's marks
      */
-    public function create(array $data, array $classIds): Examination
+    public function create(array $data, array $classIds, array $marks = []): Examination
     {
-        return DB::transaction(function () use ($data, $classIds): Examination {
+        return DB::transaction(function () use ($data, $classIds, $marks): Examination {
             $exam = Examination::create($data + ['status' => ExamStatus::Draft]);
-            $this->syncClasses($exam, $classIds);
+            $this->syncClasses($exam, $classIds, $marks);
 
             return $exam;
         });
     }
 
-    /** @param list<int> $classIds */
-    public function update(Examination $exam, array $data, array $classIds): void
+    /**
+     * @param  list<int>  $classIds
+     * @param  array<string, array{max_marks: numeric, pass_marks: numeric}>  $marks
+     */
+    public function update(Examination $exam, array $data, array $classIds, array $marks = []): void
     {
         if (! in_array($exam->status, [ExamStatus::Draft, ExamStatus::Scheduled], true)) {
             throw BusinessRuleException::because('madrasa.exams.errors.not_editable');
         }
 
-        DB::transaction(function () use ($exam, $data, $classIds): void {
+        DB::transaction(function () use ($exam, $data, $classIds, $marks): void {
             $exam->update($data);
-            $this->syncClasses($exam, $classIds);
+            $this->syncClasses($exam, $classIds, $marks);
         });
     }
 
-    /** @param list<int> $classIds */
-    private function syncClasses(Examination $exam, array $classIds): void
+    /**
+     * Exam subjects follow the classes' subjects; max and pass marks are set per exam.
+     * A subject with no marks given keeps its current marks; a new one starts from the stored class default.
+     *
+     * @param  list<int>  $classIds
+     * @param  array<string, array{max_marks: numeric, pass_marks: numeric}>  $marks
+     */
+    private function syncClasses(Examination $exam, array $classIds, array $marks): void
     {
         $classIds = array_values(array_unique(array_map('intval', $classIds)));
 
@@ -83,10 +98,21 @@ class ExaminationService
             }
 
             foreach ($subjects as $cs) {
-                ExaminationSubject::query()->firstOrCreate(
+                $es = ExaminationSubject::query()->firstOrNew(
                     ['examination_id' => $exam->id, 'class_id' => $classId, 'subject_id' => $cs->subject_id],
-                    ['max_marks' => $cs->max_marks, 'pass_marks' => $cs->pass_marks],
                 );
+                $given = $marks[$classId.'_'.$cs->subject_id] ?? null;
+
+                if ($given !== null) {
+                    if ((float) $given['pass_marks'] > (float) $given['max_marks']) {
+                        throw BusinessRuleException::because('madrasa.errors.pass_above_max');
+                    }
+                    $es->fill(['max_marks' => $given['max_marks'], 'pass_marks' => $given['pass_marks']]);
+                } elseif (! $es->exists) {
+                    $es->fill(['max_marks' => $cs->max_marks ?? self::DEFAULT_MAX, 'pass_marks' => $cs->pass_marks ?? self::DEFAULT_PASS]);
+                }
+
+                $es->save();
             }
         }
     }
