@@ -13,15 +13,15 @@
 @endphp
 
 <{{ $tag }} @if ($href) href="{{ $href }}" wire:navigate @endif
-    {{ $attributes->merge(['class' => 'flex items-start gap-3 rounded-lg border border-line bg-surface p-4 shadow-xs'.($href ? ' transition-colors hover:border-line-strong' : '')]) }}>
+    {{ $attributes->merge(['class' => 'flex min-w-0 items-start gap-2 rounded-lg border border-line bg-surface p-3 shadow-xs sm:gap-3 sm:p-4'.($href ? ' transition-colors hover:border-line-strong' : '')]) }}>
     @if ($icon)
-        <span class="grid size-9 shrink-0 place-items-center rounded-md {{ $iconTones[$tone] ?? $iconTones['brand'] }}">
+        <span class="hidden size-9 shrink-0 place-items-center rounded-md sm:grid {{ $iconTones[$tone] ?? $iconTones['brand'] }}">
             <x-ui.icon :name="$icon" class="size-[18px]" />
         </span>
     @endif
-    <div class="min-w-0">
+    <div class="min-w-0 flex-1">
         <p class="truncate text-xs font-medium text-ink-muted">{{ $label }}</p>
-        <p class="tabular mt-1 text-2xl font-semibold leading-tight text-ink">{{ $value }}</p>
+        <p class="tabular mt-1 break-words text-lg font-semibold leading-tight text-ink sm:text-2xl">{{ $value }}</p>
         @if ($hint)
             <p class="mt-1 truncate text-xs text-ink-subtle">{{ $hint }}</p>
         @endif

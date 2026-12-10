@@ -1,6 +1,6 @@
 {{-- Collect / WhatsApp / more, for one pending row. $target is the id the component's actions expect. --}}
-@props(['target', 'household', 'link', 'reminded' => null, 'open' => true])
-<div class="flex items-center justify-end gap-1.5">
+@props(['target', 'household', 'link', 'reminded' => null, 'open' => true, 'start' => false])
+<div {{ $attributes->merge(['class' => 'flex flex-wrap items-center gap-1.5 '.($start ? 'justify-start' : 'justify-end')]) }}>
     @if ($open)
         @can('accounts.record')
             <x-ui.button size="sm" icon="hand-coins" wire:click="collect({{ $target }})">{{ __('accounting.collections.actions.collect') }}</x-ui.button>
