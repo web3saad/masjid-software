@@ -2,6 +2,7 @@
 
 // DRAFT translation (Kannada) — requires native-speaker review before go-live.
 return [
+    'more' => 'ಇನ್ನಷ್ಟು',
     'groups' => [
         'jamaat' => 'ಜಮಾಅತ್',
         'madrasa' => 'ಮದ್ರಸ',

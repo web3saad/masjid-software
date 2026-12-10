@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'more' => 'More',
     'groups' => [
         'jamaat' => 'Jamaat',
         'madrasa' => 'Madrasa',
