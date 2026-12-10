@@ -28,7 +28,7 @@
                 @forelse ($this->enrollments as $e)
                     <tr wire:key="p-{{ $e->id }}">
                         <x-ui.td>{{ $e->roll_number }}</x-ui.td>
-                        <x-ui.td class="font-medium">{{ $e->student->resident->full_name }}</x-ui.td>
+                        <x-ui.td class="font-medium">{{ $e->student->full_name }}</x-ui.td>
                         <x-ui.td>
                             <select wire:model.live="rows.{{ $e->id }}.action" class="control w-auto" aria-label="{{ __('madrasa.promotions.action') }}">
                                 @foreach (\App\Modules\Madrasa\Students\Services\StudentService::PROMOTION_ACTIONS as $a)

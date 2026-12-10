@@ -37,7 +37,7 @@ class MonthlyAttendanceReport extends MadrasaReport
     public function rows(array $filters, User $user): array
     {
         $start = CarbonImmutable::createFromFormat('!Y-m', $filters['month']);
-        $enrollments = StudentEnrollment::query()->with(['division.madrasaClass', 'student.resident:id,full_name'])
+        $enrollments = StudentEnrollment::query()->with(['division.madrasaClass', 'student'])
             ->whereIn('division_id', $this->divisionIds($user, $filters['division']))->get();
 
         $counts = DB::table('attendance')->whereIn('student_enrollment_id', $enrollments->pluck('id'))
@@ -52,7 +52,7 @@ class MonthlyAttendanceReport extends MadrasaReport
                 [$p, $l, $a, $v] = [(int) ($c['present'] ?? 0), (int) ($c['late'] ?? 0), (int) ($c['absent'] ?? 0), (int) ($c['leave'] ?? 0)];
                 $total = $p + $l + $a + $v;
 
-                return [$e->division->label(), $e->roll_number, $e->student->resident->full_name, $p, $l, $a, $v, $total, $this->percent($p + $l, $total)];
+                return [$e->division->label(), $e->roll_number, $e->student->full_name, $p, $l, $a, $v, $total, $this->percent($p + $l, $total)];
             })->values()->all();
     }
 }

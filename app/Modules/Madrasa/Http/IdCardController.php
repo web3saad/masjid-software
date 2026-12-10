@@ -15,7 +15,7 @@ class IdCardController
         $division = Division::with(['madrasaClass', 'academicYear'])->findOrFail((int) $request->query('division'));
 
         $enrollments = $division->enrollments()->where('status', EnrollmentStatus::Active)
-            ->with('student.resident.photo')
+            ->with('student')
             ->orderBy('roll_number')->get();
 
         return view('madrasa.print.id-cards', compact('division', 'enrollments'));

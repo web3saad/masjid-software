@@ -40,11 +40,11 @@ class MeritListReport extends MadrasaReport
             return [];
         }
 
-        return ReportCard::query()->with(['enrollment.division.madrasaClass', 'enrollment.student.resident:id,full_name'])
+        return ReportCard::query()->with(['enrollment.division.madrasaClass', 'enrollment.student'])
             ->where('examination_id', (int) $filters['exam'])->whereNotNull('rank')
             ->whereHas('enrollment', fn ($q) => $q->whereIn('division_id', $this->divisionIds($user, $filters['division'])))
             ->get()->sortBy(fn ($c) => [$c->enrollment->division->madrasaClass->level, $c->enrollment->division->name, $c->rank])
-            ->map(fn ($c) => [$c->enrollment->division->label(), $c->rank, $c->enrollment->student->resident->full_name,
+            ->map(fn ($c) => [$c->enrollment->division->label(), $c->rank, $c->enrollment->student->full_name,
                 MarksService::fmt($c->total_obtained).'/'.MarksService::fmt($c->total_max), $c->percentage, $c->grade])
             ->values()->all();
     }

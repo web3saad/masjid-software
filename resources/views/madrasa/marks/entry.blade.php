@@ -32,11 +32,11 @@
             @forelse ($this->enrollments as $e)
                 <tr wire:key="m-{{ $e->id }}">
                     <x-ui.td class="font-mono text-xs">{{ $e->roll_number }}</x-ui.td>
-                    <x-ui.td class="font-medium">{{ $e->student->resident->full_name }}</x-ui.td>
+                    <x-ui.td class="font-medium">{{ $e->student->full_name }}</x-ui.td>
                     <x-ui.td>
                         <input type="number" step="0.5" min="0" max="{{ $es->max_marks }}" inputmode="decimal"
                             wire:model="rows.{{ $e->id }}.marks" @disabled(! $open || ($rows[$e->id]['absent'] ?? false))
-                            class="control tabular w-24" aria-label="{{ __('madrasa.marks.marks') }} {{ $e->student->resident->full_name }}">
+                            class="control tabular w-24" aria-label="{{ __('madrasa.marks.marks') }} {{ $e->student->full_name }}">
                     </x-ui.td>
                     <x-ui.td class="text-center">
                         <input type="checkbox" wire:model.live="rows.{{ $e->id }}.absent" @disabled(! $open) class="size-4 accent-brand-700" aria-label="{{ __('madrasa.marks.absent') }}">

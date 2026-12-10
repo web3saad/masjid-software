@@ -37,8 +37,8 @@
                         <p class="text-xs text-ink-muted">{{ $s->admission_no }}</p>
                     </x-ui.td>
                     <x-ui.td>
-                        <p class="font-medium text-ink">{{ $s->resident->full_name }}</p>
-                        <p class="text-xs text-ink-muted">{{ $s->resident->gender?->label() }}</p>
+                        <p class="font-medium text-ink">{{ $s->full_name }}</p>
+                        <p class="text-xs text-ink-muted">{{ $s->gender?->label() }}</p>
                     </x-ui.td>
                     <x-ui.td class="hidden md:table-cell">{{ $s->currentEnrollment?->division?->label() ?? '—' }}</x-ui.td>
                     <x-ui.td class="hidden md:table-cell">{{ $s->currentEnrollment?->roll_number ?? '—' }}</x-ui.td>

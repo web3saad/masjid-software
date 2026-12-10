@@ -45,7 +45,6 @@ class Show extends Component
     public function student(): Student
     {
         return Student::with([
-            'resident.household:id,code', 'guardian:id,full_name,code',
             'enrollments' => fn ($q) => $q->with(['academicYear', 'division.madrasaClass'])->orderByDesc('academic_year_id'),
         ])->findOrFail($this->studentId);
     }
@@ -111,6 +110,6 @@ class Show extends Component
     public function render()
     {
         return view('madrasa.students.show', ['canManage' => auth()->user()->can('students.manage')])
-            ->title($this->student->resident->full_name);
+            ->title($this->student->full_name);
     }
 }

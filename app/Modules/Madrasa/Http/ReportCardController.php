@@ -13,7 +13,7 @@ class ReportCardController
 {
     public function __invoke(Request $request, ReportCard $reportCard): View
     {
-        $reportCard->load(['examination.academicYear', 'enrollment.division.madrasaClass', 'enrollment.student.resident']);
+        $reportCard->load(['examination.academicYear', 'enrollment.division.madrasaClass', 'enrollment.student']);
         $user = $request->user();
 
         if (! $user->can('exams.manage')) {

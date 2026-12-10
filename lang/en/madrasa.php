@@ -154,6 +154,7 @@ return [
         'roll' => 'Roll',
         'search_placeholder' => 'Search name, student ID or admission no.',
         'all_divisions' => 'All divisions',
+        'details' => 'Student details',
         'admission' => 'Admission',
         'admission_date' => 'Admission date',
         'division_hint' => 'Optional: enrol straight away in a division of the current year.',

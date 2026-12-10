@@ -470,7 +470,9 @@ class DevelopmentSeeder extends Seeder
         foreach ($children as $i => $child) {
             $division = $divisions[$i % count($divisions)];
             $student = Student::create([
-                'code' => sprintf('STU-%05d', $i + 1), 'admission_no' => sprintf('ADM-%04d', $i + 1), 'resident_id' => $child->id,
+                'code' => sprintf('STU-%05d', $i + 1), 'admission_no' => sprintf('ADM-%04d', $i + 1),
+                'full_name' => $child->full_name, 'full_name_local' => $child->full_name_local, 'gender' => $child->gender,
+                'date_of_birth' => $child->date_of_birth, 'father_name' => $child->father_name, 'mother_name' => $child->mother_name,
                 'admission_date' => $year->starts_on, 'guardian_name' => $child->father_name, 'guardian_relation' => 'father',
                 'guardian_mobile' => $child->household->mobile,
             ]);

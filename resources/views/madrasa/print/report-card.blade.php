@@ -1,6 +1,6 @@
 @php($fmt = [\App\Modules\Madrasa\Examinations\Services\MarksService::class, 'fmt'])
 @php($e = $card->enrollment)
-@php($r = $e->student->resident)
+@php($r = $e->student)
 <x-layouts.print :title="__('madrasa.results.report_card')">
     <x-slot:meta>
         <p class="font-semibold text-ink">{{ $exam->name }}</p>

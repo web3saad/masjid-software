@@ -5,15 +5,13 @@ namespace App\Modules\Madrasa\Students\Services;
 use App\Core\Audit\AuditLogger;
 use App\Core\Sequences\SequenceGenerator;
 use App\Core\Support\Exceptions\BusinessRuleException;
-use App\Modules\Community\Enums\ResidentHistoryEvent;
-use App\Modules\Community\Models\Resident;
-use App\Modules\Community\Services\ResidentService;
 use App\Modules\Madrasa\Academics\Enums\AcademicYearStatus;
 use App\Modules\Madrasa\Academics\Models\Division;
 use App\Modules\Madrasa\Students\Enums\EnrollmentStatus;
 use App\Modules\Madrasa\Students\Enums\StudentStatus;
 use App\Modules\Madrasa\Students\Models\Student;
 use App\Modules\Madrasa\Students\Models\StudentEnrollment;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
 /** Admissions, enrolment in a division, year-end promotion and leaving. */
@@ -23,34 +21,24 @@ class StudentService
 
     public function __construct(
         private readonly SequenceGenerator $sequences,
-        private readonly ResidentService $residents,
         private readonly AuditLogger $audit,
     ) {}
 
     /**
-     * @param  int|array<string, mixed>  $person  existing resident id, or details of a new (non-member) person
-     * @param  array<string, mixed>  $data  admission_no?, admission_date, guardian_*, previous_institution, notes
+     * @param  array<string, mixed>  $person  the student's own details: full_name, full_name_local, gender, date_of_birth, father_name, mother_name, mobile, address
+     * @param  array<string, mixed>  $data  admission_date, guardian_*, previous_institution, notes
      */
-    public function admit(int|array $person, array $data, ?Division $division = null): Student
+    public function admit(array $person, array $data, ?Division $division = null): Student
     {
         return DB::transaction(function () use ($person, $data, $division): Student {
-            $resident = is_int($person)
-                ? Resident::query()->findOrFail($person)
-                : $this->residents->register($person + ['is_member' => false]);
-
-            if (Student::withTrashed()->where('resident_id', $resident->id)->exists()) {
-                throw BusinessRuleException::because('madrasa.students.errors.already_student');
-            }
-
             $year = now()->year;
-            $student = Student::create(array_filter($data, fn ($v) => $v !== null && $v !== '') + [
+            $details = Arr::only($person, ['full_name', 'full_name_local', 'gender', 'date_of_birth', 'father_name', 'mother_name', 'mobile', 'address']);
+
+            $student = Student::create(array_filter($details + $data, fn ($v) => $v !== null && $v !== '') + [
                 'code' => $this->sequences->next('student', 'STU-', 5),
                 'admission_no' => $this->sequences->next("admission.{$year}", "ADM/{$year}/", 4),
-                'resident_id' => $resident->id,
                 'status' => StudentStatus::Active,
             ]);
-
-            $this->residents->recordHistory($resident, ResidentHistoryEvent::LinkedAsStudent, $student->code);
 
             if ($division) {
                 $this->enroll($student, $division, $data['admission_date'] ?? now()->toDateString());

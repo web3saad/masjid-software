@@ -68,7 +68,7 @@ class DivisionResults extends Component
     public function enrollments(): Collection
     {
         return $this->division->enrollments()->where('status', EnrollmentStatus::Active)
-            ->with('student.resident:id,full_name')->orderBy('roll_number')->get();
+            ->with('student')->orderBy('roll_number')->get();
     }
 
     /** enrollment id => examination_subject id => Mark */

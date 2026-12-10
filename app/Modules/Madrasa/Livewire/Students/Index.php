@@ -65,14 +65,14 @@ class Index extends Component
         $yearId = AcademicYear::current()?->id;
 
         return Student::query()
-            ->with(['resident:id,full_name,gender,mobile', 'currentEnrollment.division.madrasaClass'])
+            ->with(['currentEnrollment.division.madrasaClass'])
             ->when($scope !== null, fn (Builder $q) => $q->whereHas('enrollments', fn ($e) => $e->where('status', 'active')->whereIn('division_id', $scope)))
             ->when($this->division !== '', fn (Builder $q) => $q->whereHas('enrollments', fn ($e) => $e->where('academic_year_id', $yearId)->where('division_id', (int) $this->division)))
             ->when(StudentStatus::tryFrom($this->status), fn ($q, $s) => $q->where('status', $s))
             ->when($term !== '', function (Builder $q) use ($term) {
                 $like = '%'.addcslashes($term, '\\%_').'%';
                 $q->where(fn ($w) => $w->where('code', 'like', $like)->orWhere('admission_no', 'like', $like)
-                    ->orWhereHas('resident', fn ($r) => $r->where('full_name', 'like', $like)));
+                    ->orWhere('full_name', 'like', $like));
             })
             ->orderByDesc('id')
             ->paginate(25);

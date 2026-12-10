@@ -25,11 +25,11 @@ class StudentRegisterReport extends MadrasaReport
 
     public function rows(array $filters, User $user): array
     {
-        return StudentEnrollment::query()->with(['division.madrasaClass', 'student.resident'])
+        return StudentEnrollment::query()->with(['division.madrasaClass', 'student'])
             ->whereIn('division_id', $this->divisionIds($user, $filters['division']))->where('status', 'active')
             ->get()->sortBy(fn ($e) => [$e->division->madrasaClass->level, $e->division->name, $e->roll_number])
-            ->map(fn ($e) => [$e->division->label(), $e->roll_number, $e->student->code, $e->student->admission_no, $e->student->resident->full_name,
-                $e->student->resident->gender?->label(), $this->date($e->student->resident->date_of_birth), $e->student->guardian_name, $e->student->guardian_mobile])
+            ->map(fn ($e) => [$e->division->label(), $e->roll_number, $e->student->code, $e->student->admission_no, $e->student->full_name,
+                $e->student->gender?->label(), $this->date($e->student->date_of_birth), $e->student->guardian_name, $e->student->guardian_mobile])
             ->values()->all();
     }
 }

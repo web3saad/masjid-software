@@ -41,7 +41,7 @@
                         @php($own = $this->marks->get($e->id, collect()))
                         <tr wire:key="r-{{ $e->id }}">
                             <td class="px-3 py-2 font-mono text-xs">{{ $e->roll_number }}</td>
-                            <td class="px-3 py-2 font-medium">{{ $e->student->resident->full_name }}</td>
+                            <td class="px-3 py-2 font-medium">{{ $e->student->full_name }}</td>
                             @foreach ($this->subjects as $es)
                                 @php($m = $own->get($es->id))
                                 <td @class(['px-2 py-2 text-right tabular', 'text-danger-700 font-semibold' => $m && ($m->is_absent || bccomp((string) $m->marks_obtained, (string) $es->pass_marks, 2) < 0)])>
@@ -76,7 +76,7 @@
                     @php($card = $this->cards->get($e->id))
                     @continue(! $card)
                     <div class="grid gap-2 sm:grid-cols-[12rem_1fr_1fr] sm:items-center" wire:key="rm-{{ $card->id }}">
-                        <p class="text-sm font-medium">{{ $e->roll_number }}. {{ $e->student->resident->full_name }}</p>
+                        <p class="text-sm font-medium">{{ $e->roll_number }}. {{ $e->student->full_name }}</p>
                         <input type="text" wire:model="teacherRemarks.{{ $card->id }}" @disabled(! $editable) maxlength="500" class="control text-sm" placeholder="{{ __('madrasa.results.teacher_remarks') }}">
                         <input type="text" wire:model="principalRemarks.{{ $card->id }}" @disabled(! $editable || ! auth()->user()->can('results.principal_remarks')) maxlength="500" class="control text-sm" placeholder="{{ __('madrasa.results.principal_remarks') }}">
                     </div>

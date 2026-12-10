@@ -39,7 +39,7 @@ class LowAttendanceReport extends MadrasaReport
     public function rows(array $filters, User $user): array
     {
         $threshold = (int) app(Settings::class)->get('madrasa.low_attendance_threshold', 75);
-        $enrollments = StudentEnrollment::query()->with(['division.madrasaClass', 'student.resident:id,full_name'])
+        $enrollments = StudentEnrollment::query()->with(['division.madrasaClass', 'student'])
             ->whereIn('division_id', $this->divisionIds($user, $filters['division']))->where('status', 'active')->get()->keyBy('id');
 
         return DB::table('attendance')->whereIn('student_enrollment_id', $enrollments->keys())
@@ -50,7 +50,7 @@ class LowAttendanceReport extends MadrasaReport
             ->map(function ($r) use ($enrollments) {
                 $e = $enrollments[$r->e];
 
-                return [$e->division->label(), $e->roll_number, $e->student->resident->full_name, (int) $r->attended, (int) $r->total,
+                return [$e->division->label(), $e->roll_number, $e->student->full_name, (int) $r->attended, (int) $r->total,
                     $this->percent((int) $r->attended, (int) $r->total), $e->student->guardian_mobile];
             })->values()->all();
     }

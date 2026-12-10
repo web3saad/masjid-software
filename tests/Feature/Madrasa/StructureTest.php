@@ -125,18 +125,20 @@ it('admits a student with codes and enrols them with a roll number', function ()
         ->and($second->enrollments()->value('roll_number'))->toBe(2);
 });
 
-it('admits a student through the form from an existing resident', function () {
-    $resident = Resident::factory()->create();
-
+it('admits a student straight from the admission form without touching the person register', function () {
     Livewire::test(StudentForm::class)
-        ->set('resident_id', $resident->id)
+        ->set('person.full_name', 'Yusuf Ali')
+        ->set('person.gender', 'male')
+        ->set('person.father_name', 'Ali')
         ->set('division_id', $this->m['division']->id)
         ->set('guardian_name', 'Father')
         ->call('save')
         ->assertHasNoErrors();
 
     $student = Student::sole();
-    expect($student->resident_id)->toBe($resident->id)
+    expect($student->full_name)->toBe('Yusuf Ali')
+        ->and($student->resident_id)->toBeNull()
+        ->and(Resident::count())->toBe(0)
         ->and($student->enrollments()->value('division_id'))->toBe($this->m['division']->id);
 });
 

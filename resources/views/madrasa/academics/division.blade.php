@@ -27,8 +27,8 @@
                 @forelse ($this->students as $e)
                     <tr wire:key="e-{{ $e->id }}">
                         <x-ui.td>{{ $e->roll_number }}</x-ui.td>
-                        <x-ui.td><a href="{{ route('madrasa.students.show', $e->student) }}" wire:navigate class="font-medium text-brand-700 hover:underline">{{ $e->student->resident->full_name }}</a></x-ui.td>
-                        <x-ui.td class="hidden sm:table-cell">{{ $e->student->resident->gender?->label() }}</x-ui.td>
+                        <x-ui.td><a href="{{ route('madrasa.students.show', $e->student) }}" wire:navigate class="font-medium text-brand-700 hover:underline">{{ $e->student->full_name }}</a></x-ui.td>
+                        <x-ui.td class="hidden sm:table-cell">{{ $e->student->gender?->label() }}</x-ui.td>
                         <x-ui.td class="hidden font-mono text-xs sm:table-cell">{{ $e->student->code }}</x-ui.td>
                     </tr>
                 @empty

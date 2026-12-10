@@ -29,11 +29,11 @@ class AbsenteesReport extends MadrasaReport
 
     public function rows(array $filters, User $user): array
     {
-        return Attendance::query()->with(['enrollment.division.madrasaClass', 'enrollment.student.resident:id,full_name'])
+        return Attendance::query()->with(['enrollment.division.madrasaClass', 'enrollment.student'])
             ->whereDate('attendance_date', $filters['date'])->whereIn('status', ['absent', 'leave'])
             ->whereHas('enrollment', fn ($q) => $q->whereIn('division_id', $this->divisionIds($user, $filters['division'])))
             ->get()->sortBy(fn ($a) => [$a->enrollment->division->madrasaClass->level, $a->enrollment->division->name, $a->enrollment->roll_number])
-            ->map(fn ($a) => [$a->enrollment->division->label(), $a->enrollment->roll_number, $a->enrollment->student->resident->full_name,
+            ->map(fn ($a) => [$a->enrollment->division->label(), $a->enrollment->roll_number, $a->enrollment->student->full_name,
                 $a->status->label(), $a->remarks, $a->enrollment->student->guardian_mobile])
             ->values()->all();
     }

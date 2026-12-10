@@ -66,7 +66,7 @@ class Promotions extends Component
     #[Computed]
     public function enrollments(): Collection
     {
-        return StudentEnrollment::query()->with('student.resident:id,full_name')
+        return StudentEnrollment::query()->with('student')
             ->where('division_id', (int) $this->fromDivision)->where('status', EnrollmentStatus::Active)
             ->orderBy('roll_number')->get();
     }
@@ -127,7 +127,7 @@ class Promotions extends Component
                 ? Division::find((int) $row['target']) : null;
 
             if ($needsTarget && ! $target) {
-                $errors[] = $e->student->resident->full_name.': '.__('madrasa.students.errors.target_year');
+                $errors[] = $e->student->full_name.': '.__('madrasa.students.errors.target_year');
 
                 continue;
             }
@@ -136,7 +136,7 @@ class Promotions extends Component
                 $service->promote($e, $row['action'], $target);
                 $done++;
             } catch (BusinessRuleException $ex) {
-                $errors[] = $e->student->resident->full_name.': '.$ex->getMessage();
+                $errors[] = $e->student->full_name.': '.$ex->getMessage();
             }
         }
 

@@ -53,7 +53,7 @@ class DivisionShow extends Component
     public function students(): Collection
     {
         return $this->division->enrollments()->where('status', EnrollmentStatus::Active)
-            ->with('student.resident:id,full_name,gender,date_of_birth')->orderBy('roll_number')->get();
+            ->with('student')->orderBy('roll_number')->get();
     }
 
     #[Computed]
@@ -111,9 +111,9 @@ class DivisionShow extends Component
         return Student::query()->active()
             ->whereDoesntHave('enrollments', fn ($q) => $q->where('academic_year_id', $this->division->academic_year_id))
             ->where(fn ($q) => $q->where('code', 'like', $like)->orWhere('admission_no', 'like', $like)
-                ->orWhereHas('resident', fn ($r) => $r->where('full_name', 'like', $like)))
-            ->with('resident:id,full_name')->limit(12)->get()
-            ->map(fn (Student $s) => ['id' => $s->id, 'label' => $s->resident->full_name.' ('.$s->code.')', 'sub' => $s->admission_no])
+                ->orWhere('full_name', 'like', $like))
+            ->limit(12)->get()
+            ->map(fn (Student $s) => ['id' => $s->id, 'label' => $s->full_name.' ('.$s->code.')', 'sub' => $s->admission_no])
             ->all();
     }
 

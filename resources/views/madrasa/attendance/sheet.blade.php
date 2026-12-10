@@ -37,8 +37,8 @@
                 <li wire:key="a-{{ $e->id }}" class="px-4 py-3">
                     <div class="flex flex-wrap items-center gap-3">
                         <span class="w-8 text-right font-mono text-xs text-ink-muted">{{ $e->roll_number }}</span>
-                        <span class="min-w-0 flex-1 font-medium text-ink">{{ $e->student->resident->full_name }}</span>
-                        <div class="flex gap-1" role="radiogroup" aria-label="{{ $e->student->resident->full_name }}">
+                        <span class="min-w-0 flex-1 font-medium text-ink">{{ $e->student->full_name }}</span>
+                        <div class="flex gap-1" role="radiogroup" aria-label="{{ $e->student->full_name }}">
                             @foreach ($S::cases() as $case)
                                 <button type="button" @disabled($access !== 'ok') wire:click="$set('statuses.{{ $e->id }}', '{{ $case->value }}')"
                                     role="radio" aria-checked="{{ ($statuses[$e->id] ?? '') === $case->value ? 'true' : 'false' }}"

@@ -6,9 +6,31 @@
     </x-ui.page-header>
 
     <form wire:submit="save" class="space-y-6" x-data="dirtyForm" novalidate>
-        @unless ($studentId)
-            @include('madrasa.partials.person')
-        @endunless
+        <x-ui.card :title="__('madrasa.students.details')">
+            <div class="grid gap-5 sm:grid-cols-2">
+                <x-form.field :label="__('residents.fields.full_name')" for="person.full_name" required>
+                    <x-form.input name="person.full_name" wire:model="person.full_name" />
+                </x-form.field>
+                <x-form.field :label="__('residents.fields.full_name_local')" for="person.full_name_local">
+                    <x-form.input name="person.full_name_local" wire:model="person.full_name_local" />
+                </x-form.field>
+                <x-form.field :label="__('residents.fields.gender')" for="person.gender" required>
+                    <x-form.select name="person.gender" wire:model="person.gender" :options="\App\Modules\Community\Enums\Gender::options()" />
+                </x-form.field>
+                <x-form.field :label="__('residents.fields.date_of_birth')" for="person.date_of_birth">
+                    <x-form.input name="person.date_of_birth" type="date" wire:model="person.date_of_birth" />
+                </x-form.field>
+                <x-form.field :label="__('residents.fields.father_name')" for="person.father_name">
+                    <x-form.input name="person.father_name" wire:model="person.father_name" />
+                </x-form.field>
+                <x-form.field :label="__('residents.fields.mobile')" for="person.mobile">
+                    <x-form.input name="person.mobile" wire:model="person.mobile" inputmode="tel" maxlength="10" />
+                </x-form.field>
+                <x-form.field :label="__('residents.fields.address')" for="person.address" class="sm:col-span-2">
+                    <x-form.input name="person.address" wire:model="person.address" />
+                </x-form.field>
+                </div>
+        </x-ui.card>
 
         <x-ui.card :title="__('madrasa.students.admission')">
             <div class="grid gap-5 sm:grid-cols-2">

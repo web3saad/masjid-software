@@ -1,5 +1,5 @@
 @php($s = $this->student)
-@php($r = $s->resident)
+@php($r = $s)
 <div>
     <x-ui.page-header :title="$r->full_name" :subtitle="$s->code.' · '.$s->admission_no.($this->current ? ' · '.$this->current->division->label() : '')">
         <x-slot:breadcrumbs>
@@ -25,19 +25,11 @@
                 <x-ui.description :label="__('residents.fields.father_name')">{{ $r->father_name ?: '—' }}</x-ui.description>
                 <x-ui.description :label="__('madrasa.students.admission_date')">{{ $s->admission_date->translatedFormat('d M Y') }}</x-ui.description>
                 <x-ui.description :label="__('madrasa.students.guardian')">
-                    {{ $s->guardian?->full_name ?? $s->guardian_name ?? '—' }}
+                    {{ $s->guardian_name ?? '—' }}
                     @if ($s->guardian_relation)<span class="text-xs text-ink-muted">({{ $s->guardian_relation }})</span>@endif
                     @if ($s->guardian_mobile)<p class="text-xs text-ink-muted">{{ $s->guardian_mobile }}</p>@endif
                 </x-ui.description>
                 @if ($canManage)
-                    <x-ui.description :label="__('madrasa.person.resident')">
-                        @can('residents.view')
-                            <a href="{{ route('jamaat.residents.show', $r) }}" wire:navigate class="text-brand-700 hover:underline">{{ $r->code }}</a>
-                        @else
-                            {{ $r->code }}
-                        @endcan
-                        @if ($r->household)<span class="text-xs text-ink-muted">· {{ $r->household->code }}</span>@endif
-                    </x-ui.description>
                     @if ($s->previous_institution)
                         <x-ui.description :label="__('madrasa.students.previous_institution')">{{ $s->previous_institution }}</x-ui.description>
                     @endif

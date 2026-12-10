@@ -76,7 +76,7 @@ it('shows a teacher only their own assigned classes', function () {
     $teacher = Teacher::create(['code' => 'T1', 'resident_id' => Resident::factory()->nonMember()->create()->id, 'user_id' => $user->id, 'joining_date' => now()]);
     TeacherClassAssignment::create(['teacher_id' => $teacher->id, 'division_id' => $mine->id, 'is_class_teacher' => true]);
 
-    $student = Student::create(['code' => 'S1', 'admission_no' => 'A1', 'resident_id' => Resident::factory()->create()->id, 'admission_date' => now()]);
+    $student = Student::create(['code' => 'S1', 'admission_no' => 'A1', 'full_name' => 'Student One', 'gender' => 'male', 'admission_date' => now()]);
     StudentEnrollment::create(['student_id' => $student->id, 'academic_year_id' => $year->id, 'division_id' => $mine->id, 'enrolled_on' => now()]);
 
     $this->actingAs($user)->get(route('madrasa.my.dashboard'))
