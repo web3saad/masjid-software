@@ -1,6 +1,8 @@
 <div>
     <x-ui.page-header :title="__('madrasa.teachers.title')" :subtitle="__('madrasa.teachers.subtitle')">
-        <x-ui.button :href="route('madrasa.teachers.create')" wire:navigate icon="user-plus">{{ __('madrasa.teachers.create') }}</x-ui.button>
+        @can('users.manage')
+            <x-ui.button :href="route('admin.users.create')" wire:navigate icon="user-plus">{{ __('madrasa.teachers.add_via_users') }}</x-ui.button>
+        @endcan
     </x-ui.page-header>
 
     <x-ui.card :padded="false">

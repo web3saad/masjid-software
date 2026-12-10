@@ -12,6 +12,8 @@ use App\Modules\Madrasa\Livewire\Academics\Subjects as SubjectsPage;
 use App\Modules\Madrasa\Livewire\Students\Form as StudentForm;
 use App\Modules\Madrasa\Livewire\Students\Promotions;
 use App\Modules\Madrasa\Livewire\Teachers\Form as TeacherForm;
+use App\Modules\Madrasa\Livewire\Teachers\Index as TeacherIndex;
+use App\Modules\Admin\Livewire\Users\Form as UserForm;
 use App\Modules\Madrasa\Students\Enums\EnrollmentStatus;
 use App\Modules\Madrasa\Students\Enums\StudentStatus;
 use App\Modules\Madrasa\Students\Models\Student;
@@ -64,16 +66,11 @@ it('rejects pass marks above max marks', function () {
         ->toThrow(BusinessRuleException::class);
 });
 
-it('creates a teacher with a login, without touching the person register', function () {
-    Livewire::test(TeacherForm::class)
-        ->set('person.full_name', 'Ustad Ahmed')
-        ->set('person.gender', 'male')
-        ->set('person.mobile', '9876543210')
-        ->set('qualification', 'Mufti')
-        ->set('username', 'ustad.ahmed')
-        ->call('save')
-        ->assertHasNoErrors()
-        ->assertRedirect();
+it('shows a teacher added from user management in the teachers list, without touching the person register', function () {
+    Livewire::test(UserForm::class)
+        ->set('name', 'Ustad Ahmed')->set('username', 'ustad.ahmed')->set('role', 'teacher')
+        ->set('password', 'secret')->set('password_confirmation', 'secret')
+        ->call('save')->assertHasNoErrors();
 
     $teacher = Teacher::with('user')->sole();
 
@@ -81,10 +78,15 @@ it('creates a teacher with a login, without touching the person register', funct
         ->and($teacher->full_name)->toBe('Ustad Ahmed')
         ->and($teacher->resident_id)->toBeNull()
         ->and(Resident::count())->toBe(0)
-        ->and($teacher->user->username)->toBe('ustad.ahmed')
-        ->and($teacher->user->hasRole('teacher'))->toBeTrue()
-        ->and($teacher->user->must_change_password)->toBeTrue()
-        ->and(session('teacher_password.password'))->not->toBeEmpty();
+        ->and($teacher->user->username)->toBe('ustad.ahmed');
+
+    Livewire::test(TeacherIndex::class)->assertSee('Ustad Ahmed')->assertSee('TCH-0001');
+    $this->get('/madrasa/teachers/create')->assertNotFound();
+
+    Livewire::test(TeacherForm::class, ['teacher' => $teacher])
+        ->set('qualification', 'Mufti')->set('person.mobile', '9876543210')
+        ->call('save')->assertHasNoErrors();
+    expect($teacher->fresh()->qualification)->toBe('Mufti')->and($teacher->fresh()->mobile)->toBe('9876543210');
 });
 
 it('allows one class teacher per division and clears assignments on deactivation', function () {

@@ -41,7 +41,6 @@ Route::middleware(['web', 'auth', 'active', 'password.changed'])
             Route::livewire('/grade-scales', GradeScales::class)->middleware('can:academics.manage')->name('grade-scales');
 
             Route::livewire('/teachers', Teachers\Index::class)->middleware('can:teachers.manage')->name('teachers.index');
-            Route::livewire('/teachers/create', Teachers\Form::class)->middleware('can:teachers.manage')->name('teachers.create');
             Route::livewire('/teachers/{teacher}/edit', Teachers\Form::class)->middleware('can:teachers.manage')->name('teachers.edit');
             Route::livewire('/teachers/{teacher}', Teachers\Show::class)->middleware('can:teachers.manage')->name('teachers.show');
 

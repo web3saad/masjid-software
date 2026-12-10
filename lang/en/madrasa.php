@@ -112,7 +112,8 @@ return [
 
     'teachers' => [
         'title' => 'Teachers',
-        'subtitle' => 'Madrasa teachers, their logins and assignments.',
+        'subtitle' => 'Madrasa teachers and their classes. Teachers are added from user accounts.',
+        'add_via_users' => 'Add teacher (user account)',
         'create' => 'Add teacher',
         'edit' => 'Edit teacher',
         'created' => 'Teacher :code added.',

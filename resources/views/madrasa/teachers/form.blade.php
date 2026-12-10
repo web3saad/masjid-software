@@ -14,8 +14,8 @@
                 <x-form.field :label="__('residents.fields.full_name_local')" for="person.full_name_local">
                     <x-form.input name="person.full_name_local" wire:model="person.full_name_local" />
                 </x-form.field>
-                <x-form.field :label="__('residents.fields.gender')" for="person.gender" required>
-                    <x-form.select name="person.gender" wire:model="person.gender" :options="\App\Modules\Community\Enums\Gender::options()" />
+                <x-form.field :label="__('residents.fields.gender')" for="person.gender">
+                    <x-form.select name="person.gender" wire:model="person.gender" :options="\App\Modules\Community\Enums\Gender::options()" :placeholder="'—'" />
                 </x-form.field>
                 <x-form.field :label="__('residents.fields.date_of_birth')" for="person.date_of_birth">
                     <x-form.input name="person.date_of_birth" type="date" wire:model="person.date_of_birth" />
@@ -46,25 +46,8 @@
             </div>
         </x-ui.card>
 
-        @unless ($teacherId)
-            <x-ui.card :title="__('madrasa.teachers.login')">
-                <x-form.checkbox name="createLogin" wire:model.live="createLogin" :label="__('madrasa.teachers.create_login')" />
-                @if ($createLogin)
-                    <div class="mt-4 grid gap-5 sm:grid-cols-2">
-                        <x-form.field :label="__('users.fields.username')" for="username" required>
-                            <x-form.input name="username" wire:model="username" autocomplete="off" />
-                        </x-form.field>
-                        <x-form.field :label="__('users.fields.email')" for="email">
-                            <x-form.input name="email" type="email" wire:model="email" />
-                        </x-form.field>
-                    </div>
-                    <p class="mt-3 text-xs text-ink-muted">{{ __('madrasa.teachers.login_help') }}</p>
-                @endif
-            </x-ui.card>
-        @endunless
-
         <div class="flex justify-end gap-2">
-            <x-ui.button variant="secondary" :href="$teacherId ? route('madrasa.teachers.show', $teacherId) : route('madrasa.teachers.index')" wire:navigate>{{ __('common.actions.cancel') }}</x-ui.button>
+            <x-ui.button variant="secondary" :href="route('madrasa.teachers.show', $teacherId)" wire:navigate>{{ __('common.actions.cancel') }}</x-ui.button>
             <x-ui.button type="submit" loading="save">{{ __('common.actions.save') }}</x-ui.button>
         </div>
     </form>
