@@ -1,12 +1,12 @@
 <div>
-    <x-ui.page-header :title="__('users.title')" :subtitle="__('users.subtitle')">
+    <x-ui.page-header :title="__('users.title')" :subtitle="__('users.subtitle')" compact>
         <x-ui.button :href="route('admin.users.create')" wire:navigate icon="user-plus">{{ __('users.actions.create') }}</x-ui.button>
     </x-ui.page-header>
 
     <x-ui.card :padded="false">
         {{-- Filters --}}
-        <div class="flex flex-wrap items-center gap-3 border-b border-line px-4 py-3">
-            <div class="relative min-w-[220px] flex-1">
+        <div class="flex flex-wrap items-center gap-3 border-b border-line px-4 py-3 max-sm:grid max-sm:grid-cols-2 max-sm:gap-2">
+            <div class="relative min-w-0 flex-1 max-sm:col-span-2 sm:min-w-[220px]">
                 <x-ui.icon name="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-subtle" />
                 <input type="search" wire:model.live.debounce.400ms="search" placeholder="{{ __('users.search_placeholder') }}"
                        class="control pl-9" aria-label="{{ __('common.actions.search') }}">
@@ -27,7 +27,25 @@
             @endif
         </div>
 
-        <x-ui.table wire:loading.class="opacity-60" wire:target="search,role,status,sort,clearFilters,nextPage,previousPage">
+        {{-- Phones: one simple row per user. Larger screens: the table below. --}}
+        <ul class="divide-y divide-line md:hidden" wire:loading.class="opacity-60" wire:target="search,role,status,sort,clearFilters,nextPage,previousPage">
+            @forelse ($this->users as $u)
+                <li wire:key="um-{{ $u->id }}">
+                    <a href="{{ route('admin.users.show', $u) }}" wire:navigate class="flex items-center gap-3 px-4 py-3">
+                        <x-ui.avatar :initials="$u->initials()" />
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-base font-medium text-ink">{{ $u->name }}</p>
+                            <p class="truncate text-xs text-ink-subtle">{{ collect([$u->primaryRole()?->label(), $u->username])->filter()->implode(' · ') }}</p>
+                            @unless ($u->is_active)<x-ui.badge tone="neutral" class="mt-1">{{ __('common.labels.inactive') }}</x-ui.badge>@endunless
+                        </div>
+                        <x-ui.icon name="chevron-right" class="size-4 shrink-0 text-ink-subtle" />
+                    </a>
+                </li>
+            @empty
+                <li><x-ui.empty-state icon="users" :title="__('users.empty.title')" :description="__('users.empty.description')" /></li>
+            @endforelse
+        </ul>
+        <x-ui.table class="max-md:hidden" wire:loading.class="opacity-60" wire:target="search,role,status,sort,clearFilters,nextPage,previousPage">
             <x-slot:head>
                 <x-ui.th sortable="name" :sort-by="$sortBy" :sort-direction="$sortDirection">{{ __('users.fields.name') }}</x-ui.th>
                 <x-ui.th sortable="username" :sort-by="$sortBy" :sort-direction="$sortDirection" class="hidden md:table-cell">{{ __('users.fields.username') }}</x-ui.th>
