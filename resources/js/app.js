@@ -47,6 +47,24 @@ Alpine.data('appShell', () => ({
     },
 }))
 
+// The mobile drawer must never be left open (or half-open) in the page snapshot Livewire
+// keeps for the Back button: close it, and hide it outright, before leaving a page and
+// again whenever a page is shown (navigation, Back, or the browser's page cache).
+const resetDrawer = () => {
+    const shell = document.querySelector('[x-data="appShell"]')
+    if (!shell) return
+    try {
+        Alpine.$data(shell).drawerOpen = false
+    } catch {
+        // Alpine not ready yet: the initial state is closed anyway.
+    }
+    shell.querySelectorAll('[role="dialog"]').forEach((el) => (el.style.display = 'none'))
+}
+document.addEventListener('livewire:navigate', resetDrawer)
+document.addEventListener('livewire:navigating', resetDrawer)
+document.addEventListener('livewire:navigated', resetDrawer)
+window.addEventListener('pageshow', resetDrawer)
+
 // --- Unsaved-changes guard ----------------------------------------------------
 // Forms mark themselves dirty with x-data="dirtyForm" (on input); language
 // switching and navigation warn before discarding typed data.
