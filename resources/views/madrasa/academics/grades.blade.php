@@ -18,21 +18,26 @@
             </x-ui.filter-bar>
 
             <form wire:submit="save">
-                {{-- Phones: each grade as a small card. Larger screens: the table below. --}}
-                <div class="divide-y divide-line md:hidden">
-                    @foreach ($bands as $i => $band)
-                        <div wire:key="bandm-{{ $i }}" class="space-y-2 px-4 py-3">
-                            <div class="grid grid-cols-3 gap-2">
-                                <label class="text-xs text-ink-muted">{{ __('madrasa.grades.grade') }}<input type="text" maxlength="5" wire:model="bands.{{ $i }}.grade" @disabled($this->scale?->is_locked) class="control mt-1"></label>
-                                <label class="text-xs text-ink-muted">{{ __('madrasa.grades.from') }} %<input type="number" step="0.01" inputmode="decimal" wire:model="bands.{{ $i }}.min_percentage" @disabled($this->scale?->is_locked) class="control mt-1"></label>
-                                <label class="text-xs text-ink-muted">{{ __('madrasa.grades.to') }} %<input type="number" step="0.01" inputmode="decimal" wire:model="bands.{{ $i }}.max_percentage" @disabled($this->scale?->is_locked) class="control mt-1"></label>
+                {{-- Phones: one compact line per grade. Larger screens: the table below. --}}
+                <div class="md:hidden">
+                    <div class="grid grid-cols-[3.5rem_1fr_1fr_2rem_2rem] items-end gap-2 border-b border-line bg-surface-warm px-4 py-2 text-xs font-medium text-ink-muted">
+                        <span>{{ __('madrasa.grades.grade') }}</span><span>{{ __('madrasa.grades.from') }} %</span><span>{{ __('madrasa.grades.to') }} %</span><span class="text-center">{{ __('madrasa.grades.passing') }}</span><span></span>
+                    </div>
+                    <div class="divide-y divide-line">
+                        @foreach ($bands as $i => $band)
+                            <div wire:key="bandm-{{ $i }}" class="grid grid-cols-[3.5rem_1fr_1fr_2rem_2rem] items-center gap-2 px-4 py-2">
+                                <input type="text" maxlength="5" wire:model="bands.{{ $i }}.grade" @disabled($this->scale?->is_locked) aria-label="{{ __('madrasa.grades.grade') }}" class="control px-2">
+                                <input type="number" step="0.01" inputmode="decimal" wire:model="bands.{{ $i }}.min_percentage" @disabled($this->scale?->is_locked) aria-label="{{ __('madrasa.grades.from') }}" class="control px-2">
+                                <input type="number" step="0.01" inputmode="decimal" wire:model="bands.{{ $i }}.max_percentage" @disabled($this->scale?->is_locked) aria-label="{{ __('madrasa.grades.to') }}" class="control px-2">
+                                <input type="checkbox" wire:model="bands.{{ $i }}.is_passing" class="mx-auto size-5 accent-brand-700" @disabled($this->scale?->is_locked) aria-label="{{ __('madrasa.grades.passing') }}">
+                                @unless ($this->scale?->is_locked)
+                                    <button type="button" wire:click="removeBand({{ $i }})" class="grid size-8 place-items-center rounded text-ink-subtle hover:text-danger-700" aria-label="{{ __('common.actions.remove') }}"><x-ui.icon name="x" class="size-4" /></button>
+                                @else
+                                    <span></span>
+                                @endunless
                             </div>
-                            <div class="flex items-center justify-between">
-                                <label class="flex items-center gap-2 text-sm text-ink"><input type="checkbox" wire:model="bands.{{ $i }}.is_passing" class="accent-brand-700" @disabled($this->scale?->is_locked)>{{ __('madrasa.grades.passing') }}</label>
-                                @unless ($this->scale?->is_locked)<x-ui.button size="sm" variant="ghost" icon="x" wire:click="removeBand({{ $i }})">{{ __('common.actions.remove') }}</x-ui.button>@endunless
-                            </div>
-                        </div>
-                    @endforeach
+                        @endforeach
+                    </div>
                 </div>
                 <x-ui.table class="max-md:hidden">
                     <x-slot:head>

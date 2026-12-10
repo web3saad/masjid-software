@@ -4,11 +4,13 @@
     @include('madrasa.academics.tabs')
 
     <x-ui.card :title="__('madrasa.subjects.per_class')" :description="__('madrasa.subjects.per_class_help')" :padded="false" class="max-w-3xl">
-        <x-ui.filter-bar>
+        <x-ui.filter-bar class="max-sm:grid max-sm:grid-cols-2">
+            @if (count($this->options['years']) > 1)
             <select wire:model.live="yearId" class="control w-auto" aria-label="{{ __('madrasa.years.name') }}">
                 @foreach ($this->options['years'] as $id => $name)<option value="{{ $id }}">{{ $name }}</option>@endforeach
             </select>
-            <select wire:model.live="classId" class="control w-auto" aria-label="{{ __('madrasa.classes.class') }}">
+            @endif
+            <select wire:model.live="classId" class="control w-auto max-sm:col-span-2" aria-label="{{ __('madrasa.classes.class') }}">
                 @foreach ($this->options['classes'] as $id => $name)<option value="{{ $id }}">{{ $name }}</option>@endforeach
             </select>
         </x-ui.filter-bar>
@@ -16,7 +18,7 @@
         @if ($yearId && $classId)
             <ul class="divide-y divide-line border-t border-line">
                 @forelse ($this->classSubjects as $cs)
-                    <li class="flex items-center gap-2 px-5 py-2.5 text-sm" wire:key="cs-{{ $cs->id }}">
+                    <li class="flex items-center gap-2 px-4 py-3 text-base sm:px-5 sm:text-sm" wire:key="cs-{{ $cs->id }}">
                         <span class="min-w-0 flex-1 truncate font-medium text-ink">{{ $cs->subject->name }}</span>
                         <x-ui.button size="sm" variant="ghost" icon="pencil" wire:click="rename({{ $cs->subject_id }})"><span class="sr-only">{{ __('madrasa.subjects.rename') }}</span></x-ui.button>
                         <x-ui.button size="sm" variant="ghost" icon="x" wire:click="removeFromClass({{ $cs->id }})"><span class="sr-only">{{ __('common.actions.remove') }}</span></x-ui.button>
@@ -26,15 +28,15 @@
                 @endforelse
             </ul>
 
-            <form wire:submit="add" class="border-t border-line px-5 py-4">
-                <div class="flex flex-wrap items-start gap-2">
+            <form wire:submit="add" class="border-t border-line px-4 py-4 sm:px-5">
+                <div class="flex flex-col items-stretch gap-2 sm:flex-row sm:items-start">
                     <div class="min-w-48 flex-1">
                         <x-form.input name="newName" wire:model="newName" list="subject-suggestions" autocomplete="off" maxlength="80" :placeholder="__('madrasa.subjects.name_placeholder')" />
                         <datalist id="subject-suggestions">
                             @foreach ($this->suggestions as $suggestion)<option value="{{ $suggestion }}">@endforeach
                         </datalist>
                     </div>
-                    <x-ui.button type="submit" icon="plus" loading="add">{{ __('madrasa.subjects.add') }}</x-ui.button>
+                    <x-ui.button type="submit" icon="plus" loading="add" class="justify-center">{{ __('madrasa.subjects.add') }}</x-ui.button>
                 </div>
                 @error('newName')<p class="mt-2 text-xs text-danger-700">{{ $message }}</p>@enderror
             </form>
