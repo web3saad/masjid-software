@@ -8,6 +8,7 @@ use App\Modules\Platform\Enums\MasjidStatus;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -18,7 +19,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 #[Table('masjids')]
 #[Fillable(['name', 'city', 'district', 'state', 'address', 'contact_name', 'contact_phone', 'contact_email',
-    'plan_id', 'status', 'trial_ends_at', 'paid_until', 'suspended_reason', 'notes'])]
+    'plan_id', 'status', 'trial_ends_at', 'paid_until', 'suspended_reason', 'notes', 'terms_accepted_at'])]
 class Masjid extends Model
 {
     protected function casts(): array
@@ -27,6 +28,8 @@ class Masjid extends Model
             'status' => MasjidStatus::class,
             'trial_ends_at' => 'immutable_date',
             'paid_until' => 'immutable_date',
+            'terms_accepted_at' => 'immutable_datetime',
+            'data_deleted_at' => 'immutable_datetime',
         ];
     }
 
@@ -83,9 +86,40 @@ class Masjid extends Model
         return $end === null ? null : (int) ($today ?? CarbonImmutable::today())->diffInDays($end, false);
     }
 
+    /**
+     * The day this masjid's records are erased if it has not renewed: the retention period after
+     * its trial or paid period ends. Null when nothing is due: no end date, already erased, or
+     * suspended/cancelled (those are the platform administrator's call, never automatic).
+     */
+    public function deletesOn(): ?CarbonImmutable
+    {
+        if ($this->data_deleted_at !== null || ! in_array($this->status, [MasjidStatus::Trial, MasjidStatus::Active], true)) {
+            return null;
+        }
+
+        return $this->endsOn()?->addDays((int) config('platform.data_retention_days'));
+    }
+
+    /** Masjids whose retention period is over and whose records have not been erased yet. */
+    public static function dueForDeletion(?CarbonImmutable $today = null): Collection
+    {
+        $today ??= CarbonImmutable::today();
+
+        return static::query()
+            ->whereNull('data_deleted_at')
+            ->whereIn('status', [MasjidStatus::Trial, MasjidStatus::Active])
+            ->get()
+            ->filter(fn (self $m) => ($on = $m->deletesOn()) !== null && $today->gte($on))
+            ->values();
+    }
+
     /** [badge tone, label] for lists: what the platform admin needs to act on. */
     public function badge(): array
     {
+        if ($this->data_deleted_at !== null) {
+            return ['neutral', __('platform.status.deleted')];
+        }
+
         return match ($this->access()) {
             Access::Blocked => ['danger', $this->status->label()],
             Access::Expired => ['danger', __('platform.status.expired')],

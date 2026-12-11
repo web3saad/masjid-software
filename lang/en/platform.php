@@ -10,6 +10,7 @@ return [
         'cancelled' => 'Cancelled',
         'expired' => 'Expired',
         'grace' => 'Payment due',
+        'deleted' => 'Data deleted',
     ],
 
     'register' => [
@@ -28,7 +29,7 @@ return [
         'admin_hint' => 'You will sign in with this. You can add teachers and other administrators later.',
         'username_hint' => 'Small letters, numbers, dots, dashes. Example: noor.admin',
         'password_hint' => 'At least 10 characters, with letters and numbers.',
-        'terms' => 'I agree to use this service responsibly and keep my password safe.',
+        'terms' => 'I agree to the :terms and the :privacy, and our masjid committee has authorised me to sign up.',
         'submit' => 'Start my :days-day free trial',
         'creating' => 'Setting up your masjid…',
         'have_account' => 'Already registered?',
@@ -65,10 +66,11 @@ return [
         'text' => [
             'ok' => 'You can use everything until :date.',
             'grace' => 'Your paid period ended on :date. Please renew soon to keep using the system.',
-            'expired' => 'Your access ended on :date. Your data is safe — renew to continue where you left off.',
+            'expired' => 'Your access ended on :date. Renew to continue where you left off.',
             'blocked' => 'Your account has been paused. Your data is safe. Please contact us to continue.',
             'no_end' => 'Your subscription has no end date.',
         ],
+        'deletion' => 'Your records are kept for :days days after your plan ends. Unless you renew, all of them will be permanently deleted on :date.',
         'plan' => 'Plan',
         'price' => 'Price',
         'trial_ends' => 'Trial ends',

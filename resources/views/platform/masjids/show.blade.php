@@ -50,6 +50,11 @@
                             {{ $days >= 0 ? __('console.days_left', ['days' => $days]) : __('console.days_over', ['days' => abs($days)]) }}
                         </p>
                     @endif
+                    @if ($masjid->data_deleted_at)
+                        <p class="text-xs font-medium text-danger-700">{{ __('console.data_deleted', ['date' => $masjid->data_deleted_at->translatedFormat('d M Y')]) }}</p>
+                    @elseif ($days !== null && $days < 0 && $masjid->deletesOn())
+                        <p class="text-xs text-danger-700">{{ __('console.deletes_on', ['date' => $masjid->deletesOn()->translatedFormat('d M Y')]) }}</p>
+                    @endif
                 </div>
             </div>
         </x-ui.card>
@@ -58,6 +63,7 @@
         <x-ui.card :title="__('console.contact')">
             <dl class="space-y-2.5 text-sm">
                 <div><dt class="text-xs text-ink-muted">{{ __('console.masjids.columns.contact') }}</dt><dd class="text-ink">{{ $masjid->contact_name }}</dd></div>
+                <div><dt class="text-xs text-ink-muted">{{ __('console.terms_accepted') }}</dt><dd class="text-ink">{{ $masjid->terms_accepted_at?->translatedFormat('d M Y, H:i') ?? '—' }}</dd></div>
                 <div><dt class="text-xs text-ink-muted">{{ __('common.labels.phone') }}</dt><dd><a href="tel:{{ $masjid->contact_phone }}" class="text-brand-700 hover:underline">{{ $masjid->contact_phone }}</a></dd></div>
                 @if ($masjid->contact_email)
                     <div><dt class="text-xs text-ink-muted">{{ __('console.email') }}</dt><dd><a href="mailto:{{ $masjid->contact_email }}" class="text-brand-700 hover:underline">{{ $masjid->contact_email }}</a></dd></div>

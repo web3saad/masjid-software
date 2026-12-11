@@ -473,7 +473,7 @@
 
 {{-- ---------------------------------------------------------------- Footer --}}
 <footer class="border-t border-line bg-surface pb-24 md:pb-0">
-    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
             <x-brand.logo class="h-12" />
             <p class="mt-4 max-w-xs text-sm text-ink-muted">{{ __('landing.footer.tagline') }}</p>
@@ -497,6 +497,13 @@
                 @if ($email)
                     <li><a href="mailto:{{ $email }}" class="transition-colors hover:text-ink">{{ __('landing.cta.email') }}</a></li>
                 @endif
+            </ul>
+        </nav>
+        <nav aria-label="{{ __('landing.footer.legal') }}">
+            <p class="text-sm font-semibold text-ink">{{ __('landing.footer.legal') }}</p>
+            <ul class="mt-4 space-y-2.5 text-sm text-ink-muted">
+                <li><a href="{{ route('legal.terms') }}" class="transition-colors hover:text-ink">{{ __('legal.terms.title') }}</a></li>
+                <li><a href="{{ route('legal.privacy') }}" class="transition-colors hover:text-ink">{{ __('legal.privacy.title') }}</a></li>
             </ul>
         </nav>
     </div>

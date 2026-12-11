@@ -30,6 +30,16 @@
         {{ $slot }}
     </main>
 
+    <footer class="relative border-t border-line/70">
+        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-xs text-ink-subtle sm:px-8">
+            <p>© {{ now()->year }} {{ config('landing.name') }}</p>
+            <nav class="flex gap-4" aria-label="{{ __('landing.footer.legal') }}">
+                <a href="{{ route('legal.terms') }}" class="hover:text-ink">{{ __('legal.terms.title') }}</a>
+                <a href="{{ route('legal.privacy') }}" class="hover:text-ink">{{ __('legal.privacy.title') }}</a>
+            </nav>
+        </div>
+    </footer>
+
     <x-ui.toast-stack />
     @livewireScriptConfig
 </body>

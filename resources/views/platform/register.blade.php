@@ -73,7 +73,16 @@
         </div>
 
         <div class="mt-6">
-            <x-form.checkbox name="terms" wire:model="terms" :label="__('platform.register.terms')" />
+            @php
+                // The label links to the legal pages (in a new tab, so the form keeps what was typed).
+                $legalLink = fn (string $route, string $key) => '<a href="'.e(route($route)).'" target="_blank" rel="noopener" class="font-medium text-brand-700 underline underline-offset-2 hover:text-brand-900">'.e(__($key)).'</a>';
+                $termsLabel = new \Illuminate\Support\HtmlString(str_replace(
+                    ['%T%', '%P%'],
+                    [$legalLink('legal.terms', 'legal.terms.title'), $legalLink('legal.privacy', 'legal.privacy.title')],
+                    e(__('platform.register.terms', ['terms' => '%T%', 'privacy' => '%P%'])),
+                ));
+            @endphp
+            <x-form.checkbox name="terms" wire:model="terms" :label="$termsLabel" />
             @error('terms') <p class="mt-1 text-xs text-danger-700">{{ $message }}</p> @enderror
         </div>
 

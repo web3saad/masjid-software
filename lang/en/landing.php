@@ -162,7 +162,8 @@ return [
             ['q' => 'Can we use it in our language?', 'a' => 'Yes. It works in Kannada, Malayalam and English, and each person can choose the language they like.'],
             ['q' => 'Can teachers see everything?', 'a' => 'No. Teachers only see the classes given to them. Accounts and community records are for administrators only.'],
             ['q' => 'Do we need a computer expert?', 'a' => 'No. If you can use a phone or a web browser, you can use this. We take care of setup, updates and backups.'],
-            ['q' => 'How much does it cost?', 'a' => 'Start with a free trial — no payment needed. After that it is one simple monthly subscription per masjid. Contact us for the current price.'],
+            ['q' => 'How much does it cost?', 'a' => 'Start with a free trial — no payment needed. After that it is one simple monthly subscription per masjid — see the price above. Use the free trial to decide before you pay.'],
+            ['q' => 'What happens if we stop paying?', 'a' => 'Your account pauses when the plan ends. Your records are kept for 30 more days, so you can renew and carry on exactly where you left off. After 30 days they are permanently deleted.'],
         ],
     ],
 
@@ -179,6 +180,7 @@ return [
         'by' => 'A product of BNC',
         'product' => 'Product',
         'account' => 'Account',
+        'legal' => 'Legal',
         'rights' => 'All rights reserved.',
         'tagline' => 'Simple software for mosques and madrasas.',
     ],

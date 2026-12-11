@@ -11,3 +11,7 @@ Schedule::call(fn () => DB::table('notifications')->whereNotNull('read_at')->whe
     ->name('prune-notifications')->daily();
 
 Schedule::command('queue:prune-failed', ['--hours' => 24 * 30])->weekly();
+
+// Masjids whose plan ended more than platform.data_retention_days ago are erased.
+// After the 02:15 backup, so the last copy is still in the backups for 14 days.
+Schedule::command('app:purge-expired-masjids')->dailyAt('03:00')->withoutOverlapping();

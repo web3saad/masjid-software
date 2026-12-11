@@ -3,6 +3,8 @@
     $wa = preg_replace('/\D+/', '', (string) config('landing.whatsapp'));
     $ends = $masjid->endsOn();
     $blocked = ! $access->allowed();
+    // Expired and not renewed: the records go on this day (Terms §7).
+    $deletesOn = $access === \App\Modules\Platform\Enums\Access::Expired ? $masjid->deletesOn() : null;
 @endphp
 <x-layouts.public :title="__('platform.subscription.title')">
     <div class="mx-auto max-w-2xl">
@@ -28,6 +30,16 @@
                     </p>
                 </div>
             </div>
+
+            @if ($deletesOn)
+                <div class="mt-6 flex items-start gap-3 rounded-xl border border-danger-100 bg-danger-50 px-4 py-3 text-sm text-danger-700" role="alert">
+                    <x-ui.icon name="triangle-alert" class="mt-0.5 size-4 shrink-0" />
+                    <p>
+                        {{ __('platform.subscription.deletion', ['days' => config('platform.data_retention_days'), 'date' => $deletesOn->translatedFormat('d F Y')]) }}
+                        <a href="{{ route('legal.terms') }}#ending" class="font-medium underline underline-offset-2">{{ __('legal.terms.title') }}</a>
+                    </p>
+                </div>
+            @endif
 
             <dl class="mt-7 grid gap-4 border-t border-line pt-6 sm:grid-cols-3">
                 <div>

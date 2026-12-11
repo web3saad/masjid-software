@@ -11,6 +11,10 @@ return [
     // Show the renewal reminder this many days before the end.
     'remind_days' => 7,
 
+    // Days a masjid's records are kept after its trial or paid period ends.
+    // After that, app:purge-expired-masjids erases them (see /terms and /privacy).
+    'data_retention_days' => 30,
+
     // Set to false to close self-registration.
     'registration_open' => (bool) env('PLATFORM_REGISTRATION_OPEN', true),
 

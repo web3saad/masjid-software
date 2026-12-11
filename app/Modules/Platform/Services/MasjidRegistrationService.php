@@ -27,7 +27,7 @@ class MasjidRegistrationService
 
     /**
      * @param  array{masjid_name: string, city: string, district?: ?string, state?: ?string, address?: ?string,
-     *     contact_name: string, phone: string, email?: ?string, username: string, password: string, locale: string, plan_id?: ?int}  $data
+     *     contact_name: string, phone: string, email?: ?string, username: string, password: string, locale: string, plan_id?: ?int, terms?: bool}  $data
      * @return array{0: Masjid, 1: User}
      */
     public function register(array $data): array
@@ -47,6 +47,7 @@ class MasjidRegistrationService
                 'plan_id' => $plan?->id,
                 'status' => MasjidStatus::Trial,
                 'trial_ends_at' => CarbonImmutable::today()->addDays((int) config('platform.trial_days')),
+                'terms_accepted_at' => empty($data['terms']) ? null : now(),
             ]);
 
             $user = $this->tenancy->run($masjid, function () use ($masjid, $data): User {
