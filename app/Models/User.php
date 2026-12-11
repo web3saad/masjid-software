@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Core\Audit\Auditable;
 use App\Core\Auth\LoginHistory;
+use App\Core\Auth\Notifications\ResetPasswordNotification;
 use App\Core\Auth\Role;
 use App\Core\Tenancy\BelongsToMasjid;
 use App\Modules\Madrasa\Teachers\Models\Teacher;
@@ -50,6 +51,16 @@ class User extends Authenticatable
     protected function auditExcluded(): array
     {
         return ['last_login_at', 'last_login_ip', 'remember_token'];
+    }
+
+    /** Password reset e-mail, in the user's own language. Deactivated accounts get nothing. */
+    public function sendPasswordResetNotification($token): void
+    {
+        if (! $this->is_active || ! $this->email) {
+            return;
+        }
+
+        $this->notify((new ResetPasswordNotification($token))->locale($this->locale));
     }
 
     // ----------------------------------------------------------------- Mutators

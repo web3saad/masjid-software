@@ -23,10 +23,24 @@ return [
 
     'forgot' => [
         'title' => 'Forgot your password?',
-        'subtitle' => 'There is no automatic email reset, so ask your administrator.',
+        'subtitle' => 'Enter the email address on your account and we will send you a link to choose a new password.',
+        'email' => 'Email address',
+        'submit' => 'Send reset link',
+        'sent' => 'If that email address belongs to an account, we have sent it a link to choose a new password. The link works for one hour. Please check your spam folder too.',
+        'no_email' => 'No email address on your account?',
         'steps' => ['Tell your Jamaat administrator that you forgot your password.', 'They open User Management and choose Reset password for your name.', 'Sign in with the temporary password they give you and set a new one.'],
         'admin_note' => 'If you are the only administrator, ask the service provider who set up your account to reset it for you.',
         'back' => 'Back to sign in',
+    ],
+
+    'reset' => [
+        'title' => 'Choose a new password',
+        'subtitle' => 'Enter a new password for your account.',
+        'password' => 'New password',
+        'password_confirmation' => 'Confirm new password',
+        'hint' => 'At least 10 characters, with letters and numbers.',
+        'submit' => 'Save new password',
+        'again' => 'Send me a new link',
     ],
 
     'confirm' => [

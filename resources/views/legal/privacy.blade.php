@@ -44,7 +44,8 @@
     <ul>
         <li>to run the service for the masjid and show each user what their role allows;</li>
         <li>to keep accounts secure — sign-in checks, stopping repeated wrong passwords, investigating misuse;</li>
-        <li>for billing, renewal reminders and receipts;</li>
+        <li>to send you e-mail: password-reset links, and reminders before a trial or plan ends, after it has ended, and before records are deleted;</li>
+        <li>for billing and receipts;</li>
         <li>to answer support requests, when the masjid asks us to look into a problem;</li>
         <li>where the law requires it.</li>
     </ul>
@@ -56,6 +57,7 @@
     <h2 id="share">5. {{ $sections['share'] }}</h2>
     <ul>
         <li><strong>Our hosting provider</strong>, whose servers the service runs on. It stores the data but does not use it.</li>
+        <li><strong>Brevo</strong>, our e-mail delivery service, which sends the messages described above (it sees the recipient’s name and address and the message).</li>
         <li><strong>Razorpay</strong>, to process subscription payments.</li>
         <li><strong>Authorities</strong>, only when Indian law requires us to, such as under a valid court order.</li>
     </ul>

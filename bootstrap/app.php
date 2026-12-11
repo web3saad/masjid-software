@@ -3,6 +3,7 @@
 use App\Core\Auth\Middleware\EnsurePasswordChanged;
 use App\Core\Auth\Middleware\EnsureUserIsActive;
 use App\Core\Http\Middleware\SecurityHeaders;
+use App\Core\Http\Middleware\ThrottlePasswordReset;
 use App\Core\Localization\DocumentLocale;
 use App\Core\Localization\SetLocale;
 use App\Core\Tenancy\IdentifyMasjid;
@@ -28,6 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
             IdentifyMasjid::class,
             SetLocale::class,
             SecurityHeaders::class,
+            ThrottlePasswordReset::class,
             ThrottleRequests::using('signed-in'),
         ]);
 

@@ -166,9 +166,12 @@ return [
     | Registration is permanently disabled: there is no public sign-up.
     | Accounts are created by a Jamaat admin (User Management).
     | Profile and password changes are handled by our own Livewire screens.
-    | Email password reset and two-factor authentication are enabled in a
-    | later step, once mail (SMTP) and their screens are in place.
+    | Password reset by email is on (screens: auth/forgot-password and
+    | auth/reset-password; reset action: App\Core\Auth\Actions\ResetForgottenPassword).
+    | Two-factor authentication stays off until its screens exist.
     */
-    'features' => [],
+    'features' => [
+        Features::resetPasswords(),
+    ],
 
 ];

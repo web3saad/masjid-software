@@ -71,7 +71,7 @@ class Register extends Component
             'city' => ['required', 'string', 'max:80'],
             'contact_name' => ['required', 'string', 'max:120'],
             'phone' => ['required', 'string', 'regex:/^[0-9+\-\s]{8,20}$/'],
-            'email' => ['nullable', 'email:rfc', 'max:190', Rule::unique('users', 'email')],
+            'email' => ['required', 'email:rfc', 'max:190', Rule::unique('users', 'email')],
             'username' => ['required', 'string', 'min:3', 'max:60', 'regex:/^[a-z0-9._-]+$/', Rule::unique('users', 'username')],
             'password' => PasswordRules::rules($this->username),
             'terms' => ['accepted'],

@@ -18,8 +18,6 @@ Route::get('/', HomeController::class)->name('home');
 Route::get('/terms', [LegalController::class, 'terms'])->name('legal.terms');
 Route::get('/privacy', [LegalController::class, 'privacy'])->name('legal.privacy');
 
-Route::view('/forgot-password', 'auth.forgot-password')->middleware('guest')->name('password.request');
-
 Route::post('/locale', [LocaleController::class, 'update'])
     ->middleware('throttle:30,1')
     ->name('locale.update');

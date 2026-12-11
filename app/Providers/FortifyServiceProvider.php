@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Core\Auth\Actions\ResetForgottenPassword;
+use App\Core\Auth\Responses\NeutralResetLinkResponse;
 use App\Core\Tenancy\MasjidScope;
 use App\Models\User;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -10,6 +12,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Laravel\Fortify\Contracts\FailedPasswordResetLinkRequestResponse;
+use Laravel\Fortify\Contracts\SuccessfulPasswordResetLinkRequestResponse;
 use Laravel\Fortify\Fortify;
 
 /**
@@ -24,6 +28,14 @@ class FortifyServiceProvider extends ServiceProvider
     {
         Fortify::loginView(fn () => view('auth.login'));
         Fortify::confirmPasswordView(fn () => view('auth.confirm-password'));
+
+        // Forgot password: the e-mailed link, the new-password page, and one neutral answer
+        // for "sent" and "no such address" alike.
+        Fortify::requestPasswordResetLinkView(fn () => view('auth.forgot-password'));
+        Fortify::resetPasswordView(fn (Request $request) => view('auth.reset-password', ['request' => $request]));
+        Fortify::resetUserPasswordsUsing(ResetForgottenPassword::class);
+        $this->app->bind(SuccessfulPasswordResetLinkRequestResponse::class, NeutralResetLinkResponse::class);
+        $this->app->bind(FailedPasswordResetLinkRequestResponse::class, NeutralResetLinkResponse::class);
 
         // Fortify's default confirmation looks the user up by config('fortify.username'),
         // but 'login' is only a form field, not a column. Check the signed-in user directly.

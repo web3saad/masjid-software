@@ -58,7 +58,7 @@
             <x-form.field :label="__('platform.register.attributes.phone')" for="phone" required>
                 <x-form.input name="phone" type="tel" wire:model="phone" autocomplete="tel" inputmode="tel" />
             </x-form.field>
-            <x-form.field :label="__('platform.register.attributes.email')" for="email">
+            <x-form.field :label="__('platform.register.attributes.email')" for="email" required :hint="__('platform.register.email_hint')">
                 <x-form.input name="email" type="email" wire:model="email" autocomplete="email" />
             </x-form.field>
             <x-form.field :label="__('platform.register.attributes.username')" for="username" required :hint="__('platform.register.username_hint')">
