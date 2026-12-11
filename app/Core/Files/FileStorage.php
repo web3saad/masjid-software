@@ -10,7 +10,8 @@ use Illuminate\Support\Str;
 
 /**
  * Stores uploads in private storage and records their metadata in `files`.
- * The disk is FILESYSTEM_DISK (local private disk now; Cloudflare R2 later, config only).
+ * The disk is FILESYSTEM_DISK: "local" (the server's private disk) or "r2" (Cloudflare R2).
+ * Each file remembers its own disk, so switching later never strands older files.
  * Files are never publicly reachable: they are served through FileController after authorisation.
  */
 class FileStorage
