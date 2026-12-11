@@ -17,6 +17,8 @@ Route::get('/', HomeController::class)->name('home');
 // Terms of Service and Privacy Policy: public, linked from the landing page, sign-up and login.
 Route::get('/terms', [LegalController::class, 'terms'])->name('legal.terms');
 Route::get('/privacy', [LegalController::class, 'privacy'])->name('legal.privacy');
+Route::get('/refund-policy', [LegalController::class, 'refund'])->name('legal.refund');
+Route::get('/contact', [LegalController::class, 'contact'])->name('legal.contact');
 
 Route::post('/locale', [LocaleController::class, 'update'])
     ->middleware('throttle:30,1')

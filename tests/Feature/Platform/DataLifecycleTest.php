@@ -132,3 +132,21 @@ it('erases every record of a masjid 30 days after its plan ended, and nothing of
     // Running again does nothing more.
     $this->artisan('app:purge-expired-masjids')->expectsOutputToContain('No masjid is due')->assertSuccessful();
 });
+
+it('has a refund policy and a contact page that match the terms', function () {
+    $this->get(route('legal.refund'))->assertOk()
+        ->assertSee('not refundable', false)
+        ->assertSee('5 to 7 working days', false)
+        ->assertSee('no automatic renewal', false)
+        ->assertSee('14 days')
+        ->assertSee('30 days');
+
+    $this->get(route('legal.contact'))->assertOk()->assertSee('Mahammad Sayad')->assertSee(route('legal.refund'));
+
+    config(['legal.address' => '12 Main Road, Mangaluru 575001']);
+    $this->get(route('legal.contact'))->assertSee('12 Main Road, Mangaluru 575001');
+
+    foreach ([route('home'), route('login')] as $page) {
+        $this->get($page)->assertSee(route('legal.refund'))->assertSee(route('legal.contact'));
+    }
+});

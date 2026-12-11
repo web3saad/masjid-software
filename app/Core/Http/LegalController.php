@@ -21,6 +21,16 @@ class LegalController
         return view('legal.privacy', $this->facts());
     }
 
+    public function refund(): View
+    {
+        return view('legal.refund', $this->facts());
+    }
+
+    public function contact(): View
+    {
+        return view('legal.contact', $this->facts());
+    }
+
     /** @return array<string, mixed> */
     private function facts(): array
     {
@@ -34,6 +44,7 @@ class LegalController
             'email' => config('legal.email'),
             'whatsapp' => preg_replace('/\D+/', '', (string) config('legal.whatsapp')),
             'jurisdiction' => config('legal.jurisdiction'),
+            'address' => config('legal.address'),
             'price' => $plan ? money($plan->price_monthly) : null,
             'trialDays' => (int) config('platform.trial_days'),
             'graceDays' => (int) config('platform.grace_days'),

@@ -12,6 +12,9 @@ return [
     'email' => env('LEGAL_EMAIL', env('LANDING_EMAIL')),
     'whatsapp' => env('LEGAL_WHATSAPP', env('LANDING_WHATSAPP')),
 
+    // Postal address shown on the Contact page, e.g. "12 Main Road, Mangaluru, Karnataka 575001". Blank = not shown.
+    'address' => env('LEGAL_ADDRESS'),
+
     // City and state whose courts hear disputes, e.g. "Mangaluru, Karnataka". Blank = courts in India.
     'jurisdiction' => env('LEGAL_JURISDICTION'),
 

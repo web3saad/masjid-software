@@ -7,5 +7,8 @@
     @if ($whatsapp)
         <li>WhatsApp: <a href="https://wa.me/{{ $whatsapp }}">+{{ $whatsapp }}</a></li>
     @endif
+    @if ($address)
+        <li>Address: {{ $address }}</li>
+    @endif
     <li>Website: <a href="{{ route('home') }}">{{ preg_replace('#^https?://#', '', url('/')) }}</a></li>
 </ul>

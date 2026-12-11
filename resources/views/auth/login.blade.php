@@ -55,5 +55,7 @@
     <nav class="mt-5 flex justify-center gap-4 text-xs text-ink-subtle" aria-label="{{ __('landing.footer.legal') }}">
         <a href="{{ route('legal.terms') }}" class="hover:text-ink">{{ __('legal.terms.title') }}</a>
         <a href="{{ route('legal.privacy') }}" class="hover:text-ink">{{ __('legal.privacy.title') }}</a>
+        <a href="{{ route('legal.refund') }}" class="hover:text-ink">{{ __('legal.refund.title') }}</a>
+        <a href="{{ route('legal.contact') }}" class="hover:text-ink">{{ __('legal.contact.title') }}</a>
     </nav>
 </x-layouts.guest>

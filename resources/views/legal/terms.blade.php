@@ -50,6 +50,7 @@
     <h2 id="refunds">6. {{ $sections['refunds'] }}</h2>
     <p>Payments are <strong>not refunded</strong>, including when a masjid stops using the service partway through a paid period. You keep full access until the end of the period you paid for. The free trial is there so you can decide before you pay.</p>
     <p>If we charge you by mistake — for example twice for the same period — we will refund the extra payment.</p>
+    <p>The same rules are set out on their own page: <a href="{{ route('legal.refund') }}">Cancellation &amp; Refund Policy</a>.</p>
 
     <h2 id="ending">7. {{ $sections['ending'] }}</h2>
     <ul>

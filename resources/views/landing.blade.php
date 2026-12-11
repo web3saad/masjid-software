@@ -504,6 +504,8 @@
             <ul class="mt-4 space-y-2.5 text-sm text-ink-muted">
                 <li><a href="{{ route('legal.terms') }}" class="transition-colors hover:text-ink">{{ __('legal.terms.title') }}</a></li>
                 <li><a href="{{ route('legal.privacy') }}" class="transition-colors hover:text-ink">{{ __('legal.privacy.title') }}</a></li>
+                <li><a href="{{ route('legal.refund') }}" class="transition-colors hover:text-ink">{{ __('legal.refund.title') }}</a></li>
+                <li><a href="{{ route('legal.contact') }}" class="transition-colors hover:text-ink">{{ __('legal.contact.title') }}</a></li>
             </ul>
         </nav>
     </div>
