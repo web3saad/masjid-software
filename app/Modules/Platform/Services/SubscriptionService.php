@@ -18,7 +18,8 @@ class SubscriptionService
 
     /**
      * Records a payment and extends the paid period by whole months. The new period starts the
-     * day after the current one ends, or today if the masjid is on trial or has already lapsed.
+     * day after the current paid period or the running free trial ends, so paying early never
+     * loses days. It starts today if the masjid has already lapsed.
      *
      * @param  array{amount: string|float, months: int, method: string, reference?: ?string, paid_on: string, notes?: ?string}  $data
      */
@@ -27,9 +28,12 @@ class SubscriptionService
         return DB::transaction(function () use ($masjid, $data): SubscriptionPayment {
             $masjid = Masjid::query()->lockForUpdate()->findOrFail($masjid->id);
             $today = CarbonImmutable::today();
-            $start = $masjid->status === MasjidStatus::Active && $masjid->paid_until?->gte($today)
-                ? $masjid->paid_until->addDay()
-                : $today;
+            $current = match ($masjid->status) {
+                MasjidStatus::Active => $masjid->paid_until,
+                MasjidStatus::Trial => $masjid->trial_ends_at,
+                default => null,
+            };
+            $start = $current?->gte($today) ? $current->addDay() : $today;
             $end = $start->addMonthsNoOverflow((int) $data['months'])->subDay();
 
             $payment = $masjid->payments()->create([

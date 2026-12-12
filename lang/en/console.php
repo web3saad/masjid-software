@@ -91,7 +91,7 @@ return [
         'by' => 'Recorded by',
         'months' => '{1} :count month|[2,*] :count months',
         'reference_hint' => 'UPI transaction id, cheque number or bank reference.',
-        'extends_hint' => 'The paid period continues from the current end date, or starts today if the masjid is on trial or has lapsed.',
+        'extends_hint' => 'The paid period continues from the end of the current paid period or free trial, or starts today if the masjid has lapsed.',
         'methods' => [
             'upi' => 'UPI',
             'bank' => 'Bank transfer',

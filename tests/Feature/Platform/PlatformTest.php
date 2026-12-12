@@ -105,7 +105,8 @@ it('records a payment and extends the paid period by whole months', function () 
 
     $masjid->refresh();
     expect($masjid->status)->toBe(MasjidStatus::Active)
-        ->and($masjid->paid_until->toDateString())->toBe(now()->addMonthsNoOverflow(3)->subDay()->toDateString())
+        // The 3 trial days left are kept: the paid period starts the day after the trial ends.
+        ->and($masjid->paid_until->toDateString())->toBe(now()->addDays(4)->addMonthsNoOverflow(3)->subDay()->toDateString())
         ->and($masjid->payments()->count())->toBe(1);
 
     // A second payment continues from the end of the first.
@@ -113,7 +114,18 @@ it('records a payment and extends the paid period by whole months', function () 
         ->call('openPayment')->call('recordPayment')->assertHasNoErrors();
 
     expect($masjid->refresh()->paid_until->toDateString())
-        ->toBe(now()->addMonthsNoOverflow(3)->subDay()->addDay()->addMonthsNoOverflow(1)->subDay()->toDateString());
+        ->toBe(now()->addDays(4)->addMonthsNoOverflow(3)->addMonthsNoOverflow(1)->subDay()->toDateString());
+});
+
+it('starts the paid period today when the trial has already ended', function () {
+    $masjid = makeMasjid(['status' => MasjidStatus::Trial, 'trial_ends_at' => now()->subDays(2)]);
+    app(Tenancy::class)->set(null);
+
+    app(App\Modules\Platform\Services\SubscriptionService::class)->recordPayment($masjid, [
+        'amount' => '299', 'months' => 1, 'method' => 'online', 'paid_on' => now()->toDateString(),
+    ]);
+
+    expect($masjid->refresh()->paid_until->toDateString())->toBe(now()->addMonthNoOverflow()->subDay()->toDateString());
 });
 
 it('suspends and reactivates a masjid', function () {
