@@ -28,7 +28,8 @@ class CoreServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(Tenancy::class);
-        $this->app->singleton(Settings::class);
+        // Scoped: reset for every request and queue job, so a long-running worker never keeps stale settings.
+        $this->app->scoped(Settings::class);
 
         // exists/unique validation rules only see the current masjid's rows.
         $this->app->extend('validation.presence', fn ($verifier, $app) => new TenantPresenceVerifier($app['db']));

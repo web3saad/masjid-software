@@ -30,6 +30,21 @@ abstract class Report
     abstract public function rows(array $filters, User $user): array;
 
     /**
+     * What the on-screen preview needs: the first $limit rows, the full row count and the totals row.
+     * Downloads still use rows(). A report whose rows are expensive to build (thousands of people)
+     * overrides this to load only the preview and count the rest in the database.
+     *
+     * @param  array<string, string>  $filters
+     * @return array{rows: list<list<mixed>>, total: int, totals: list<mixed>|null}
+     */
+    public function preview(array $filters, User $user, int $limit): array
+    {
+        $rows = $this->rows($filters, $user);
+
+        return ['rows' => array_slice($rows, 0, $limit), 'total' => count($rows), 'totals' => $rows ? $this->totals($rows) : null];
+    }
+
+    /**
      * Filter definitions: name => [type: date|month|select, label, options?, default?].
      *
      * @return array<string, array<string, mixed>>

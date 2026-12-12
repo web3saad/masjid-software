@@ -22,6 +22,7 @@ use App\Modules\Madrasa\Teachers\Services\TeacherService;
 use App\Modules\Reports\Livewire\Viewer;
 use Database\Seeders\ReferenceDataSeeder;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
 
 beforeEach(function () {
@@ -53,6 +54,39 @@ it('shows a report on screen and downloads it as CSV and print', function () {
 
     $this->get(route('reports.download', ['report' => 'residents', 'format' => 'print']))->assertOk();
     expect(AuditLog::where('event', 'exported')->exists())->toBeTrue();
+});
+
+it('previews only the first rows of a large residents report but counts and downloads all of them', function () {
+    $limit = Viewer::PREVIEW_LIMIT;
+    Resident::factory()->count($limit + 15)->create();
+
+    $report = app(ReportRegistry::class)->find('residents');
+    $filters = $report->resolveFilters([]);
+    $preview = $report->preview($filters, $this->admin, $limit);
+
+    expect($preview['rows'])->toHaveCount($limit)
+        ->and($preview['total'])->toBe($limit + 15)
+        ->and($preview['totals'])->toBeNull()
+        ->and($preview['rows'])->toBe(array_slice($report->rows($filters, $this->admin), 0, $limit));
+
+    Livewire::test(Viewer::class, ['report' => 'residents'])->assertOk()->assertSee((string) ($limit + 15));
+    expect(substr_count($this->get(route('reports.download', ['report' => 'residents', 'format' => 'csv']))->streamedContent(), "\n"))
+        ->toBeGreaterThanOrEqual($limit + 15);
+});
+
+it('reads a masjid\'s settings once per request and sees a change straight away', function () {
+    $settings = app(Settings::class);
+    $settings->get('org.jamaat_name');
+
+    $queries = 0;
+    DB::listen(function () use (&$queries) { $queries++; });
+    foreach (range(1, 50) as $i) {
+        $settings->localized('org.jamaat_name');
+    }
+    expect($queries)->toBe(0);
+
+    $settings->set('org.jamaat_name', ['en' => 'Noor Jamaat']);
+    expect($settings->localized('org.jamaat_name', 'en'))->toBe('Noor Jamaat');
 });
 
 it('returns 404 for an unknown report', function () {

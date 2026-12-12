@@ -11,6 +11,9 @@ class Settings
 {
     private const CACHE_KEY = 'app.settings';
 
+    /** Settings already read in this request or job, per masjid. The cache is a database table, so each read is a query. */
+    private array $loaded = [];
+
     /** Defaults used when a key has never been saved. */
     public const DEFAULTS = [
         'org.jamaat_name' => ['en' => 'Jamaat', 'kn' => 'ಜಮಾಅತ್', 'ml' => 'ജമാഅത്ത്'],
@@ -56,6 +59,7 @@ class Settings
     {
         Setting::updateOrCreate(['key' => $key], ['value' => $value]);
         Cache::forget($this->cacheKey());
+        unset($this->loaded[$this->cacheKey()]);
     }
 
     /**
@@ -63,7 +67,7 @@ class Settings
      */
     public function all(): array
     {
-        return Cache::rememberForever($this->cacheKey(), fn () => Setting::query()->pluck('value', 'key')->all());
+        return $this->loaded[$this->cacheKey()] ??= Cache::rememberForever($this->cacheKey(), fn () => Setting::query()->pluck('value', 'key')->all());
     }
 
     /** Each masjid has its own settings, cached separately. */

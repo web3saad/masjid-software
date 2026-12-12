@@ -13,7 +13,7 @@ use Livewire\Component;
 class Viewer extends Component
 {
     /** Rows shown on screen; downloads include everything. */
-    public const PREVIEW_LIMIT = 500;
+    public const PREVIEW_LIMIT = 200;
 
     #[Locked]
     public string $reportKey;
@@ -37,28 +37,29 @@ class Viewer extends Component
         return app(ReportRegistry::class)->find($this->reportKey);
     }
 
+    /** @return array{rows: list<list<mixed>>, total: int, totals: list<mixed>|null} */
     #[Computed]
-    public function rows(): array
+    public function preview(): array
     {
-        return $this->report->rows($this->report->resolveFilters($this->filters), auth()->user());
+        return $this->report->preview($this->report->resolveFilters($this->filters), auth()->user(), self::PREVIEW_LIMIT);
     }
 
     public function updatedFilters(): void
     {
         $this->filters = $this->report->resolveFilters($this->filters);
-        unset($this->rows);
+        unset($this->preview);
     }
 
     public function render()
     {
         $report = $this->report;
-        $rows = $this->rows;
+        $page = $this->preview;
 
         return view('reports.viewer', [
             'report' => $report,
-            'preview' => array_slice($rows, 0, self::PREVIEW_LIMIT),
-            'total' => count($rows),
-            'totals' => $rows ? $report->totals($rows) : null,
+            'preview' => $page['rows'],
+            'total' => $page['total'],
+            'totals' => $page['totals'],
             'numeric' => $report->numericColumns(),
             'back' => $report->group() === 'jamaat' ? route('jamaat.reports') : route('madrasa.reports'),
         ])->title($report->title());
